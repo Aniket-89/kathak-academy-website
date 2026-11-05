@@ -1,9 +1,34 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { pages } from '../lib/site.ts';
+import RegisterForm from '../components/RegisterForm.astro';
+import { pages, settings } from '../lib/site.ts';
 const p = pages.register;
 ---
 <Base title={p.seoTitle} description={p.seoDescription}>
   <PageHead heading={p.heading} intro={p.intro} />
+  <section class="section">
+    <div class="container layout">
+      <RegisterForm />
+      <aside>
+        <h2>What happens next</h2>
+        <ol>
+          <li>We call or WhatsApp you within a day.</li>
+          <li>We pick a trial class time that suits you.</li>
+          <li>Your child attends one class for free, and you can watch.</li>
+          <li>If it feels right, you join the batch.</li>
+        </ol>
+        <p><strong>Visit us:</strong><br /><a href={settings.mapUrl} target="_blank" rel="noopener">{settings.address}</a></p>
+      </aside>
+    </div>
+  </section>
 </Base>
+<style>
+  .layout { display: grid; gap: 3rem 5rem; }
+  @media (min-width: 960px) { .layout { grid-template-columns: 1.4fr 1fr; } }
+  aside { background: var(--sand); padding: 2rem; border-radius: 1rem; align-self: start; }
+  aside h2 { font-size: var(--step-2); }
+  ol { padding-left: 1.25rem; margin: 0 0 1.5rem; }
+  li { margin-bottom: 0.6rem; }
+  li::marker { color: var(--gold); font-weight: 700; }
+</style>
