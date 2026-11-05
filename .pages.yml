@@ -32,7 +32,7 @@ content:
     fields:
       - { name: image, label: Photo, type: image, required: true }
       - { name: caption, label: Caption, type: string, required: true }
-      - { name: youtube, label: YouTube video ID (optional, e.g. the part after "v=" in the link), type: string }
+      - { name: youtube, label: YouTube link (optional, paste the full link), type: string }
       - { name: order, label: Position (1 shows first), type: number, default: 10 }
 
   - name: testimonials
@@ -51,6 +51,7 @@ content:
     label: Classes
     type: collection
     path: src/content/classes
+    filename: "{fields.name}.md"
     view: { fields: [name, ageGroup, order], primary: name }
     fields:
       - { name: name, label: Batch name, type: string, required: true }
@@ -58,6 +59,7 @@ content:
       - { name: level, label: Level, type: string, required: true }
       - { name: duration, label: Class length, type: string, required: true }
       - { name: summary, label: Description, type: text, required: true }
+      - { name: adult, label: This is the adult batch (shown in the homepage adults section, not the kids list), type: boolean, default: false }
       - { name: order, label: Position (1 shows first), type: number, default: 10 }
 
   - name: timings

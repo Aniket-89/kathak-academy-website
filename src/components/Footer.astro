@@ -1,5 +1,7 @@
 ---
 import { NAV, settings, waLink } from '../lib/site.ts';
+import { telHref } from '../lib/whatsapp.ts';
+const tel = telHref(settings.phone);
 import Kolam from './Kolam.astro';
 const year = new Date().getFullYear();
 ---
@@ -18,9 +20,9 @@ const year = new Date().getFullYear();
       <div>
         <h2>Talk to us</h2>
         <p>
-          <a href={`tel:${settings.phone.replace(/[^\d+]/g, '')}`}>{settings.phone}</a><br />
+          {tel && <><a href={tel}>{settings.phone}</a><br /></>}
           <a href={waLink()} target="_blank" rel="noopener">WhatsApp</a><br />
-          <a href={`mailto:${settings.email}`}>{settings.email}</a>
+          {settings.email && <a href={`mailto:${settings.email}`}>{settings.email}</a>}
         </p>
       </div>
       <div>

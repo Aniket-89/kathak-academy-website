@@ -8,7 +8,7 @@ const { items, detailed = false } = Astro.props;
 ) : (
   <ul class="cards">
     {items.map((c) => (
-      <li class="card" id={c.id}>
+      <li class="card" id={c.data.adult ? "adults" : c.id}>
         <p class="card__age">{c.data.ageGroup}</p>
         <h3>{c.data.name}</h3>
         <p>{c.data.summary}</p>

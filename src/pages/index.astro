@@ -11,7 +11,7 @@ import { pages, waLink } from '../lib/site.ts';
 import { getClasses, getGallery, getPosts, getTestimonials } from '../lib/content.ts';
 
 const h = pages.home;
-const classes = (await getClasses()).filter((c) => !/adult/i.test(c.data.name));
+const classes = (await getClasses()).filter((c) => !c.data.adult);
 const gallery = (await getGallery()).slice(0, 6);
 const quotes = (await getTestimonials()).slice(0, 3);
 const posts = (await getPosts()).slice(0, 3);

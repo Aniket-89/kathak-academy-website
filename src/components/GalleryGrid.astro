@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { youtubeId } from '../lib/youtube.ts';
 interface Props { items: CollectionEntry<'gallery'>[]; lightbox?: boolean }
 const { items, lightbox = false } = Astro.props;
 ---
@@ -7,17 +8,17 @@ const { items, lightbox = false } = Astro.props;
   <p class="empty" data-empty>Photos are on their way. Follow us on Instagram in the meantime.</p>
 ) : (
   <ul class="gallery" data-lightbox={lightbox ? '' : undefined}>
-    {items.map((g, i) => (
+    {items.map((g, i) => { const yt = youtubeId(g.data.youtube); return (
       <li class:list={[{ tall: i % 5 === 0 }]}>
-        <a href={g.data.youtube ? `https://www.youtube.com/watch?v=${g.data.youtube}` : g.data.image}
-           data-youtube={g.data.youtube || undefined} data-caption={g.data.caption}
+        <a href={yt ? `https://www.youtube.com/watch?v=${yt}` : g.data.image}
+           data-youtube={yt ?? undefined} data-caption={g.data.caption}
            target={lightbox ? undefined : '_blank'} rel="noopener">
           <img src={g.data.image} alt={g.data.caption} loading="lazy" width="600" height="600" />
-          {g.data.youtube && <span class="play" aria-hidden="true">▶</span>}
+          {yt && <span class="play" aria-hidden="true">▶</span>}
           <span class="cap">{g.data.caption}</span>
         </a>
       </li>
-    ))}
+    ); })}
   </ul>
 )}
 {lightbox && (

@@ -22,6 +22,7 @@ const classes = defineCollection({
     duration: z.string(),
     order: z.number().default(0),
     summary: z.string(),
+    adult: z.boolean().default(false),
   }),
 });
 

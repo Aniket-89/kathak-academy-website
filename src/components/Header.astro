@@ -11,7 +11,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
       </svg>
       <span>{settings.schoolName}</span>
     </a>
-    <details class="menu">
+    <details class="menu" open>
       <summary aria-label="Menu"><span></span><span></span><span></span></summary>
       <nav aria-label="Main">
         <ul>
@@ -49,10 +49,16 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     .register { width: auto; min-height: 2.6rem; padding: 0.5rem 1.3rem; }
   }
 </style>
-<script>
-  // On desktop the menu must always be open; on mobile it starts closed.
-  const menu = document.querySelector<HTMLDetailsElement>('.menu');
-  const mq = window.matchMedia('(min-width: 980px)');
-  const sync = () => { if (menu) menu.open = mq.matches; };
-  sync(); mq.addEventListener('change', sync);
+<script is:inline>
+  // Server renders the menu open (works without JS). Close it on small screens before paint,
+  // keep it open on desktop, and close it with Escape or a click outside.
+  (() => {
+    const menu = document.querySelector(".menu");
+    if (!menu) return;
+    const mq = matchMedia("(min-width: 980px)");
+    const sync = () => { menu.open = mq.matches; };
+    sync(); mq.addEventListener("change", sync);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !mq.matches && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
+    document.addEventListener("click", (e) => { if (!mq.matches && menu.open && !menu.contains(e.target)) menu.open = false; });
+  })();
 </script>
