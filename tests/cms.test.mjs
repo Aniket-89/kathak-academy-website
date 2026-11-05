@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import yaml from 'js-yaml';
+import { load } from 'js-yaml';
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
-const cfg = yaml.load(read('.pages.yml'));
+const cfg = load(read('.pages.yml'));
 
 // Every key in a data file must be editable, otherwise the editor could drop it on save.
 const missing = (data, fields, path = '') => {

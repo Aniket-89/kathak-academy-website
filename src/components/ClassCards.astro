@@ -18,7 +18,7 @@ const { items, detailed = false } = Astro.props;
   </ul>
 )}
 <style>
-  .cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); }
   .card {
     background: var(--ivory); border: 1px solid rgba(184, 145, 58, 0.35);
     border-radius: 10rem 10rem 0.75rem 0.75rem; padding: 3.25rem 1.5rem 1.75rem; text-align: center;

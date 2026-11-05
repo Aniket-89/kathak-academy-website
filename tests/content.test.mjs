@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 const u = (p) => new URL(p, import.meta.url);
 const read = (p) => readFileSync(u(p), 'utf8');
 

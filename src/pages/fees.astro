@@ -30,7 +30,7 @@ const plans = fees.plans as { batch: string; monthly: number; note?: string }[];
   </section>
 </Base>
 <style>
-  .plans { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .plans { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); }
   .plans li { padding: 2rem 1.5rem; border-radius: 0.75rem; background: var(--sand); border-top: 3px solid var(--gold); }
   .plans h2 { font-size: var(--step-1); margin-bottom: 0.75rem; }
   .amount { font: 400 var(--step-3)/1 var(--font-display); color: var(--teal); margin: 0; }

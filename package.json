@@ -13,6 +13,8 @@
     "astro": "^6.4.8"
   },
   "devDependencies": {
-    "js-yaml": "^5.5.0"
+    "@astrojs/check": "^0.9.12",
+    "js-yaml": "^5.5.0",
+    "typescript": "^6.0.3"
   }
 }
