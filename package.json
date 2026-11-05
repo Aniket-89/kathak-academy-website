@@ -11,5 +11,8 @@
   },
   "dependencies": {
     "astro": "^6.4.8"
+  },
+  "devDependencies": {
+    "js-yaml": "^5.5.0"
   }
 }

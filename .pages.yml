@@ -1,0 +1,232 @@
+# Pages CMS configuration — https://pagescms.org/docs
+# This is what the school owner sees when they log in to edit the website.
+media:
+  input: public/images
+  output: /images
+
+content:
+  # ---------- Things you add often ----------
+  - name: blog
+    label: Journal (blog posts)
+    type: collection
+    path: src/content/blog
+    filename: "{fields.title}.md"
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: description, label: Short summary (shown on cards and Google), type: text, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: cover, label: Cover photo (optional), type: image }
+      - { name: draft, label: Draft (tick to hide from the website), type: boolean, default: false }
+      - { name: body, label: Post, type: rich-text }
+
+  - name: gallery
+    label: Gallery
+    type: collection
+    path: src/content/gallery
+    view: { fields: [caption, order], primary: caption }
+    fields:
+      - { name: image, label: Photo, type: image, required: true }
+      - { name: caption, label: Caption, type: string, required: true }
+      - { name: youtube, label: YouTube video ID (optional, e.g. the part after "v=" in the link), type: string }
+      - { name: order, label: Position (1 shows first), type: number, default: 10 }
+
+  - name: testimonials
+    label: Testimonials
+    type: collection
+    path: src/content/testimonials
+    view: { fields: [name, relation], primary: name }
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: relation, label: Who they are (e.g. "Mother of Ananya, 7"), type: string, required: true }
+      - { name: quote, label: What they said, type: text, required: true }
+      - { name: order, label: Position (1 shows first), type: number, default: 10 }
+
+  # ---------- Classes, timings and fees ----------
+  - name: classes
+    label: Classes
+    type: collection
+    path: src/content/classes
+    view: { fields: [name, ageGroup, order], primary: name }
+    fields:
+      - { name: name, label: Batch name, type: string, required: true }
+      - { name: ageGroup, label: Age group (e.g. "Ages 5–8"), type: string, required: true }
+      - { name: level, label: Level, type: string, required: true }
+      - { name: duration, label: Class length, type: string, required: true }
+      - { name: summary, label: Description, type: text, required: true }
+      - { name: order, label: Position (1 shows first), type: number, default: 10 }
+
+  - name: timings
+    label: Timings
+    type: file
+    path: src/data/timings.json
+    format: json
+    fields:
+      - name: batches
+        label: Weekly schedule
+        type: object
+        list: true
+        fields:
+          - { name: batch, label: Batch, type: string, required: true }
+          - { name: days, label: Days, type: string, required: true }
+          - { name: time, label: Time, type: string, required: true }
+          - { name: note, label: Note (optional), type: string }
+
+  - name: fees
+    label: Fees
+    type: file
+    path: src/data/fees.json
+    format: json
+    fields:
+      - { name: admissionFee, label: Admission fee (₹), type: number, required: true }
+      - { name: admissionNote, label: Admission fee note, type: string }
+      - name: plans
+        label: Monthly fees
+        type: object
+        list: true
+        fields:
+          - { name: batch, label: Batch, type: string, required: true }
+          - { name: monthly, label: Monthly fee (₹), type: number, required: true }
+          - { name: note, label: Note (optional), type: string }
+      - { name: footnote, label: Small print, type: text }
+
+  # ---------- Pages and settings ----------
+  - name: about
+    label: About page
+    type: file
+    path: src/data/about.json
+    format: json
+    fields:
+      - { name: guruTitle, label: Guru heading, type: string }
+      - { name: guruStory, label: Guru's story (leave a blank line between paragraphs), type: text }
+      - { name: guruImage, label: Guru's photo, type: image }
+      - { name: philosophyTitle, label: Philosophy heading, type: string }
+      - { name: philosophy, label: Teaching philosophy, type: text }
+      - { name: achievementsTitle, label: Milestones heading, type: string }
+      - { name: achievements, label: Milestones, type: string, list: true }
+
+  - name: pages
+    label: Page text and Google titles
+    type: file
+    path: src/data/pages.json
+    format: json
+    fields:
+      - name: home
+        label: Homepage
+        type: object
+        fields:
+          - { name: seoTitle, label: Google title, type: string }
+          - { name: seoDescription, label: Google description, type: text }
+          - { name: heroAccent, label: Decorative word (Devanagari/Tamil), type: string }
+          - { name: heroTitle, label: Main headline, type: string }
+          - { name: heroSubtitle, label: Text under the headline, type: text }
+          - { name: heroPrimary, label: Main button text, type: string }
+          - { name: heroSecondary, label: Second button text, type: string }
+          - { name: whyTitle, label: "\"Why us\" heading", type: string }
+          - { name: whyIntro, label: "\"Why us\" intro", type: text }
+          - name: whyPoints
+            label: "\"Why us\" points"
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+          - { name: classesTitle, label: Classes section heading, type: string }
+          - { name: adultsTitle, label: Adults section heading, type: string }
+          - { name: adultsText, label: Adults section text, type: text }
+          - { name: galleryTitle, label: Gallery section heading, type: string }
+          - { name: testimonialsTitle, label: Testimonials section heading, type: string }
+          - { name: blogTitle, label: Journal section heading, type: string }
+          - { name: ctaTitle, label: Closing heading, type: string }
+          - { name: ctaText, label: Closing text, type: text }
+      - name: classes
+        label: Classes page
+        type: object
+        fields:
+          - { name: seoTitle, label: Google title, type: string }
+          - { name: seoDescription, label: Google description, type: text }
+          - { name: heading, label: Heading, type: string }
+          - { name: intro, label: Intro text, type: text }
+      - name: timings
+        label: Timings page
+        type: object
+        fields:
+          - { name: seoTitle, label: Google title, type: string }
+          - { name: seoDescription, label: Google description, type: text }
+          - { name: heading, label: Heading, type: string }
+          - { name: intro, label: Intro text, type: text }
+      - name: fees
+        label: Fees page
+        type: object
+        fields:
+          - { name: seoTitle, label: Google title, type: string }
+          - { name: seoDescription, label: Google description, type: text }
+          - { name: heading, label: Heading, type: string }
+          - { name: intro, label: Intro text, type: text }
+      - name: gallery
+        label: Gallery page
+        type: object
+        fields:
+          - { name: seoTitle, label: Google title, type: string }
+          - { name: seoDescription, label: Google description, type: text }
+          - { name: heading, label: Heading, type: string }
+          - { name: intro, label: Intro text, type: text }
+      - name: about
+        label: About page
+        type: object
+        fields:
+          - { name: seoTitle, label: Google title, type: string }
+          - { name: seoDescription, label: Google description, type: text }
+          - { name: heading, label: Heading, type: string }
+          - { name: intro, label: Intro text, type: text }
+      - name: testimonials
+        label: Testimonials page
+        type: object
+        fields:
+          - { name: seoTitle, label: Google title, type: string }
+          - { name: seoDescription, label: Google description, type: text }
+          - { name: heading, label: Heading, type: string }
+          - { name: intro, label: Intro text, type: text }
+      - name: blog
+        label: Journal page
+        type: object
+        fields:
+          - { name: seoTitle, label: Google title, type: string }
+          - { name: seoDescription, label: Google description, type: text }
+          - { name: heading, label: Heading, type: string }
+          - { name: intro, label: Intro text, type: text }
+      - name: register
+        label: Register page
+        type: object
+        fields:
+          - { name: seoTitle, label: Google title, type: string }
+          - { name: seoDescription, label: Google description, type: text }
+          - { name: heading, label: Heading, type: string }
+          - { name: intro, label: Intro text, type: text }
+          - { name: successTitle, label: Thank-you heading, type: string }
+          - { name: successText, label: Thank-you text, type: text }
+
+  - name: settings
+    label: School details and contact
+    type: file
+    path: src/data/settings.json
+    format: json
+    fields:
+      - { name: schoolName, label: Short school name (logo), type: string, required: true }
+      - { name: schoolFullName, label: Full school name, type: string, required: true }
+      - { name: tagline, label: Tagline, type: string }
+      - { name: guruName, label: Guru's name, type: string }
+      - { name: heroImage, label: Homepage photo (shown inside the arch; leave empty for the gold pattern), type: image }
+      - { name: phone, label: Phone, type: string }
+      - { name: whatsapp, label: WhatsApp number (with country code), type: string, required: true }
+      - { name: whatsappMessage, label: Pre-filled WhatsApp message, type: string }
+      - { name: email, label: Email, type: string }
+      - { name: address, label: Address, type: text }
+      - { name: mapUrl, label: Google Maps link, type: string }
+      - { name: instagram, label: Instagram link, type: string }
+      - { name: youtube, label: YouTube link, type: string }
+      - { name: web3formsKey, label: Web3Forms access key (for the registration form), type: string }

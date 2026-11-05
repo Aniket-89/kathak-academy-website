@@ -1,0 +1,35 @@
+# How to update your website
+
+You edit the website at **https://app.pagescms.org**. Log in with your GitHub account.
+
+## Write a journal (blog) post
+
+1. Open **Journal (blog posts)** and click **Add an entry**.
+2. Fill in the title, a short summary, and the date.
+3. Add a cover photo if you have one (optional).
+4. Write the post. Use the toolbar for headings, bold text, lists and photos.
+5. Click **Save**. The website updates by itself in about a minute.
+
+To keep a post hidden while you work on it, tick **Draft**. Untick it when it's ready.
+
+## Add photos to the gallery
+
+**Gallery**, then **Add an entry**: upload the photo, write a caption, and **Save**.
+For a video, paste the YouTube video ID: the letters after `v=` in the link.
+"Position" controls the order. 1 shows first.
+
+## Change timings, fees or classes
+
+Open **Timings**, **Fees** or **Classes**, edit, and **Save**.
+
+## Change any other text
+
+- **Page text and Google titles:** every heading and paragraph on every page, plus how each page appears on Google.
+- **School details and contact:** name, phone, WhatsApp number, address and social links. You can also add a homepage photo here; it appears inside the gold arch.
+- **About page:** your story, photo and milestones.
+
+## Tips
+
+- Photos: use landscape or square photos under 1 MB each. Phone photos are fine.
+- Only show photos of students whose parents have agreed.
+- If something looks wrong after you save, open the same item again and fix it. Every change is saved in history, so nothing is ever lost.
