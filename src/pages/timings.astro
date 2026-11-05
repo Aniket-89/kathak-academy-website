@@ -2,8 +2,43 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { pages } from '../lib/site.ts';
+import timings from '../data/timings.json';
 const p = pages.timings;
+const batches = timings.batches as { batch: string; days: string; time: string; note?: string }[];
 ---
 <Base title={p.seoTitle} description={p.seoDescription}>
   <PageHead heading={p.heading} intro={p.intro} />
+  <section class="section">
+    <div class="container">
+      {batches.length === 0 ? <p class="empty" data-empty>Timings will be posted soon.</p> : (
+        <table class="sched">
+          <thead><tr><th scope="col">Batch</th><th scope="col">Days</th><th scope="col">Time</th></tr></thead>
+          <tbody>
+            {batches.map((b) => (
+              <tr data-row>
+                <th scope="row">{b.batch}{b.note && <small>{b.note}</small>}</th>
+                <td data-label="Days">{b.days}</td>
+                <td data-label="Time" class="time">{b.time}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      <p class="next"><a class="btn btn--teal" href="/register/">Book a free trial class</a></p>
+    </div>
+  </section>
 </Base>
+<style>
+  .sched { width: 100%; border-collapse: collapse; }
+  .sched thead th { text-align: left; font-weight: 500; color: var(--ink-soft); font-size: var(--step--1); padding: 0 1rem 0.75rem; border-bottom: 2px solid var(--gold); }
+  .sched th[scope='row'] { text-align: left; font: 400 var(--step-1)/1.3 var(--font-display); }
+  .sched small { display: block; font: 400 var(--step--1)/1.4 var(--font-body); color: var(--ink-soft); margin-top: 0.2rem; }
+  .sched th, .sched td { padding: 1.1rem 1rem; border-bottom: 1px solid rgba(184, 145, 58, 0.3); vertical-align: top; }
+  .time { font-weight: 700; color: var(--teal); white-space: nowrap; }
+  @media (max-width: 640px) {
+    .sched thead { display: none; }
+    .sched tr { display: grid; padding: 1rem 0; border-bottom: 1px solid rgba(184, 145, 58, 0.3); }
+    .sched th, .sched td { padding: 0.15rem 0; border: 0; }
+  }
+  .next { text-align: center; margin: 3rem auto 0; }
+</style>

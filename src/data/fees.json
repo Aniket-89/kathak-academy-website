@@ -1,0 +1,11 @@
+{
+  "admissionFee": 1500,
+  "admissionNote": "One-time, includes practice ghungroo and a class notebook.",
+  "plans": [
+    { "batch": "Little Feet (5–8 yrs)", "monthly": 1200, "note": "2 classes a week" },
+    { "batch": "Juniors (9–12 yrs)", "monthly": 1500, "note": "2 classes a week" },
+    { "batch": "Seniors (13+ yrs)", "monthly": 2000, "note": "3 classes a week" },
+    { "batch": "Adults", "monthly": 1800, "note": "2 classes a week" }
+  ],
+  "footnote": "Exam fees, costumes and annual day charges are separate and shared well in advance. Siblings get 10% off the monthly fee."
+}

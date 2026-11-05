@@ -1,9 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { pages } from '../lib/site.ts';
+import ClassCards from '../components/ClassCards.astro';
+import { pages, waLink } from '../lib/site.ts';
+import { getClasses } from '../lib/content.ts';
 const p = pages.classes;
+const classes = await getClasses();
 ---
 <Base title={p.seoTitle} description={p.seoDescription}>
   <PageHead heading={p.heading} intro={p.intro} />
+  <section class="section">
+    <div class="container">
+      <ClassCards items={classes} detailed />
+      <p class="next">See the <a href="/timings/">weekly timings</a> and <a href="/fees/">fees</a>, or <a href={waLink()} target="_blank" rel="noopener">ask us on WhatsApp</a> which batch suits your child.</p>
+    </div>
+  </section>
 </Base>
+<style>.next { margin: 3rem auto 0; text-align: center; }</style>

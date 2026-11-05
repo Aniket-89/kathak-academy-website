@@ -2,8 +2,40 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { pages } from '../lib/site.ts';
+import fees from '../data/fees.json';
 const p = pages.fees;
+const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;
+const plans = fees.plans as { batch: string; monthly: number; note?: string }[];
 ---
 <Base title={p.seoTitle} description={p.seoDescription}>
   <PageHead heading={p.heading} intro={p.intro} />
+  <section class="section">
+    <div class="container">
+      {plans.length === 0 ? <p class="empty" data-empty>Please message us for current fees.</p> : (
+        <ul class="plans">
+          {plans.map((f) => (
+            <li>
+              <h2>{f.batch}</h2>
+              <p class="amount">{inr(f.monthly)}<span> / month</span></p>
+              {f.note && <p class="note">{f.note}</p>}
+            </li>
+          ))}
+        </ul>
+      )}
+      <div class="admission">
+        <p><strong>Admission fee: {inr(fees.admissionFee)}</strong>. {fees.admissionNote}</p>
+        <p>{fees.footnote}</p>
+      </div>
+    </div>
+  </section>
 </Base>
+<style>
+  .plans { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .plans li { padding: 2rem 1.5rem; border-radius: 0.75rem; background: var(--sand); border-top: 3px solid var(--gold); }
+  .plans h2 { font-size: var(--step-1); margin-bottom: 0.75rem; }
+  .amount { font: 400 var(--step-3)/1 var(--font-display); color: var(--teal); margin: 0; }
+  .amount span { font: 400 var(--step--1) var(--font-body); color: var(--ink-soft); }
+  .note { margin: 0.6rem 0 0; color: var(--ink-soft); font-size: var(--step--1); }
+  .admission { margin-top: 2.5rem; padding: 1.5rem; border: 1px dashed var(--gold); border-radius: 0.75rem; }
+  .admission p:last-child { margin: 0; color: var(--ink-soft); }
+</style>

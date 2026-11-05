@@ -1,0 +1,9 @@
+{
+  "batches": [
+    { "batch": "Little Feet (5–8 yrs)", "days": "Tuesday & Thursday", "time": "4:30 pm – 5:30 pm" },
+    { "batch": "Juniors (9–12 yrs)", "days": "Tuesday & Thursday", "time": "5:45 pm – 7:00 pm" },
+    { "batch": "Seniors (13+ yrs)", "days": "Monday, Wednesday & Friday", "time": "6:00 pm – 7:30 pm" },
+    { "batch": "Weekend kids batch", "days": "Saturday & Sunday", "time": "9:00 am – 10:15 am", "note": "For children who can't attend on weekdays" },
+    { "batch": "Adults", "days": "Saturday & Sunday", "time": "7:00 am – 8:15 am" }
+  ]
+}
