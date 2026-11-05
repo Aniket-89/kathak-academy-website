@@ -58,12 +58,29 @@ const innerArch = 'M30 430 V194 C30 116 86 64 150 42 C214 64 270 116 270 194 V43
   .hero__grid { display: grid; gap: clamp(2.5rem, 6vw, 4rem); align-items: center; }
   @media (min-width: 900px) { .hero__grid { grid-template-columns: 1.15fr 0.85fr; } }
 
-  .hero__accent { font-size: clamp(2.5rem, 2rem + 3vw, 4rem); line-height: 1; margin-bottom: 0.25em; color: var(--gold-soft); }
-  .hero h1 { font-size: clamp(2.4rem, 1.5rem + 3vw, 4rem); max-width: 15ch; }
-  .hero__sub { font-size: var(--step-1); line-height: 1.55; color: rgba(251, 246, 236, 0.84); max-width: 40ch; }
-  .hero__actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-block: 2rem 1.5rem; }
+  /* Hierarchy, largest to smallest: headline (1) → ornament word (2) → subtitle (3) → guru credit (4).
+     Each level roughly halves in size and drops in brightness, so the eye lands on the headline first. */
+  .hero__accent {
+    display: flex; align-items: center; gap: 1rem;
+    font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.4rem); line-height: 1; margin-bottom: 1.25rem;
+    color: var(--gold-soft);
+  }
+  .hero__accent::after { content: ''; width: 3.5rem; height: 1px; background: currentColor; opacity: 0.6; }
+  .hero h1 {
+    font-size: clamp(2.75rem, 1.4rem + 5vw, 5.25rem); line-height: 1.04; letter-spacing: -0.01em;
+    max-width: 13ch; margin-bottom: 0.45em;
+  }
+  .hero__sub {
+    font-size: clamp(1.05rem, 0.95rem + 0.45vw, 1.3rem); line-height: 1.65;
+    color: rgba(251, 246, 236, 0.76); max-width: 42ch;
+  }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-block: 2.25rem 2rem; }
   .hero__actions .btn--ghost { color: var(--ivory); border-color: rgba(251, 246, 236, 0.5); }
-  .hero__guru { font-size: var(--step--1); color: var(--gold-soft); margin: 0; }
+  .hero__guru {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: var(--step--1); letter-spacing: 0.02em; color: rgba(217, 184, 106, 0.85); margin: 0;
+  }
+  .hero__guru::before { content: ''; width: 1.5rem; height: 1px; background: currentColor; }
 
   .hero__art { color: var(--gold-soft); justify-self: center; width: min(100%, 22rem); }
   @media (min-width: 900px) { .hero__art { width: 100%; max-width: 26rem; } }
