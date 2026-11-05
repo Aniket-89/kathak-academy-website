@@ -1,0 +1,77 @@
+{
+  "home": {
+    "seoTitle": "Bharatanatyam classes for children and adults",
+    "seoDescription": "Learn Bharatanatyam with a patient, experienced guru. Small batches for children from age 5, plus adult classes. Book a free trial class.",
+    "heroAccent": "नृत्य",
+    "heroTitle": "Where little feet learn an ancient language",
+    "heroSubtitle": "Bharatanatyam classes for children from age 5, and for adults who always wished they had started. Small batches, a patient guru, and a stage waiting at the end of every year.",
+    "heroPrimary": "Book a free trial class",
+    "heroSecondary": "See classes and timings",
+    "whyTitle": "Why parents choose us",
+    "whyIntro": "Bharatanatyam gives children far more than dance. It builds posture, focus, memory and a quiet confidence that shows up everywhere else in their lives.",
+    "whyPoints": [
+      { "title": "A guru who knows children", "text": "Over 20 years of teaching, with a gentle, step-by-step approach. No child is rushed, and no child is left behind." },
+      { "title": "Small, safe batches", "text": "At most 12 students per batch, a clean and well-lit studio, and parents are always welcome to watch." },
+      { "title": "Progress you can see", "text": "Yearly exams, an annual day performance, and a clear path all the way to arangetram for those who want it." },
+      { "title": "Rooted in tradition", "text": "We teach the full art: adavus, abhinaya, rhythm, mythology and the meaning behind every movement." }
+    ],
+    "classesTitle": "A class for every age",
+    "galleryTitle": "Moments from the studio",
+    "testimonialsTitle": "What parents tell us",
+    "blogTitle": "From our journal",
+    "adultsTitle": "It's never too late",
+    "adultsText": "Our weekend adult batch is for complete beginners and returning dancers alike. Come for fitness, for culture, or simply for the joy of it.",
+    "ctaTitle": "Come and watch a class",
+    "ctaText": "The first class is free. Bring your child, sit in, and see if it feels right. Just send us a message to pick a day."
+  },
+  "classes": {
+    "seoTitle": "Classes",
+    "seoDescription": "Bharatanatyam batches for ages 5 to adult: beginners, juniors, seniors and adults.",
+    "heading": "Classes",
+    "intro": "Every student starts with the basics and moves up at their own pace. Not sure which batch fits? Send us a message and we'll help you choose."
+  },
+  "timings": {
+    "seoTitle": "Class timings",
+    "seoDescription": "Weekly schedule for every Bharatanatyam batch, on weekdays and weekends.",
+    "heading": "Timings",
+    "intro": "Classes run all year except for a short break in May. Timings may shift slightly before exams and annual day; we always tell parents a week ahead."
+  },
+  "fees": {
+    "seoTitle": "Fees",
+    "seoDescription": "Monthly fees and admission fee for each Bharatanatyam batch.",
+    "heading": "Fees",
+    "intro": "Simple monthly fees, paid at the start of each month. Siblings get 10% off."
+  },
+  "gallery": {
+    "seoTitle": "Gallery",
+    "seoDescription": "Photos and videos from classes, exams and annual day performances.",
+    "heading": "Gallery",
+    "intro": "Classes, rehearsals, festivals and the big day on stage."
+  },
+  "about": {
+    "seoTitle": "About the school and guru",
+    "seoDescription": "Meet our guru and learn about the school's lineage and teaching philosophy.",
+    "heading": "About us",
+    "intro": "A small school with a long tradition behind it."
+  },
+  "testimonials": {
+    "seoTitle": "What parents say",
+    "seoDescription": "Parents and students share their experience of learning Bharatanatyam with us.",
+    "heading": "What parents say",
+    "intro": "Kind words from the families who have danced with us."
+  },
+  "blog": {
+    "seoTitle": "Journal",
+    "seoDescription": "Stories, tips for parents and notes on Bharatanatyam from our guru.",
+    "heading": "Journal",
+    "intro": "Notes from the studio: tips for parents, stories behind the dances, and news from the school."
+  },
+  "register": {
+    "seoTitle": "Register",
+    "seoDescription": "Register for a free Bharatanatyam trial class.",
+    "heading": "Book a free trial class",
+    "intro": "Fill in a few details and we'll call or message you within a day to pick a class time.",
+    "successTitle": "Thank you, we've got your details",
+    "successText": "We'll call or WhatsApp you within a day to fix your trial class."
+  }
+}

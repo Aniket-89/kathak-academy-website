@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { pages } from '../lib/site.ts';
+const p = pages.testimonials;
+---
+<Base title={p.seoTitle} description={p.seoDescription}>
+  <PageHead heading={p.heading} intro={p.intro} />
+</Base>

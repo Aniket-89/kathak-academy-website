@@ -1,0 +1,58 @@
+---
+import { NAV, settings } from '../lib/site.ts';
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+---
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+        <circle cx="20" cy="20" r="11" /><path d="M20 4q5 16 0 32q-5-16 0-32zM4 20q16-5 32 0q-16 5-32 0z" />
+      </svg>
+      <span>{settings.schoolName}</span>
+    </a>
+    <details class="menu">
+      <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+      <nav aria-label="Main">
+        <ul>
+          {NAV.map((n) => <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+        </ul>
+        <a class="btn btn--gold register" href="/register/">Register</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<style>
+  .site-header { background: var(--teal-deep); color: var(--ivory); position: sticky; top: 0; z-index: 40; border-bottom: 1px solid rgba(217, 184, 106, 0.18); }
+  .bar { display: flex; align-items: center; justify-content: space-between; min-height: 4.25rem; }
+  .brand { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--gold-soft); text-decoration: none; font: 400 1.5rem/1 var(--font-display); letter-spacing: 0.03em; }
+  .brand:hover { color: var(--gold-soft); }
+  .brand span { color: var(--ivory); }
+  summary { list-style: none; cursor: pointer; width: 2.75rem; height: 2.75rem; display: grid; place-content: center; gap: 5px; }
+  summary::-webkit-details-marker { display: none; }
+  summary span { display: block; width: 22px; height: 1.5px; background: var(--ivory); transition: transform 0.25s var(--ease), opacity 0.2s; }
+  .menu[open] summary span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .menu[open] summary span:nth-child(2) { opacity: 0; }
+  .menu[open] summary span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+  nav { position: absolute; left: 0; right: 0; top: 100%; background: var(--teal-deep); padding: 1rem var(--gutter) 1.5rem; border-bottom: 1px solid rgba(217, 184, 106, 0.25); }
+  ul { list-style: none; margin: 0 0 1rem; padding: 0; }
+  li a { display: block; padding: 0.6rem 0; color: var(--ivory); text-decoration: none; font-size: 1.15rem; }
+  li a[aria-current='page'] { color: var(--gold-soft); }
+  .register { width: 100%; }
+  @media (min-width: 980px) {
+    summary { display: none; }
+    .menu > nav { display: flex !important; }
+    nav { position: static; display: flex; align-items: center; gap: 1.75rem; padding: 0; border: 0; background: none; }
+    ul { display: flex; gap: 1.5rem; margin: 0; }
+    li a { padding: 0.25rem 0; font-size: 1rem; border-bottom: 1px solid transparent; }
+    li a:hover, li a[aria-current='page'] { color: var(--gold-soft); border-bottom-color: currentColor; }
+    .register { width: auto; min-height: 2.6rem; padding: 0.5rem 1.3rem; }
+  }
+</style>
+<script>
+  // On desktop the menu must always be open; on mobile it starts closed.
+  const menu = document.querySelector<HTMLDetailsElement>('.menu');
+  const mq = window.matchMedia('(min-width: 980px)');
+  const sync = () => { if (menu) menu.open = mq.matches; };
+  sync(); mq.addEventListener('change', sync);
+</script>
