@@ -1,9 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
+import PostCards from '../../components/PostCards.astro';
 import { pages } from '../../lib/site.ts';
+import { getPosts } from '../../lib/content.ts';
 const p = pages.blog;
+const posts = await getPosts();
 ---
 <Base title={p.seoTitle} description={p.seoDescription}>
   <PageHead heading={p.heading} intro={p.intro} />
+  <section class="section"><div class="container"><PostCards items={posts} /></div></section>
 </Base>

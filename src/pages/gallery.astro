@@ -1,9 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import GalleryGrid from '../components/GalleryGrid.astro';
 import { pages } from '../lib/site.ts';
+import { getGallery } from '../lib/content.ts';
 const p = pages.gallery;
+const items = await getGallery();
 ---
 <Base title={p.seoTitle} description={p.seoDescription}>
   <PageHead heading={p.heading} intro={p.intro} />
+  <section class="section"><div class="container"><GalleryGrid items={items} lightbox /></div></section>
 </Base>

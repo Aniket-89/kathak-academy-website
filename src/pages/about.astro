@@ -1,9 +1,41 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import Kolam from '../components/Kolam.astro';
 import { pages } from '../lib/site.ts';
+import about from '../data/about.json';
 const p = pages.about;
+const paras = about.guruStory.split(/\n\s*\n/);
 ---
 <Base title={p.seoTitle} description={p.seoDescription}>
   <PageHead heading={p.heading} intro={p.intro} />
+  <section class="section">
+    <div class="container guru">
+      <img class="guru__img" src={about.guruImage} alt={about.guruTitle} width="600" height="600" />
+      <div>
+        <h2>{about.guruTitle}</h2>
+        {paras.map((t) => <p>{t}</p>)}
+      </div>
+    </div>
+  </section>
+  <section class="section section--sand">
+    <div class="container two">
+      <div><h2>{about.philosophyTitle}</h2><p class="lede">{about.philosophy}</p></div>
+      <div>
+        <h2>{about.achievementsTitle}</h2>
+        <ul class="miles">{about.achievements.map((a) => <li>{a}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+  <section class="section" style="text-align:center"><div class="container"><Kolam variant="border" /><p style="margin:1.5rem auto"><a class="btn btn--teal" href="/register/">Book a free trial class</a></p></div></section>
 </Base>
+<style>
+  .guru { display: grid; gap: 2.5rem 4rem; align-items: center; }
+  @media (min-width: 860px) { .guru { grid-template-columns: 0.8fr 1.2fr; } }
+  .guru__img { width: 100%; max-width: 26rem; aspect-ratio: 3/4; object-fit: cover; border-radius: 13rem 13rem 0.75rem 0.75rem; box-shadow: var(--shadow); justify-self: center; }
+  .two { display: grid; gap: 3rem; }
+  @media (min-width: 860px) { .two { grid-template-columns: 1fr 1fr; } }
+  .miles { list-style: none; padding: 0; margin: 0; }
+  .miles li { padding: 0.8rem 0 0.8rem 1.75rem; border-bottom: 1px solid rgba(184, 145, 58, 0.35); position: relative; }
+  .miles li::before { content: ''; position: absolute; left: 0.2rem; top: 1.35rem; width: 0.55rem; height: 0.55rem; rotate: 45deg; border: 1.5px solid var(--gold); }
+</style>
