@@ -1,14 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import Kolam from '../components/Kolam.astro';
+import Ornament from '../components/Ornament.astro';
 import { pages } from '../lib/site.ts';
 import about from '../data/about.json';
 const p = pages.about;
 const paras = about.guruStory.split(/\n\s*\n/);
 ---
 <Base title={p.seoTitle} description={p.seoDescription}>
-  <PageHead heading={p.heading} intro={p.intro} />
+  <PageHead heading={p.heading} intro={p.intro} image={p.headImage} />
   <section class="section">
     <div class="container guru">
       <img class="guru__img" src={about.guruImage} alt={about.guruTitle} width="600" height="600" />
@@ -27,7 +27,7 @@ const paras = about.guruStory.split(/\n\s*\n/);
       </div>
     </div>
   </section>
-  <section class="section" style="text-align:center"><div class="container"><Kolam variant="border" /><p style="margin:1.5rem auto"><a class="btn btn--teal" href="/register/">Book a free trial class</a></p></div></section>
+  <section class="section" style="text-align:center"><div class="container"><Ornament variant="ghungroo" /><p style="margin:1.5rem auto"><a class="btn btn--teal" href="/register/">Book a free trial class</a></p></div></section>
 </Base>
 <style>
   .guru { display: grid; gap: 2.5rem 4rem; align-items: center; }

@@ -1,11 +1,11 @@
-# Bharatanatyam Dance School Website — Design
+# Kathak Dance School Website — Design
 
 Date: 2026-11-03
 Status: Draft for approval
 
 ## Intent
 
-A website for a traditional Bharatanatyam dance school. It should feel **grand, fresh and beautiful**, with soothing colours and graceful animations, while staying **relatable and welcoming** — a parent should think "this is a serious, beautiful art school" *and* "my child belongs here", never "this is too elite for us".
+A website for a traditional **Kathak** dance school (originally drafted as Bharatanatyam; corrected 2026-11-05). It should feel **grand, fresh and beautiful**, with soothing colours and graceful animations, while staying **relatable and welcoming** — a parent should think "this is a serious, beautiful art school" *and* "my child belongs here", never "this is too elite for us".
 
 The owner (non-technical, comfortable with a GitHub account) must be able to **write blog posts and update all content themselves** through a simple web editor. Hosting must be **free**; the only cost is an optional custom domain.
 
@@ -78,3 +78,10 @@ All content is **placeholder** for now (school name, guru, location, photos, tim
 - Specific fonts (from Google Fonts) within the direction above.
 - Exact animation implementation (CSS vs. small JS), as long as it's smooth and reduced-motion-safe.
 - Image optimisation approach (Astro's built-in image handling preferred).
+
+## Revision 2026-11-05: Kathak, cinematic, wider
+
+- The dance form is **Kathak**. All copy, class levels (tatkar, chakkars, tihais, manch pravesh, Prayag Sangeet Samiti exams) and motifs changed: Mughal multifoil arch, chakkar mandala, ghungroo string (no South Indian kolam).
+- **Cinematic:** full-screen photo hero with a slow push-in, full-bleed quote band ("कथा कहे सो कथक कहावे") with letterbox lines and scroll parallax, photo-backed adults section and inner-page headers.
+- **Wider:** content width 1440px.
+- **Stock photos** from Wikimedia Commons (CC0 and CC BY-SA 4.0), credited on `/credits/`. They show dancers at public performances and are never captioned as the school's students or guru. A test fails if any stock photo is used without a credit.

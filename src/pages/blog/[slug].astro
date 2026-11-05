@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Kolam from '../../components/Kolam.astro';
+import Ornament from '../../components/Ornament.astro';
 import { getPosts, formatDate } from '../../lib/content.ts';
 import { waLink } from '../../lib/site.ts';
 
@@ -23,7 +23,7 @@ const { Content } = await render(post);
     {post.data.cover && <div class="container narrow"><img class="cover" src={post.data.cover} alt="" width="1200" height="800" /></div>}
     <div class="container narrow prose"><Content /></div>
     <div class="container narrow end">
-      <Kolam variant="border" />
+      <Ornament variant="ghungroo" />
       <p>Questions about classes? <a href={waLink()} target="_blank" rel="noopener">Message us on WhatsApp</a> or <a href="/register/">book a free trial class</a>.</p>
     </div>
   </article>

@@ -8,6 +8,6 @@ const p = pages.blog;
 const posts = await getPosts();
 ---
 <Base title={p.seoTitle} description={p.seoDescription}>
-  <PageHead heading={p.heading} intro={p.intro} />
+  <PageHead heading={p.heading} intro={p.intro} image={p.headImage} />
   <section class="section"><div class="container"><PostCards items={posts} /></div></section>
 </Base>

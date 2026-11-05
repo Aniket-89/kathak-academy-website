@@ -2,12 +2,12 @@
 import { NAV, settings, waLink } from '../lib/site.ts';
 import { telHref } from '../lib/whatsapp.ts';
 const tel = telHref(settings.phone);
-import Kolam from './Kolam.astro';
+import Ornament from './Ornament.astro';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="container">
-    <Kolam variant="border" />
+    <Ornament variant="ghungroo" />
     <div class="grid">
       <div>
         <p class="name">{settings.schoolFullName}</p>
@@ -30,7 +30,7 @@ const year = new Date().getFullYear();
         <ul>{NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
       </div>
     </div>
-    <p class="small">© {year} {settings.schoolFullName} · <a href={settings.instagram} target="_blank" rel="noopener">Instagram</a> · <a href={settings.youtube} target="_blank" rel="noopener">YouTube</a></p>
+    <p class="small">© {year} {settings.schoolFullName} · <a href={settings.instagram} target="_blank" rel="noopener">Instagram</a> · <a href={settings.youtube} target="_blank" rel="noopener">YouTube</a> · <a href="/credits/">Photo credits</a></p>
   </div>
 </footer>
 <style>

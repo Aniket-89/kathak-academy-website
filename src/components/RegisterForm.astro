@@ -27,7 +27,7 @@ const r = pages.register;
   <fieldset>
     <legend>Has your child learned dance before?</legend>
     <label class="inline"><input type="radio" name="experience" value="No, complete beginner" checked /> No, complete beginner</label>
-    <label class="inline"><input type="radio" name="experience" value="Yes, some Bharatanatyam" /> Yes, some Bharatanatyam</label>
+    <label class="inline"><input type="radio" name="experience" value="Yes, some Kathak" /> Yes, some Kathak</label>
     <label class="inline"><input type="radio" name="experience" value="Yes, another dance form" /> Yes, another dance form</label>
   </fieldset>
   <label>Anything we should know? <span class="opt">(optional)</span><textarea name="message" rows="4"></textarea></label>
@@ -48,7 +48,7 @@ const r = pages.register;
   .row { display: grid; gap: 1.25rem; }
   @media (min-width: 640px) { .row { grid-template-columns: 1fr 1fr; } }
   label { display: grid; gap: 0.4rem; font-weight: 500; }
-  input:not([type='radio']), select, textarea {
+  input:not([type='radio']):not([type='checkbox']), select, textarea {
     font: inherit; font-weight: 400; color: var(--ink); width: 100%;
     padding: 0.75rem 0.9rem; border: 1.5px solid rgba(43, 35, 32, 0.25); border-radius: 0.6rem; background: #fff;
   }

@@ -1,10 +1,10 @@
 ---
 /**
- * Line-art kolam/mandala that draws itself when it scrolls into view.
+ * Line-art chakkar (spin) mandala or ghungroo string that draws itself when it scrolls into view.
  * Every stroke uses pathLength="1" so the draw animation works at any size.
  */
-interface Props { variant?: 'mandala' | 'border'; class?: string; label?: string; nested?: boolean }
-const { variant = 'mandala', class: cls = '', label, nested = false } = Astro.props;
+interface Props { variant?: 'chakkar' | 'ghungroo'; class?: string; label?: string; nested?: boolean }
+const { variant = 'chakkar', class: cls = '', label, nested = false } = Astro.props;
 const box = nested ? { x: -215, y: -215, width: 430, height: 430 } : {};
 
 const deg = (d: number) => (d * Math.PI) / 180;
@@ -26,9 +26,15 @@ const middle = petals(16, 94, 146, 14, 11.25);
 const outer = petals(32, 152, 192, 7);
 const dotRing = dots(32, 206, 5.625);
 
-const loops = Array.from({ length: 12 }, (_, i) => i);
+// Bells hang from a gently sagging cord: y follows the same quadratic curve.
+const bells = Array.from({ length: 13 }, (_, i) => {
+  const t = (i + 1) / 14;
+  const x = +(4 + 472 * t).toFixed(1);
+  const y = +(14 + 2 * t * (1 - t) * 26).toFixed(1);
+  return { x, y };
+});
 ---
-{variant === 'mandala' ? (
+{variant === 'chakkar' ? (
   <svg class={`kolam draw ${cls}`} {...box} viewBox="-215 -215 430 430" fill="none" stroke="currentColor"
        stroke-width="1.4" stroke-linecap="round" role={label ? 'img' : undefined}
        aria-label={label} aria-hidden={label ? undefined : 'true'}>
@@ -39,11 +45,16 @@ const loops = Array.from({ length: 12 }, (_, i) => i);
     {dotRing.map((d, i) => <circle cx={d.x} cy={d.y} r="2.4" pathLength="1" style={`--i:${30 + i / 4}`} />)}
   </svg>
 ) : (
-  <svg class={`kolam kolam--border draw ${cls}`} viewBox="0 0 480 40" fill="none" stroke="currentColor"
+  <svg class={`kolam kolam--border draw ${cls}`} viewBox="0 0 480 56" fill="none" stroke="currentColor"
        stroke-width="1.3" stroke-linecap="round" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
-    <path pathLength="1" d={`M0 20 ${loops.map((i) => `C${i * 40 + 10} 0 ${i * 40 + 30} 0 ${i * 40 + 40} 20 S${i * 40 + 70} 40 ${i * 40 + 80} 20`).filter((_, i) => i % 2 === 0).join(' ')}`} />
-    <path pathLength="1" style="--i:3" d={`M0 20 ${loops.map((i) => `C${i * 40 + 10} 40 ${i * 40 + 30} 40 ${i * 40 + 40} 20 S${i * 40 + 70} 0 ${i * 40 + 80} 20`).filter((_, i) => i % 2 === 0).join(' ')}`} />
-    {loops.map((i) => <circle cx={i * 40 + 20} cy="20" r="2" pathLength="1" style={`--i:${6 + i / 2}`} />)}
+    <path pathLength="1" d="M4 14 Q240 40 476 14" />
+    {bells.map((b, i) => (
+      <g style={`--i:${3 + i / 2}`}>
+        <path pathLength="1" d={`M${b.x} ${b.y} v5`} />
+        <circle pathLength="1" cx={b.x} cy={b.y + 12} r="6.5" />
+        <path pathLength="1" d={`M${b.x - 3} ${b.y + 15} h6`} />
+      </g>
+    ))}
   </svg>
 )}
 <style>

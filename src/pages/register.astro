@@ -6,7 +6,7 @@ import { pages, settings } from '../lib/site.ts';
 const p = pages.register;
 ---
 <Base title={p.seoTitle} description={p.seoDescription}>
-  <PageHead heading={p.heading} intro={p.intro} />
+  <PageHead heading={p.heading} intro={p.intro} image={p.headImage} />
   <section class="section">
     <div class="container layout">
       <RegisterForm />

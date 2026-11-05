@@ -7,7 +7,7 @@ const p = pages.timings;
 const batches = timings.batches as { batch: string; days: string; time: string; note?: string }[];
 ---
 <Base title={p.seoTitle} description={p.seoDescription}>
-  <PageHead heading={p.heading} intro={p.intro} />
+  <PageHead heading={p.heading} intro={p.intro} image={p.headImage} />
   <section class="section">
     <div class="container">
       {batches.length === 0 ? <p class="empty" data-empty>Timings will be posted soon.</p> : (

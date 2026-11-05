@@ -1,8 +1,8 @@
 ---
-title: "Your child's first Bharatanatyam class: what to bring"
+title: "Your child's first Kathak class: what to bring"
 description: "A short checklist for parents, from what to wear to how to help a nervous little dancer settle in."
 date: 2026-10-20
-cover: /images/placeholders/photo-2.svg
+cover: /images/stock/chakkar-varanasi.webp
 draft: false
 ---
 
@@ -18,8 +18,8 @@ A comfortable salwar kameez or a t-shirt with leggings is perfect. Tie a dupatta
 - A small towel
 - A notebook for older children
 
-Ghungroo (ankle bells) are not needed in the first few months. We'll tell you when your child is ready.
+Ghungroo (ankle bells) are not needed in the first few months; children learn tatkar barefoot first. We'll tell you when your child is ready for their first pair.
 
 ## Helping a shy child settle in
 
-Parents are welcome to sit in for the first class. Most children relax within fifteen minutes, once the rhythm games begin.
+Parents are welcome to sit in for the first class. Most children relax within fifteen minutes, once the rhythm clapping begins.

@@ -8,7 +8,7 @@ const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;
 const plans = fees.plans as { batch: string; monthly: number; note?: string }[];
 ---
 <Base title={p.seoTitle} description={p.seoDescription}>
-  <PageHead heading={p.heading} intro={p.intro} />
+  <PageHead heading={p.heading} intro={p.intro} image={p.headImage} />
   <section class="section">
     <div class="container">
       {plans.length === 0 ? <p class="empty" data-empty>Please message us for current fees.</p> : (

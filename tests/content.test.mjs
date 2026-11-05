@@ -16,8 +16,8 @@ test('draft posts are not listed and get no page', () => {
   assert.ok(!read('../dist/blog/index.html').includes('draft-annual-day-recap'));
 });
 test('a post with no cover still renders', () => {
-  const html = read('../dist/blog/what-is-an-arangetram/index.html');
-  assert.match(html, /<h1[^>]*>What is an arangetram/);
+  const html = read('../dist/blog/what-is-a-manch-pravesh/index.html');
+  assert.match(html, /<h1[^>]*>What is a manch pravesh/);
 });
 test('gallery page has items and a lightbox dialog', () => {
   const html = read('../dist/gallery/index.html');

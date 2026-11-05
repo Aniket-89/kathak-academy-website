@@ -6,24 +6,30 @@ import ClassCards from '../components/ClassCards.astro';
 import Quotes from '../components/Quotes.astro';
 import PostCards from '../components/PostCards.astro';
 import GalleryGrid from '../components/GalleryGrid.astro';
-import Kolam from '../components/Kolam.astro';
+import Ornament from '../components/Ornament.astro';
+import QuoteBand from '../components/QuoteBand.astro';
 import { pages, waLink } from '../lib/site.ts';
 import { getClasses, getGallery, getPosts, getTestimonials } from '../lib/content.ts';
 
 const h = pages.home;
 const classes = (await getClasses()).filter((c) => !c.data.adult);
-const gallery = (await getGallery()).slice(0, 6);
+const gallery = (await getGallery()).slice(0, 7);
 const quotes = (await getTestimonials()).slice(0, 3);
 const posts = (await getPosts()).slice(0, 3);
 ---
-<Base title={h.seoTitle} description={h.seoDescription}>
+<Base title={h.seoTitle} description={h.seoDescription} image={h.bandImage}>
   <Hero />
 
-  <section class="section why">
+  <section class="section why" id="why">
     <div class="container why__grid">
       <div class="why__head">
         <h2>{h.whyTitle}</h2>
         <p class="lede">{h.whyIntro}</p>
+        {h.whyImage && (
+          <figure class="why__photo">
+            <img src={h.whyImage} alt={h.whyImageAlt} loading="lazy" width="1800" height="1011" />
+          </figure>
+        )}
       </div>
       <ul class="why__list">
         {h.whyPoints.map((p) => (
@@ -38,6 +44,8 @@ const posts = (await getPosts()).slice(0, 3);
     </div>
   </section>
 
+  <QuoteBand image={h.bandImage} quote={h.bandQuote} translation={h.bandQuoteTranslation} />
+
   <section class="section section--sand">
     <div class="container">
       <SectionHeading title={h.classesTitle} link={{ href: '/classes/', label: 'All classes and timings' }} />
@@ -46,9 +54,9 @@ const posts = (await getPosts()).slice(0, 3);
   </section>
 
   <section class="adults">
+    {h.adultsImage && <img class="adults__img" src={h.adultsImage} alt="" loading="lazy" width="1600" height="1168" />}
     <div class="container adults__inner">
-      <Kolam class="adults__kolam" />
-      <div>
+      <div class="adults__text">
         <h2>{h.adultsTitle}</h2>
         <p class="lede">{h.adultsText}</p>
         <a class="btn btn--gold" href="/classes/#adults">About the adult batch</a>
@@ -79,7 +87,7 @@ const posts = (await getPosts()).slice(0, 3);
 
   <section class="section cta">
     <div class="container cta__inner">
-      <Kolam variant="border" />
+      <Ornament variant="ghungroo" />
       <h2>{h.ctaTitle}</h2>
       <p class="lede">{h.ctaText}</p>
       <div class="cta__actions">
@@ -91,23 +99,30 @@ const posts = (await getPosts()).slice(0, 3);
 </Base>
 
 <style>
-  .why__grid { display: grid; gap: 2.5rem 5rem; }
-  @media (min-width: 900px) {
-    .why__grid { grid-template-columns: 0.9fr 1.1fr; }
-    .why__head { position: sticky; top: 7rem; align-self: start; }
+  .why__grid { display: grid; gap: 3rem 6rem; }
+  @media (min-width: 960px) {
+    .why__grid { grid-template-columns: 1fr 1fr; }
+    .why__head { position: sticky; top: 6rem; align-self: start; }
   }
-  .why__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; }
+  .why__photo { margin: 2rem 0 0; border-radius: 1rem; overflow: hidden; box-shadow: var(--shadow); }
+  .why__photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .why__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; align-content: start; }
   .why__list li { display: grid; grid-template-columns: auto 1fr; gap: 1.1rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(184, 145, 58, 0.3); }
   .why__list li:last-child { border-bottom: 0; padding-bottom: 0; }
   .why__list svg { color: var(--gold); margin-top: 0.35rem; }
   .why__list h3 { font-size: var(--step-1); margin-bottom: 0.3em; }
   .why__list p { margin: 0; color: var(--ink-soft); }
 
-  .adults { background: var(--teal); color: var(--ivory); overflow: hidden; }
-  .adults__inner { display: grid; align-items: center; gap: 2rem; padding-block: clamp(3.5rem, 7vw, 5.5rem); }
-  @media (min-width: 800px) { .adults__inner { grid-template-columns: 18rem 1fr; gap: 4rem; } }
-  .adults :global(.adults__kolam) { width: min(18rem, 60vw); color: var(--gold-soft); justify-self: center; }
+  .adults { position: relative; isolation: isolate; overflow: hidden; background: var(--teal-deep); color: var(--ivory); }
+  .adults__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 75% 30%; }
+  .adults::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(6, 31, 39, 0.95) 0%, rgba(6, 31, 39, 0.82) 38%, rgba(6, 31, 39, 0.1) 70%); }
+  .adults__inner { display: grid; justify-items: start; padding-block: clamp(6rem, 14vw, 11rem); }
+  .adults__text { max-width: 32rem; }
   .adults .lede { color: rgba(251, 246, 236, 0.85); }
+  @media (max-width: 760px) {
+    .adults::before { background: linear-gradient(0deg, rgba(6, 31, 39, 0.95) 30%, rgba(6, 31, 39, 0.35) 100%); }
+    .adults__inner { padding-top: 16rem; }
+  }
 
   .cta { background: linear-gradient(var(--ivory), var(--lotus-soft)); text-align: center; }
   .cta__inner { display: flex; flex-direction: column; align-items: center; }

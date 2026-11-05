@@ -130,6 +130,8 @@ content:
           - { name: heroSecondary, label: Second button text, type: string }
           - { name: whyTitle, label: "\"Why us\" heading", type: string }
           - { name: whyIntro, label: "\"Why us\" intro", type: text }
+          - { name: whyImage, label: "\"Why us\" photo", type: image }
+          - { name: whyImageAlt, label: "\"Why us\" photo description (for blind visitors)", type: string }
           - name: whyPoints
             label: "\"Why us\" points"
             type: object
@@ -137,9 +139,13 @@ content:
             fields:
               - { name: title, label: Title, type: string }
               - { name: text, label: Text, type: text }
+          - { name: bandImage, label: Quote band photo, type: image }
+          - { name: bandQuote, label: Quote (Hindi), type: string }
+          - { name: bandQuoteTranslation, label: Quote translation, type: string }
           - { name: classesTitle, label: Classes section heading, type: string }
           - { name: adultsTitle, label: Adults section heading, type: string }
           - { name: adultsText, label: Adults section text, type: text }
+          - { name: adultsImage, label: Adults section photo, type: image }
           - { name: galleryTitle, label: Gallery section heading, type: string }
           - { name: testimonialsTitle, label: Testimonials section heading, type: string }
           - { name: blogTitle, label: Journal section heading, type: string }
@@ -153,6 +159,7 @@ content:
           - { name: seoDescription, label: Google description, type: text }
           - { name: heading, label: Heading, type: string }
           - { name: intro, label: Intro text, type: text }
+          - { name: headImage, label: Header photo (optional), type: image }
       - name: timings
         label: Timings page
         type: object
@@ -161,6 +168,7 @@ content:
           - { name: seoDescription, label: Google description, type: text }
           - { name: heading, label: Heading, type: string }
           - { name: intro, label: Intro text, type: text }
+          - { name: headImage, label: Header photo (optional), type: image }
       - name: fees
         label: Fees page
         type: object
@@ -169,6 +177,7 @@ content:
           - { name: seoDescription, label: Google description, type: text }
           - { name: heading, label: Heading, type: string }
           - { name: intro, label: Intro text, type: text }
+          - { name: headImage, label: Header photo (optional), type: image }
       - name: gallery
         label: Gallery page
         type: object
@@ -177,6 +186,7 @@ content:
           - { name: seoDescription, label: Google description, type: text }
           - { name: heading, label: Heading, type: string }
           - { name: intro, label: Intro text, type: text }
+          - { name: headImage, label: Header photo (optional), type: image }
       - name: about
         label: About page
         type: object
@@ -185,6 +195,7 @@ content:
           - { name: seoDescription, label: Google description, type: text }
           - { name: heading, label: Heading, type: string }
           - { name: intro, label: Intro text, type: text }
+          - { name: headImage, label: Header photo (optional), type: image }
       - name: testimonials
         label: Testimonials page
         type: object
@@ -193,6 +204,7 @@ content:
           - { name: seoDescription, label: Google description, type: text }
           - { name: heading, label: Heading, type: string }
           - { name: intro, label: Intro text, type: text }
+          - { name: headImage, label: Header photo (optional), type: image }
       - name: blog
         label: Journal page
         type: object
@@ -201,6 +213,7 @@ content:
           - { name: seoDescription, label: Google description, type: text }
           - { name: heading, label: Heading, type: string }
           - { name: intro, label: Intro text, type: text }
+          - { name: headImage, label: Header photo (optional), type: image }
       - name: register
         label: Register page
         type: object
@@ -209,6 +222,7 @@ content:
           - { name: seoDescription, label: Google description, type: text }
           - { name: heading, label: Heading, type: string }
           - { name: intro, label: Intro text, type: text }
+          - { name: headImage, label: Header photo (optional), type: image }
           - { name: successTitle, label: Thank-you heading, type: string }
           - { name: successText, label: Thank-you text, type: text }
 

@@ -8,7 +8,7 @@ const p = pages.classes;
 const classes = await getClasses();
 ---
 <Base title={p.seoTitle} description={p.seoDescription}>
-  <PageHead heading={p.heading} intro={p.intro} />
+  <PageHead heading={p.heading} intro={p.intro} image={p.headImage} />
   <section class="section">
     <div class="container">
       <ClassCards items={classes} detailed />
