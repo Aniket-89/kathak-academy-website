@@ -1,0 +1,84 @@
+---
+import { pages, settings } from '../lib/site.ts';
+import Kolam from './Kolam.astro';
+const h = pages.home;
+// Ogee "temple arch" outline, shared by the frame, its inner line and the photo clip.
+const arch = 'M14 430 V190 C14 104 78 46 150 22 C222 46 286 104 286 190 V430 Z';
+const innerArch = 'M30 430 V194 C30 116 86 64 150 42 C214 64 270 116 270 194 V430';
+---
+<section class="hero">
+  <Kolam class="hero__bg" />
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <p class="hero__accent accent" lang="sa">{h.heroAccent}</p>
+      <h1>{h.heroTitle}</h1>
+      <p class="hero__sub">{h.heroSubtitle}</p>
+      <div class="hero__actions">
+        <a class="btn btn--gold" href="/register/">{h.heroPrimary}</a>
+        <a class="btn btn--ghost" href="/classes/">{h.heroSecondary}</a>
+      </div>
+      <p class="hero__guru">Taught by {settings.guruName}</p>
+    </div>
+
+    <div class="hero__art">
+      <svg class="arch draw in-view" viewBox="0 0 300 440" fill="none" stroke="currentColor" stroke-linecap="round"
+           role="img" aria-label={settings.heroImage ? `${settings.schoolName} dancer` : 'Gold kolam inside a temple arch'}>
+        <defs><clipPath id="arch-clip"><path d={arch} /></clipPath></defs>
+        {settings.heroImage ? (
+          <image href={settings.heroImage} x="0" y="0" width="300" height="440" preserveAspectRatio="xMidYMid slice" clip-path="url(#arch-clip)" class="arch__photo" />
+        ) : (
+          <g clip-path="url(#arch-clip)">
+            <rect width="300" height="440" fill="rgba(217,184,106,0.06)" stroke="none" />
+            <g transform="translate(150 255) scale(0.62)" class="arch__mandala">
+              <Kolam nested />
+            </g>
+          </g>
+        )}
+        <path d={arch} pathLength="1" stroke-width="2" style="--i:0" />
+        <path d={innerArch} pathLength="1" stroke-width="1" style="--i:4" />
+        <circle cx="150" cy="12" r="5" pathLength="1" stroke-width="1.5" style="--i:8" />
+        <path d="M150 0 V-14" pathLength="1" stroke-width="1.5" style="--i:9" />
+        <path d="M0 438 H300" pathLength="1" stroke-width="2" style="--i:2" />
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative; overflow: hidden; isolation: isolate;
+    background: radial-gradient(120% 90% at 75% 40%, #12596b 0%, var(--teal-deep) 60%);
+    color: var(--ivory);
+    padding-block: clamp(3rem, 7vw, 6rem) clamp(4rem, 8vw, 7rem);
+  }
+  .hero :global(.hero__bg) {
+    position: absolute; z-index: -1; width: min(70rem, 160vw); left: 50%; top: 50%; translate: -50% -50%;
+    color: var(--gold-soft); opacity: 0.08;
+  }
+  .hero__grid { display: grid; gap: clamp(2.5rem, 6vw, 4rem); align-items: center; }
+  @media (min-width: 900px) { .hero__grid { grid-template-columns: 1.15fr 0.85fr; } }
+
+  .hero__accent { font-size: clamp(2.5rem, 2rem + 3vw, 4rem); line-height: 1; margin-bottom: 0.25em; color: var(--gold-soft); }
+  .hero h1 { font-size: var(--step-4); max-width: 14ch; }
+  .hero__sub { font-size: var(--step-1); line-height: 1.55; color: rgba(251, 246, 236, 0.84); max-width: 40ch; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-block: 2rem 1.5rem; }
+  .hero__actions .btn--ghost { color: var(--ivory); border-color: rgba(251, 246, 236, 0.5); }
+  .hero__guru { font-size: var(--step--1); color: var(--gold-soft); margin: 0; }
+
+  .hero__art { color: var(--gold-soft); justify-self: center; width: min(100%, 22rem); }
+  @media (min-width: 900px) { .hero__art { width: 100%; max-width: 26rem; } }
+  .arch { overflow: visible; width: 100%; height: auto; }
+  .arch path, .arch circle { animation-duration: 2.8s; }
+  .arch :global(.kolam) { color: var(--gold-soft); }
+  .arch__photo { animation: fade 1.6s 1s var(--ease) both; }
+
+  /* One orchestrated load: arch draws, then the text rises in after it. */
+  .hero__text > * { animation: rise 1s var(--ease) both; }
+  .hero__text > :nth-child(1) { animation-delay: 0.3s; }
+  .hero__text > :nth-child(2) { animation-delay: 0.45s; }
+  .hero__text > :nth-child(3) { animation-delay: 0.6s; }
+  .hero__text > :nth-child(4) { animation-delay: 0.75s; }
+  .hero__text > :nth-child(5) { animation-delay: 0.9s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  @keyframes fade { from { opacity: 0; } }
+</style>

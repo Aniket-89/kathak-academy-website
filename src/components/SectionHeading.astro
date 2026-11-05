@@ -1,0 +1,19 @@
+---
+interface Props { title: string; intro?: string; link?: { href: string; label: string }; align?: 'start' | 'center' }
+const { title, intro, link, align = 'start' } = Astro.props;
+---
+<div class:list={['sh', `sh--${align}`]}>
+  <div>
+    <h2>{title}</h2>
+    {intro && <p class="lede">{intro}</p>}
+  </div>
+  {link && <a class="sh__link" href={link.href}>{link.label}</a>}
+</div>
+<style>
+  .sh { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .sh--center { flex-direction: column; align-items: center; text-align: center; }
+  .sh--center p { margin-inline: auto; }
+  .sh h2 { margin-bottom: 0.35em; }
+  .sh p { margin-bottom: 0; }
+  .sh__link { font-weight: 500; white-space: nowrap; }
+</style>

@@ -1,8 +1,118 @@
 ---
 import Base from '../layouts/Base.astro';
-import { pages } from '../lib/site.ts';
+import Hero from '../components/Hero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ClassCards from '../components/ClassCards.astro';
+import Quotes from '../components/Quotes.astro';
+import PostCards from '../components/PostCards.astro';
+import GalleryGrid from '../components/GalleryGrid.astro';
+import Kolam from '../components/Kolam.astro';
+import { pages, waLink } from '../lib/site.ts';
+import { getClasses, getGallery, getPosts, getTestimonials } from '../lib/content.ts';
+
 const h = pages.home;
+const classes = (await getClasses()).filter((c) => !/adult/i.test(c.data.name));
+const gallery = (await getGallery()).slice(0, 6);
+const quotes = (await getTestimonials()).slice(0, 3);
+const posts = (await getPosts()).slice(0, 3);
 ---
 <Base title={h.seoTitle} description={h.seoDescription}>
-  <h1>{h.heroTitle}</h1>
+  <Hero />
+
+  <section class="section why">
+    <div class="container why__grid">
+      <div class="why__head">
+        <h2>{h.whyTitle}</h2>
+        <p class="lede">{h.whyIntro}</p>
+      </div>
+      <ul class="why__list">
+        {h.whyPoints.map((p) => (
+          <li>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">
+              <circle cx="12" cy="12" r="3" /><path d="M12 2q4 10 0 20q-4-10 0-20zM2 12q10-4 20 0q-10 4-20 0z" />
+            </svg>
+            <div><h3>{p.title}</h3><p>{p.text}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container">
+      <SectionHeading title={h.classesTitle} link={{ href: '/classes/', label: 'All classes and timings' }} />
+      <ClassCards items={classes} />
+    </div>
+  </section>
+
+  <section class="adults">
+    <div class="container adults__inner">
+      <Kolam class="adults__kolam" />
+      <div>
+        <h2>{h.adultsTitle}</h2>
+        <p class="lede">{h.adultsText}</p>
+        <a class="btn btn--gold" href="/classes/#adults">About the adult batch</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading title={h.galleryTitle} link={{ href: '/gallery/', label: 'Open the gallery' }} />
+      <GalleryGrid items={gallery} />
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container">
+      <SectionHeading title={h.testimonialsTitle} link={{ href: '/testimonials/', label: 'Read more from parents' }} />
+      <Quotes items={quotes} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading title={h.blogTitle} link={{ href: '/blog/', label: 'Read the journal' }} />
+      <PostCards items={posts} />
+    </div>
+  </section>
+
+  <section class="section cta">
+    <div class="container cta__inner">
+      <Kolam variant="border" />
+      <h2>{h.ctaTitle}</h2>
+      <p class="lede">{h.ctaText}</p>
+      <div class="cta__actions">
+        <a class="btn btn--teal" href="/register/">{h.heroPrimary}</a>
+        <a class="btn btn--ghost" href={waLink()} target="_blank" rel="noopener">Message us on WhatsApp</a>
+      </div>
+    </div>
+  </section>
 </Base>
+
+<style>
+  .why__grid { display: grid; gap: 2.5rem 5rem; }
+  @media (min-width: 900px) {
+    .why__grid { grid-template-columns: 0.9fr 1.1fr; }
+    .why__head { position: sticky; top: 7rem; align-self: start; }
+  }
+  .why__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; }
+  .why__list li { display: grid; grid-template-columns: auto 1fr; gap: 1.1rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(184, 145, 58, 0.3); }
+  .why__list li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .why__list svg { color: var(--gold); margin-top: 0.35rem; }
+  .why__list h3 { font-size: var(--step-1); margin-bottom: 0.3em; }
+  .why__list p { margin: 0; color: var(--ink-soft); }
+
+  .adults { background: var(--teal); color: var(--ivory); overflow: hidden; }
+  .adults__inner { display: grid; align-items: center; gap: 2rem; padding-block: clamp(3.5rem, 7vw, 5.5rem); }
+  @media (min-width: 800px) { .adults__inner { grid-template-columns: 18rem 1fr; gap: 4rem; } }
+  .adults :global(.adults__kolam) { width: min(18rem, 60vw); color: var(--gold-soft); justify-self: center; }
+  .adults .lede { color: rgba(251, 246, 236, 0.85); }
+
+  .cta { background: linear-gradient(var(--ivory), var(--lotus-soft)); text-align: center; }
+  .cta__inner { display: flex; flex-direction: column; align-items: center; }
+  .cta h2 { margin-top: 1.5rem; }
+  .cta .lede { margin-inline: auto; }
+  .cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; margin-top: 1rem; }
+  .cta .btn--ghost { color: var(--teal); }
+</style>

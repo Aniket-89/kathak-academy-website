@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { items: CollectionEntry<'classes'>[]; detailed?: boolean }
+const { items, detailed = false } = Astro.props;
+---
+{items.length === 0 ? (
+  <p class="empty" data-empty>Class details are coming soon. Message us to ask about batches.</p>
+) : (
+  <ul class="cards">
+    {items.map((c) => (
+      <li class="card" id={c.id}>
+        <p class="card__age">{c.data.ageGroup}</p>
+        <h3>{c.data.name}</h3>
+        <p>{c.data.summary}</p>
+        {detailed && <dl><div><dt>Level</dt><dd>{c.data.level}</dd></div><div><dt>Class length</dt><dd>{c.data.duration}</dd></div></dl>}
+      </li>
+    ))}
+  </ul>
+)}
+<style>
+  .cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .card {
+    background: var(--ivory); border: 1px solid rgba(184, 145, 58, 0.35);
+    border-radius: 10rem 10rem 0.75rem 0.75rem; padding: 3.25rem 1.5rem 1.75rem; text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .card__age { display: inline-block; margin: 0 0 0.9rem; padding: 0.2rem 0.85rem; border-radius: 999px; background: var(--lotus-soft); color: #8c3f3a; font-size: var(--step--1); font-weight: 500; }
+  .card h3 { font-size: var(--step-2); margin-bottom: 0.4em; }
+  .card p { margin-inline: auto; color: var(--ink-soft); }
+  dl { display: flex; justify-content: center; gap: 1.5rem; margin: 1rem 0 0; padding-top: 1rem; border-top: 1px solid rgba(184, 145, 58, 0.3); font-size: var(--step--1); }
+  dt { color: var(--ink-soft); } dd { margin: 0; font-weight: 700; }
+</style>

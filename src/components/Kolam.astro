@@ -3,8 +3,9 @@
  * Line-art kolam/mandala that draws itself when it scrolls into view.
  * Every stroke uses pathLength="1" so the draw animation works at any size.
  */
-interface Props { variant?: 'mandala' | 'border'; class?: string; label?: string }
-const { variant = 'mandala', class: cls = '', label } = Astro.props;
+interface Props { variant?: 'mandala' | 'border'; class?: string; label?: string; nested?: boolean }
+const { variant = 'mandala', class: cls = '', label, nested = false } = Astro.props;
+const box = nested ? { x: -215, y: -215, width: 430, height: 430 } : {};
 
 const deg = (d: number) => (d * Math.PI) / 180;
 const petals = (count: number, r1: number, r2: number, w: number, offset = 0) =>
@@ -28,7 +29,7 @@ const dotRing = dots(32, 206, 5.625);
 const loops = Array.from({ length: 12 }, (_, i) => i);
 ---
 {variant === 'mandala' ? (
-  <svg class={`kolam draw ${cls}`} viewBox="-215 -215 430 430" fill="none" stroke="currentColor"
+  <svg class={`kolam draw ${cls}`} {...box} viewBox="-215 -215 430 430" fill="none" stroke="currentColor"
        stroke-width="1.4" stroke-linecap="round" role={label ? 'img' : undefined}
        aria-label={label} aria-hidden={label ? undefined : 'true'}>
     {rings.map((r, i) => <circle r={r} pathLength="1" style={`--i:${i}`} />)}
