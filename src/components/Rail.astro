@@ -7,7 +7,7 @@ const DIGITS = ['१', '२', '३', '४', '५', '६', '७', '८', '९'];
 const path = Astro.url.pathname;
 const items = chapters
   ? chapters.map((c) => ({ href: `#${c.id}`, label: c.label, on: false }))
-  : [{ href: '/', label: 'Home' }, ...NAV, { href: '/register/', label: 'Register' }].map((n) => ({ ...n, on: n.href !== '/' && path.startsWith(n.href) }));
+  : [...NAV, { href: '/register/', label: 'Register' }].map((n) => ({ ...n, on: path.startsWith(n.href) }));
 ---
 <nav class="rail" data-rail aria-label={chapters ? 'On this page' : 'Pages'}>
   <ol>{items.slice(0, 9).map((c, i) => <li><a href={c.href} aria-label={c.label} title={c.label} aria-current={c.on ? 'page' : undefined}><span>{DIGITS[i]}</span></a></li>)}</ol>

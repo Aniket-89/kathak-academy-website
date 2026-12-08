@@ -1,0 +1,60 @@
+{
+  "show": true,
+  "seoTitle": "Choreography for weddings and events",
+  "seoDescription": "Dance choreography for weddings, sangeets, schools and stage events, for beginners and trained dancers.",
+  "heading": "Choreography",
+  "intro": "Tell us the occasion and the song. We'll make a dance that suits you, and teach it until you enjoy it.",
+  "headImage": "/images/stock/khajuraho-solo.webp",
+  "servicesTitle": "What we choreograph",
+  "services": [
+    {
+      "title": "Weddings and sangeet",
+      "text": "Family and friends' dances, from grandparents to the little ones, with easy steps that look good together.",
+      "image": "/images/stock/red-studio.webp"
+    },
+    {
+      "title": "Couple dances",
+      "text": "A dance for two, made around your song and how much time you have to practice.",
+      "image": "/images/stock/silhouette-spin.webp"
+    },
+    {
+      "title": "Schools and colleges",
+      "text": "Annual days, competitions and cultural programs, for large groups of any age.",
+      "image": "/images/stock/khajuraho-temple.webp"
+    },
+    {
+      "title": "Stage and corporate",
+      "text": "Kathak and fusion pieces for festivals, launches and office events.",
+      "image": "/images/stock/khajuraho-blue.webp"
+    }
+  ],
+  "stepsTitle": "How it works",
+  "steps": [
+    {
+      "title": "Tell us about the day",
+      "text": "The date, the song, and who will be dancing."
+    },
+    {
+      "title": "We plan the dance",
+      "text": "We suggest a style, the number of rehearsals and a price."
+    },
+    {
+      "title": "You rehearse with us",
+      "text": "At our studio, or at a place that suits your group."
+    },
+    {
+      "title": "You perform",
+      "text": "One last run-through, and then you enjoy it."
+    }
+  ],
+  "videosTitle": "Dances we have made",
+  "videos": [],
+  "formTitle": "Ask about your event",
+  "formText": "We'll call or WhatsApp you within a day. There's no charge for asking.",
+  "successTitle": "Thank you, we've got your details",
+  "successText": "We'll call or WhatsApp you within a day to talk about your event.",
+  "whatsappMessage": "Namaste! I would like to ask about choreography for an event.",
+  "homeTitle": "Dancing at a wedding?",
+  "homeText": "We choreograph sangeets, couple dances, annual days and stage shows. You don't need any dance experience.",
+  "homeImage": "/images/stock/khajuraho-spin.webp"
+}

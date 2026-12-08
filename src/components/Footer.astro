@@ -1,5 +1,5 @@
 ---
-import { NAV, pages, settings, waLink } from '../lib/site.ts';
+import { NAV, MORE, pages, settings, waLink } from '../lib/site.ts';
 import { telHref } from '../lib/whatsapp.ts';
 import Hook from './Hook.astro';
 import Swirl from './Swirl.astro';
@@ -19,7 +19,7 @@ const h = pages.home;
   <div class="cols">
     <div class="wide">
       <p class="soft">Navigation</p>
-      <ul>{NAV.map((n) => <li><a class="go" href={n.href}><Hook />{n.label}</a></li>)}</ul>
+      <ul>{[...NAV, ...MORE].map((n) => <li><a class="go" href={n.href}><Hook />{n.label}</a></li>)}</ul>
     </div>
     <div>
       <p class="soft">Talk to us</p>

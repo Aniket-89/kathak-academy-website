@@ -1,18 +1,14 @@
 ---
-import { settings, pages, waLink } from '../lib/site.ts';
+import EnquiryForm from './EnquiryForm.astro';
+import { pages } from '../lib/site.ts';
 import { getClasses } from '../lib/content.ts';
 const classes = await getClasses();
 const r = pages.register;
 ---
-<form class="reg" method="POST" action="https://api.web3forms.com/submit" data-reg>
-  <input type="hidden" name="access_key" value={settings.web3formsKey} />
-  <input type="hidden" name="subject" value={`New trial class request — ${settings.schoolName}`} />
-  <input type="hidden" name="from_name" value={`${settings.schoolName} website`} />
-  <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
-
+<EnquiryForm subject="New trial class request" button="Request a trial class" successTitle={r.successTitle} successText={r.successText}>
   <div class="row">
     <label>Parent's name<input name="parent_name" required autocomplete="name" /></label>
-    <label>Phone (WhatsApp)<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9+\s\-]{8,16}" title="Phone number, e.g. +91 98765 43210" /></label>
+    <label>Phone (WhatsApp)<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" pattern="(?:[0-9+ ]|-){8,16}" title="Phone number, e.g. +91 98765 43210" /></label>
   </div>
   <div class="row">
     <label>Child's name<input name="child_name" required /></label>
@@ -31,56 +27,4 @@ const r = pages.register;
     <label class="inline"><input type="radio" name="experience" value="Yes, another dance form" /> Yes, another dance form</label>
   </fieldset>
   <label>Anything we should know? <span class="opt">(optional)</span><textarea name="message" rows="4"></textarea></label>
-
-  <button class="btn btn--solid" type="submit">Request a trial class</button>
-  <p class="status" role="status" aria-live="polite"></p>
-  <p class="alt">Prefer to chat? <a href={waLink()} target="_blank" rel="noopener">Message us on WhatsApp</a> instead.</p>
-</form>
-
-<div class="done" hidden data-done>
-  <h2>{r.successTitle}</h2>
-  <p class="lead">{r.successText}</p>
-  <a class="btn" href="/">Back to home</a>
-</div>
-
-<style>
-  .reg { display: grid; gap: 2rem; }
-  .reg[hidden] { display: none; }
-  .row { display: grid; gap: 2rem; }
-  @media (min-width: 640px) { .row { grid-template-columns: 1fr 1fr; align-items: end; } }
-  label { display: grid; gap: 0.25rem; color: var(--soft); }
-  input:not([type='radio']):not([type='checkbox']), select, textarea { font: 400 1.125rem/1.4 var(--text); color: var(--ink); width: 100%; padding: 0.6rem 0; border: 0; border-bottom: 1px solid #767676; border-radius: 0; background: transparent; }
-  input:not([type='radio']):focus, select:focus, textarea:focus { outline: 0; border-bottom-color: var(--ink); box-shadow: 0 2px 0 #000; }
-  input:user-invalid { border-color: #b3261e !important; }
-  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
-  legend { color: var(--soft); margin-bottom: 0.6rem; padding: 0; }
-  .inline { display: flex; align-items: center; gap: 0.75rem; color: var(--ink); }
-  .inline input { accent-color: var(--ink); width: 1.15rem; height: 1.15rem; }
-  button { justify-self: start; }
-  button[disabled] { opacity: 0.6; cursor: progress; }
-  .status { margin: 0; color: #b3261e; } .status:empty { display: none; }
-  .alt { margin: 0; color: var(--soft); }
-  .done h2 { margin-bottom: 2rem; font-size: var(--t-3); }
-</style>
-
-<script>
-  // Progressive enhancement: without JS the form posts normally to Web3Forms.
-  const form = document.querySelector<HTMLFormElement>('[data-reg]');
-  const done = document.querySelector<HTMLElement>('[data-done]');
-  form?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const btn = form.querySelector('button')!;
-    const status = form.querySelector('.status')!;
-    btn.disabled = true; btn.textContent = 'Sending…'; status.textContent = '';
-    try {
-      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok || json.success === false) throw new Error(json.message || `HTTP ${res.status}`);
-      form.hidden = true;
-      if (done) { done.hidden = false; done.querySelector('h2')?.setAttribute('tabindex', '-1'); done.querySelector('h2')?.focus(); }
-    } catch {
-      status.textContent = "Your request didn't go through. Check your connection and try again, or message us on WhatsApp.";
-      btn.disabled = false; btn.textContent = 'Request a trial class';
-    }
-  });
-</script>
+</EnquiryForm>

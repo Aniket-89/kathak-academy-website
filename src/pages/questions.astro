@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { waLink } from '../lib/site.ts';
+import q from '../data/questions.json';
+// Lets Google read the questions and answers.
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: q.items.map((i) => ({ '@type': 'Question', name: i.question, acceptedAnswer: { '@type': 'Answer', text: i.answer } })) }).replace(/</g, '\\u003c');
+---
+<Base title={q.seoTitle} description={q.seoDescription}>
+  <PageHead heading={q.heading} intro={q.intro} image={q.headImage} />
+  <section class="sec">
+    <div class="list">
+      {q.items.map((i) => <details><summary><h2 class="t-5">{i.question}</h2><span class="plus" aria-hidden="true"></span></summary><p class="lead">{i.answer}</p></details>)}
+    </div>
+    <p class="after"><a class="btn" href={waLink()} target="_blank" rel="noopener">Ask us something else</a></p>
+  </section>
+  <script is:inline type="application/ld+json" set:html={ld}></script>
+</Base>
+<style>
+  .list { padding-top: 5rem; }
+  details { border-top: 1px solid var(--line); }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.75rem var(--pad); cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline-offset: -4px; }
+  h2 { text-wrap: pretty; }
+  .plus { flex: none; position: relative; width: 1rem; height: 1rem; }
+  .plus::before, .plus::after { content: ''; position: absolute; inset: 50% 0 auto; height: 1px; background: currentColor; transition: transform 0.35s var(--ease); }
+  .plus::after { transform: rotate(90deg); }
+  details[open] .plus::after { transform: none; }
+  details p { padding: 0 var(--pad) 2.25rem; max-width: 44rem; animation: show 0.35s var(--ease); }
+  @keyframes show { from { opacity: 0; transform: translateY(-0.4rem); } }
+  .after { display: flex; justify-content: center; padding: 3.75rem 0 5rem; }
+  @media (min-width: 1000px) { summary, details p { margin-left: 25%; } details p { margin-left: 25%; } summary { margin-right: 25%; padding-inline: var(--pad); } }
+</style>

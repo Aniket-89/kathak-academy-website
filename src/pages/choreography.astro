@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import c from '../data/choreography.json';
+import { youtubeId } from '../lib/youtube.ts';
+const list: { title: string; youtube: string }[] = c.videos ?? [];
+const videos = list.map((v) => ({ title: v.title, id: youtubeId(v.youtube) })).filter((v) => v.id);
+---
+<Base title={c.seoTitle} description={c.seoDescription} image={c.headImage || undefined}>
+  <PageHead heading={c.heading} intro={c.intro} image={c.headImage} />
+
+  <section class="sec">
+    <div class="open"><h2 class="t-3">{c.servicesTitle}</h2></div>
+    <ul class="four swipe svc" data-in>
+      {c.services.map((s) => (
+        <li>
+          {s.image && <img src={s.image} alt="" loading="lazy" />}
+          <h3 class="t-5">{s.title}</h3>
+          <p class="soft">{s.text}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="after"><a class="btn" href="#enquire">{c.formTitle}</a></p>
+  </section>
+
+  <section class="sec sec--dark how">
+    <h2 class="t-2">{c.stepsTitle}</h2>
+    <ol>{c.steps.map((s, i) => <li><span class="soft" aria-hidden="true">{i + 1}</span><div><h3 class="t-5">{s.title}</h3><p class="soft">{s.text}</p></div></li>)}</ol>
+  </section>
+
+  {videos.length > 0 && (
+    <section class="sec sec--dark rule">
+      <div class="open"><h2 class="t-3">{c.videosTitle}</h2></div>
+      <ul class="four swipe vids" data-in>
+        {videos.map((v) => (
+          <li><a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener"><img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" /><h3 class="t-5">{v.title}</h3><span class="go">Watch on YouTube</span></a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="sec ask" id="enquire">
+    <div><h2 class="t-2">{c.formTitle}</h2><p class="lead">{c.formText}</p></div>
+    <div>
+      <EnquiryForm subject="New choreography enquiry" button="Send enquiry" successTitle={c.successTitle} successText={c.successText} whatsapp={c.whatsappMessage}>
+        <div class="row">
+          <label>Your name<input name="name" required autocomplete="name" /></label>
+          <label>Phone (WhatsApp)<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" pattern="(?:[0-9+ ]|-){8,16}" title="Phone number, e.g. +91 98765 43210" /></label>
+        </div>
+        <label>Occasion
+          <select name="occasion">
+            {c.services.map((s) => <option value={s.title}>{s.title}</option>)}
+            <option value="Something else">Something else</option>
+          </select>
+        </label>
+        <div class="row">
+          <label>Event date <span>(a guess is fine)</span><input name="event_date" type="date" /></label>
+          <label>City or venue<input name="city" /></label>
+        </div>
+        <label>How many people will dance?<input name="dancers" type="number" min="1" max="500" inputmode="numeric" /></label>
+        <label>Songs or ideas <span>(optional)</span><textarea name="message" rows="4"></textarea></label>
+      </EnquiryForm>
+    </div>
+  </section>
+</Base>
+<style>
+  .svc img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; margin-bottom: 1.9rem; }
+  .svc p { margin-top: 0.75rem; }
+  .after { display: flex; justify-content: center; padding: 3.75rem 0 5rem; }
+  .how { display: grid; gap: 2.5rem 0; padding-block: 5.5rem 6rem; }
+  .how > h2 { padding-inline: var(--pad); }
+  ol { list-style: none; margin: 0; padding: 0; }
+  ol li { display: grid; grid-template-columns: 3rem 1fr; padding: 1.75rem var(--pad); border-top: 1px solid var(--line); }
+  ol li:last-child { border-bottom: 1px solid var(--line); }
+  ol p { margin-top: 0.5rem; }
+  .vids a { text-decoration: none; display: block; } .vids img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 1.5rem; }
+  .ask { display: grid; padding-block: 2.5rem 4rem; scroll-margin-top: var(--bar); }
+  .ask > div { padding: 2rem var(--pad); min-width: 0; }
+  .ask .lead { margin-top: 1.5rem; max-width: 30rem; }
+  @media (min-width: 1000px) { .how, .ask { grid-template-columns: 1fr 1fr; } .how, .ask { padding-block: 7.5rem; } .ask > div { padding-block: 0; } .ask > div:last-child { padding-right: 5rem; } }
+</style>

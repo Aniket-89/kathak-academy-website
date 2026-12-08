@@ -2,7 +2,7 @@
 import Mega from './Mega.astro';
 interface Props { heading: string; intro?: string; image?: string }
 const { heading, intro, image } = Astro.props;
-const oneWord = heading.length <= 10;
+const oneWord = heading.length <= 10 || !heading.includes(' ');
 ---
 <header class="sec sec--dark ph">
   {oneWord ? <Mega text={heading} as="h1" /> : <h1 class="t-1 long">{heading}</h1>}

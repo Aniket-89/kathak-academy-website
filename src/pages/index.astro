@@ -13,6 +13,7 @@ import PostCards from '../components/PostCards.astro';
 import Hook from '../components/Hook.astro';
 import { pages, settings } from '../lib/site.ts';
 import about from '../data/about.json';
+import choreography from '../data/choreography.json';
 import timings from '../data/timings.json';
 import { getClasses, getGallery, getPosts, getTestimonials } from '../lib/content.ts';
 
@@ -94,13 +95,24 @@ const chapters = [
     {h.adultsImage && <img src={h.adultsImage} alt="" loading="lazy" />}
   </section>
 
+  {choreography.show && (
+    <section class="sec sec--dark adults flip">
+      <div class="txt">
+        <h2 class="t-2">{choreography.homeTitle}</h2>
+        <p class="lead">{choreography.homeText}</p>
+        <a class="go" href="/choreography/">About choreography <Hook /></a>
+      </div>
+      {choreography.homeImage && <img src={choreography.homeImage} alt="" loading="lazy" />}
+    </section>
+  )}
+
   <Stage id="stage" title={h.galleryTitle} items={gallery} />
 
   <section class="sec" id="parents">
     <Mega text={h.parentsWord} />
     <h2 class="visually-hidden">{h.testimonialsTitle}</h2>
     <Quotes items={quotes} />
-    <p class="after"><a class="btn" href="/testimonials/">Read more from parents <Hook /></a></p>
+    <p class="after btns"><a class="btn" href="/testimonials/">Read more from parents <Hook /></a><a class="btn" href="/questions/">Questions parents ask <Hook /></a></p>
   </section>
 
   <section class="sec rule" id="journal">
@@ -156,6 +168,7 @@ const chapters = [
   .adults img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 45%; margin-bottom: var(--rail); }
   @media (min-width: 1000px) { .adults { grid-template-columns: 1fr 1fr; } .adults .txt { padding-block: 6rem; } .adults img { aspect-ratio: auto; height: 42.8rem; margin: 0; } }
 
+  @media (min-width: 1000px) { .flip img { order: -1; } }
   .jr { font-size: var(--t-2); }
   @media (min-width: 1000px) { .jr { font-size: var(--t-1); } }
   .arrows { display: none; }

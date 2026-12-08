@@ -1,0 +1,53 @@
+{
+  "seoTitle": "Questions parents ask",
+  "seoDescription": "What age to start Kathak, what to wear, fees, missed classes, exams and more.",
+  "heading": "Questions",
+  "intro": "What parents usually ask before the first class.",
+  "headImage": "",
+  "items": [
+    {
+      "question": "What age can my child start?",
+      "answer": "From age 5. Our Little Feet batch is for ages 5 to 8."
+    },
+    {
+      "question": "Can boys join?",
+      "answer": "Yes. Kathak has always been danced by men and women, and many of its great gurus are men."
+    },
+    {
+      "question": "Is the trial class really free?",
+      "answer": "Yes. Your child joins one class, you can watch, and you decide afterwards."
+    },
+    {
+      "question": "What should my child wear?",
+      "answer": "A comfortable salwar kameez, or a t-shirt with leggings, with long hair tied back. Kathak is danced barefoot."
+    },
+    {
+      "question": "Do we need to buy ghungroo?",
+      "answer": "Practice ghungroo and a class notebook are included in the admission fee. Children start wearing them after the first few months."
+    },
+    {
+      "question": "My child is very shy. Will that be a problem?",
+      "answer": "Not at all. You can sit in on the first class, and most children relax within fifteen minutes."
+    },
+    {
+      "question": "How big are the batches?",
+      "answer": "At most 12 students."
+    },
+    {
+      "question": "What happens if we miss a class?",
+      "answer": "Tell us on WhatsApp. Where we can, we'll fit your child into another batch that week."
+    },
+    {
+      "question": "Are there exams and performances?",
+      "answer": "Yes. There are graded exams every year and an annual day on stage in December. Students can also work towards manch pravesh, their first solo performance."
+    },
+    {
+      "question": "Are there any extra costs?",
+      "answer": "Exam fees, costumes and annual day charges are separate, and we tell you well in advance. Siblings get 10% off the monthly fee."
+    },
+    {
+      "question": "I'm an adult who has never danced. Can I join?",
+      "answer": "Yes. The weekend adult batch is for complete beginners as well as returning dancers."
+    }
+  ]
+}

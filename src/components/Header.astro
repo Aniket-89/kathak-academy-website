@@ -1,5 +1,5 @@
 ---
-import { NAV, settings, pages, waLink } from '../lib/site.ts';
+import { NAV, MORE, settings, pages, waLink } from '../lib/site.ts';
 const path = Astro.url.pathname;
 ---
 <header class="bar" data-bar>
@@ -7,8 +7,8 @@ const path = Astro.url.pathname;
     <summary aria-label="Menu"><i></i><i></i></summary>
     <nav aria-label="Main">
       <ul>
-        {NAV.map((n, i) => <li style={`--i:${i}`}><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
-        <li style={`--i:${NAV.length}`}><a href="/register/" aria-current={path.startsWith('/register/') ? 'page' : undefined}>Book a trial</a></li>
+        {[...NAV, ...MORE].map((n, i) => <li style={`--i:${i}`}><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+        <li style={`--i:${NAV.length + MORE.length}`}><a href="/register/" aria-current={path.startsWith('/register/') ? 'page' : undefined}>Book a trial</a></li>
       </ul>
       <p><a href={waLink()} target="_blank" rel="noopener">Message us on WhatsApp</a></p>
     </nav>
@@ -41,7 +41,7 @@ const path = Astro.url.pathname;
   nav { position: fixed; inset: 0; overflow: auto; background: rgba(4, 8, 10, 0.86); backdrop-filter: blur(10px); padding: calc(var(--bar) + 1.25rem) 1rem 2rem; display: flex; flex-direction: column; justify-content: space-between; text-align: center; animation: fade 0.25s; }
   ul { list-style: none; margin: 0; padding: 0; }
   li { animation: drop 0.7s var(--ease) both; animation-delay: calc(var(--i) * 45ms); }
-  li a { position: relative; display: inline-block; padding: 0.4rem 0.75rem; font: 400 min(3.25rem, 8.2vh)/1.1 var(--display); letter-spacing: -0.03em; text-transform: uppercase; text-decoration: none; color: rgba(255, 255, 255, 0.46); transition: color 0.25s; }
+  li a { position: relative; display: inline-block; padding: 0.4rem 0.75rem; font: 400 min(3.25rem, 5.6vh)/1.1 var(--display); letter-spacing: -0.03em; text-transform: uppercase; text-decoration: none; color: rgba(255, 255, 255, 0.46); transition: color 0.25s; }
   li a::before { content: ''; position: absolute; left: -1.1rem; top: 0.9rem; width: 1px; height: 0.6rem; background: #fff; opacity: 0; transition: opacity 0.25s; }
   li a:hover, li a:focus-visible, ul:not(:hover) li a[aria-current] { color: #fff; }
   li a:hover::before, ul:not(:hover) li a[aria-current]::before { opacity: 1; }

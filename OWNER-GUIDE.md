@@ -22,6 +22,11 @@ For a video, paste the YouTube video ID: the letters after `v=` in the link.
 
 Open **Timings**, **Fees** or **Classes**, edit, and **Save**.
 
+## Choreography and questions
+
+- **Choreography page:** edit the services and steps, or paste YouTube links under **Videos**. If you don't take bookings, untick **Show choreography in the menu and on the homepage**.
+- **Questions parents ask:** add, change or remove questions and answers.
+
 ## Change any other text
 
 - **Page text and Google titles:** every heading and paragraph on every page, plus how each page appears on Google.

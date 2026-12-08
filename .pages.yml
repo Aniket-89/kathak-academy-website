@@ -112,6 +112,71 @@ content:
       - { name: achievementsTitle, label: Milestones heading, type: string }
       - { name: achievements, label: Milestones, type: string, list: true }
 
+  - name: choreography
+    label: Choreography page
+    type: file
+    path: src/data/choreography.json
+    format: json
+    fields:
+      - { name: show, label: Show choreography in the menu and on the homepage, type: boolean, default: true }
+      - { name: seoTitle, label: Google title, type: string }
+      - { name: seoDescription, label: Google description, type: text }
+      - { name: heading, label: Heading, type: string }
+      - { name: intro, label: Intro text, type: text }
+      - { name: headImage, label: Header photo (optional), type: image }
+      - { name: servicesTitle, label: Services heading, type: string }
+      - name: services
+        label: Services
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: text, label: Text, type: text }
+          - { name: image, label: Photo (optional), type: image }
+      - { name: stepsTitle, label: Steps heading, type: string }
+      - name: steps
+        label: Steps
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: text, label: Text, type: text }
+      - { name: videosTitle, label: Videos heading (hidden until you add a video), type: string }
+      - name: videos
+        label: Videos
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: youtube, label: "YouTube link (paste the full link)", type: string, required: true }
+      - { name: formTitle, label: Form heading, type: string }
+      - { name: formText, label: Form text, type: text }
+      - { name: successTitle, label: Thank-you heading, type: string }
+      - { name: successText, label: Thank-you text, type: text }
+      - { name: whatsappMessage, label: Pre-filled WhatsApp message, type: string }
+      - { name: homeTitle, label: Homepage section heading, type: string }
+      - { name: homeText, label: Homepage section text, type: text }
+      - { name: homeImage, label: Homepage section photo, type: image }
+
+  - name: questions
+    label: Questions parents ask
+    type: file
+    path: src/data/questions.json
+    format: json
+    fields:
+      - { name: seoTitle, label: Google title, type: string }
+      - { name: seoDescription, label: Google description, type: text }
+      - { name: heading, label: Heading, type: string }
+      - { name: intro, label: Intro text, type: text }
+      - { name: headImage, label: Header photo (optional), type: image }
+      - name: items
+        label: Questions
+        type: object
+        list: true
+        fields:
+          - { name: question, label: Question, type: string, required: true }
+          - { name: answer, label: Answer, type: text, required: true }
+
   - name: pages
     label: Page text and Google titles
     type: file

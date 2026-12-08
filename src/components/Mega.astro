@@ -6,11 +6,11 @@ const { text, as: Tag = 'h2' } = Astro.props;
 <div class="mega" data-rise style={`--n:${Math.max(5, text.length)}`}><Tag><span>{text}</span></Tag></div>
 <style>
   .mega { padding: 7.5rem 0 4.5rem; text-align: center; margin-inline: calc(-1 * var(--rail)); }
-  .mega :is(h1, h2) { overflow: clip; overflow-clip-margin: 0.02em; font-size: min(var(--t-mega), calc((100vw - 1.5rem) * 1.42 / var(--n))); line-height: 0.94; letter-spacing: -0.03em; white-space: nowrap; }
+  .mega :is(h1, h2) { overflow: clip; overflow-clip-margin: 0.02em; font-size: min(var(--t-mega), calc((100vw - 1.5rem) * 1.42 / var(--n))); line-height: 0.94; padding-bottom: 0.16em; margin-bottom: -0.16em; letter-spacing: -0.03em; white-space: nowrap; }
   .mega span { display: inline-block; }
   @media (max-width: 999px) { .mega { padding-block: 5rem 2.5rem; } }
   @media (prefers-reduced-motion: no-preference) {
-    :global(.js) .mega span { transform: translateY(102%); transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1); }
+    :global(.js) .mega span { transform: translateY(125%); transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1); }
     :global(.js) .mega:global(.in) span { transform: none; }
   }
 </style>
