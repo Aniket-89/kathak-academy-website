@@ -1,0 +1,12 @@
+---
+// A gold lotus-and-mango rangoli in a soft lamplight haze, turning slowly behind dark sections.
+---
+<div class="mandala" aria-hidden="true"><img src="/images/mandala.svg" alt="" width="980" height="980" loading="lazy" /></div>
+<style>
+  .mandala { position: absolute; inset: 0; z-index: 0; overflow: clip; pointer-events: none; mask-image: linear-gradient(transparent, #000 18%, #000 78%, transparent); }
+  .mandala::before { content: ''; position: absolute; left: 50%; top: 50%; width: min(95rem, 220vw); aspect-ratio: 1.5; translate: -50% -50%; background: radial-gradient(closest-side, rgba(222, 170, 78, 0.25), rgba(206, 146, 58, 0.11) 45%, transparent); animation: glow 9s ease-in-out infinite alternate; }
+  /* Fainter in the middle, where the words are. */
+  img { position: absolute; left: 50%; top: 50%; width: min(64rem, 175vw); height: auto; max-width: none; translate: -50% -50%; opacity: 0.42; mask-image: radial-gradient(closest-side, rgba(0, 0, 0, 0.3) 35%, #000 72%); animation: turn 240s linear infinite; }
+  @keyframes turn { to { rotate: 360deg; } }
+  @keyframes glow { from { opacity: 0.7; } to { opacity: 1; } }
+</style>

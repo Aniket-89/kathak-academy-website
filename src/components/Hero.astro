@@ -15,8 +15,8 @@ const { heroImage, heroVideo, heroVideoSmall } = settings;
 </section>
 <style>
   .hero { position: relative; height: 88svh; min-height: 30rem; background: var(--ink); color: #fff; overflow: hidden; }
-  video, img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.72); }
-  .hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)) var(--rail) 0 / 1px 100% no-repeat, linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)) calc(100% - var(--rail)) 0 / 1px 100% no-repeat, linear-gradient(rgba(4, 8, 10, 0.55), transparent 22%); }
+  video, img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.8); }
+  .hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)) var(--rail) 0 / 1px 100% no-repeat, linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)) calc(100% - var(--rail)) 0 / 1px 100% no-repeat, radial-gradient(34rem 20rem at 50% calc(100% - 17rem), rgba(4, 8, 10, 0.72), rgba(4, 8, 10, 0.5) 45%, transparent), linear-gradient(rgba(4, 8, 10, 0.55), transparent 22%); }
   .say { position: absolute; z-index: 1; inset: auto 0 14%; text-align: center; display: grid; justify-items: center; gap: 1.9rem; }
   h1 { max-width: 6.2em; animation: up 1.4s 0.2s var(--ease) both; }
   .say p { animation: up 1.4s 0.5s var(--ease) both; }
@@ -28,6 +28,7 @@ const { heroImage, heroVideo, heroVideoSmall } = settings;
   /* Same shape as the reference: a full-width 16:9 frame, headline a fixed distance above its bottom edge. */
   @media (min-width: 1000px) { .hero { height: 55.556vw; min-height: 0; } .say { bottom: 7.4rem; } }
   @media (max-width: 999px) { .hero { height: calc(100svh - var(--foot)); } .say { inset: 0; align-content: center; gap: 1.25rem; } }
+  @media (max-width: 999px) { .hero::after { background: linear-gradient(rgba(4, 8, 10, 0.35), transparent 14%, rgba(4, 8, 10, 0.6) 32%, rgba(4, 8, 10, 0.6) 52%, rgba(4, 8, 10, 0.15) 72%); } }
   @media (max-width: 479px) { .hero { height: 216vw; } .say { inset: 57.5vw 0 auto; } }
 </style>
 <script>

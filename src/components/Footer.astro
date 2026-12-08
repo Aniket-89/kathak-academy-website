@@ -2,12 +2,12 @@
 import { NAV, MORE, pages, settings, waLink } from '../lib/site.ts';
 import { telHref } from '../lib/whatsapp.ts';
 import Hook from './Hook.astro';
-import Swirl from './Swirl.astro';
+import Mandala from './Mandala.astro';
 const tel = telHref(settings.phone);
 const h = pages.home;
 ---
 <footer class="sec sec--dark foot" id="contact">
-  <Swirl />
+  <Mandala />
   <div class="open">
     <h2 class="t-2">{h.ctaTitle}</h2>
     <p>{h.ctaText}</p>
