@@ -24,6 +24,12 @@ const quotes = (await getTestimonials()).slice(0, 3);
 const posts = (await getPosts()).slice(0, 4);
 const [first, ...rest] = settings.schoolFullName.split(' ');
 const bols = 'dha dhin dhin dha dha dhin dhin dha dha tin tin ta ta dhin dhin dha'.split(' ');
+// Tells Google this is a local school, with its address and phone.
+const business = JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'LocalBusiness', name: settings.schoolFullName, description: h.seoDescription,
+  url: Astro.site, image: new URL('/og.jpg', Astro.site), telephone: settings.phone || undefined, email: settings.email || undefined, address: settings.address, hasMap: settings.mapUrl || undefined,
+  sameAs: [settings.instagram, settings.youtube].filter((u) => /^https?:\/\/[^/]+\/./.test(u ?? '')),
+}).split('<').join('\\u003c');
 const chapters = [
   { id: 'top', label: 'Welcome' }, { id: 'why', label: h.whyTitle }, { id: 'classes', label: 'Classes' },
   { id: 'timings', label: 'Timings' }, { id: 'guru', label: 'How we teach' }, { id: 'stage', label: h.galleryTitle },
@@ -31,6 +37,7 @@ const chapters = [
 ];
 ---
 <Base title={h.seoTitle} description={h.seoDescription} chapters={chapters}>
+  <script is:inline type="application/ld+json" set:html={business}></script>
   <Hero />
 
   <section class="sec sec--dark intro">

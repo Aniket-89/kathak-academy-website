@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found" description="This page could not be found." hidden>
+  <section class="sec sec--dark nf">
+    <h1 class="t-1">Page not found</h1>
+    <p class="lead">It may have moved, or the link may have a typing mistake.</p>
+    <div class="btns"><a class="btn btn--solid" href="/">Go to the homepage</a><a class="btn" href="/classes/">See our classes</a></div>
+  </section>
+</Base>
+<style>
+  .nf { min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 2rem; padding-block: 8rem; text-align: center; }
+  h1 { max-width: 7em; } p { padding-inline: 1rem; }
+</style>

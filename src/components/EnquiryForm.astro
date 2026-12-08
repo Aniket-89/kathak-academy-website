@@ -14,6 +14,7 @@ const { subject, button, successTitle, successText, whatsapp } = Astro.props;
     <slot />
     <button class="btn btn--solid" type="submit">{button}</button>
     <p class="status" role="status" aria-live="polite"></p>
+    <p class="alt">We use your details only to reply and arrange things with you. <a href="/privacy/">Privacy</a></p>
     <p class="alt">Prefer to chat? <a href={waLink(whatsapp)} target="_blank" rel="noopener">Message us on WhatsApp</a> instead.</p>
   </form>
   <div class="done" hidden>

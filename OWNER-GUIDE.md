@@ -35,6 +35,6 @@ Open **Timings**, **Fees** or **Classes**, edit, and **Save**.
 
 ## Tips
 
-- Photos: use landscape or square photos under 1 MB each. Phone photos are fine.
+- Photos: phone photos are fine, as JPG or PNG. Large ones are made smaller for visitors automatically. iPhone HEIC photos won't show, so save them as JPG first.
 - Only show photos of students whose parents have agreed.
 - If something looks wrong after you save, open the same item again and fix it. Every change is saved in history, so nothing is ever lost.

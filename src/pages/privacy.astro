@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { settings, waLink } from '../lib/site.ts';
+---
+<Base title="Privacy" description={`How ${settings.schoolFullName} uses the details you send us.`}>
+  <PageHead heading="Privacy" intro="We use your details to arrange classes, and for nothing else." />
+  <section class="sec">
+    <div class="prose">
+      <h2 class="t-4">What we ask for</h2>
+      <p>When you fill in a form, we receive what you type: your name and phone number and, for a trial class, your child's name and age. Please send a child's details only if you are their parent or guardian.</p>
+      <h2 class="t-4">What we do with it</h2>
+      <p>We use it to reply to you and to arrange classes or events. We don't sell it or use it for advertising. We keep it only for as long as we need it.</p>
+      <h2 class="t-4">Who else handles it</h2>
+      <p>Web3Forms delivers our forms to us by email. If you message us on WhatsApp, WhatsApp's own privacy policy applies. This website is hosted by Cloudflare, loads its lettering from Google, and shows some videos from YouTube. Those companies can see basic technical details, such as your IP address.</p>
+      <p>We don't use cookies or visitor tracking of our own.</p>
+      <h2 class="t-4">Photos of students</h2>
+      <p>We show a student's photo or video only if their parent or guardian agrees. If you change your mind, tell us and we'll take it down.</p>
+      <h2 class="t-4">Your choices</h2>
+      <p>You can ask to see, correct or delete what we hold about you or your child. <a href={waLink('Namaste! I have a question about my details.')} target="_blank" rel="noopener">Message us on WhatsApp</a>{settings.email && <> or email <a href={`mailto:${settings.email}`}>{settings.email}</a></>}.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .prose { max-width: 46rem; margin-inline: auto; padding: 3rem var(--pad) 7.5rem; font-size: 1.125rem; line-height: 1.65; }
+  h2 { margin: 3rem 0 1rem; } p + p { margin-top: 1rem; }
+</style>
