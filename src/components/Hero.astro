@@ -3,41 +3,29 @@ import { pages, settings } from '../lib/site.ts';
 const h = pages.home;
 const { heroImage, heroVideo, heroVideoSmall } = settings;
 ---
-<section class="hero" aria-label="Welcome">
-  <div class="stage">
-    {heroVideo
-      ? <video muted loop playsinline preload="none" poster={heroImage} data-hero data-src={heroVideo} data-small={heroVideoSmall || heroVideo} aria-hidden="true"></video>
-      : <img src={heroImage} alt="" fetchpriority="high" />}
-    <h1>{h.heroTitle}</h1>
+<section class="hero" id="top" aria-label="Welcome">
+  {heroVideo
+    ? <video muted loop playsinline preload="none" poster={heroImage} data-hero data-src={heroVideo} data-small={heroVideoSmall || heroVideo} aria-hidden="true"></video>
+    : <img src={heroImage} alt="" fetchpriority="high" />}
+  <div class="say">
+    <h1 class="t-1">{h.heroTitle}</h1>
+    <p class="lead">{settings.tagline}</p>
   </div>
   {heroVideo && <button class="toggle" type="button" data-video-toggle hidden>Pause video</button>}
 </section>
-<section class="sec sec--dark sec--ruled under" aria-label="Start here">
-  <div class="cols cols-2">
-    <p class="lead pad">{h.heroSubtitle}</p>
-    <div class="acts">
-      <a class="btn btn--light" href="/register/">{h.heroPrimary}</a>
-      <a class="btn btn--line" href="/classes/">{h.heroSecondary}</a>
-    </div>
-  </div>
-</section>
 <style>
-  .hero { position: relative; height: calc(100svh - 4.5rem); min-height: 30rem; background: #000; color: #fff; overflow: hidden; }
-  .stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #000, transparent 30%); }
-  .stage { position: absolute; inset: 0; isolation: isolate; display: grid; place-items: center; animation: up 1.8s var(--ease) both; }
-  @keyframes up { from { opacity: 0; } }
-  video, img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  video, img { filter: brightness(0.72); }
-  h1 { position: relative; z-index: 1; text-align: center; max-width: 9.5em; padding-inline: 1rem; font-size: clamp(3.6rem, min(12vw, 21vh), 14rem); line-height: 0.88; }
-  .toggle { position: absolute; right: var(--rail); bottom: 0.75rem; padding: 0.6rem 0; background: none; border: 0; color: #fff; font: 400 var(--small) var(--font-body); cursor: pointer; }
-  .toggle:hover { text-decoration: underline; text-underline-offset: 0.25em; }
-  .under { border-top: 1px solid var(--line); }
-  .under p { margin: 0; max-width: 34em; padding-block: clamp(2rem, 4vw, 3.5rem); }
-  .acts { display: grid; }
-  .acts .btn { min-height: 5rem; min-width: 0; }
-  .acts .btn--line { border-width: 0; }
-  @media (min-width: 1000px) { .acts { grid-template-columns: 1fr 1fr; } .acts .btn { min-height: 100%; } }
-  @media (max-width: 999px) { .acts { margin-inline: calc(-1 * var(--rail)); } }
+  .hero { position: relative; height: 88svh; min-height: 30rem; background: var(--ink); color: #fff; overflow: hidden; }
+  video, img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.72); }
+  .hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)) var(--rail) 0 / 1px 100% no-repeat, linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)) calc(100% - var(--rail)) 0 / 1px 100% no-repeat, linear-gradient(rgba(4, 8, 10, 0.55), transparent 22%); }
+  .say { position: absolute; z-index: 1; inset: auto 0 14%; text-align: center; display: grid; justify-items: center; gap: 1.9rem; }
+  h1 { max-width: 6.2em; animation: up 1.4s 0.2s var(--ease) both; }
+  .say p { animation: up 1.4s 0.5s var(--ease) both; }
+  @keyframes up { from { opacity: 0; transform: translateY(1.5rem); } }
+  .say, .toggle { transition: opacity 0.25s; }
+  :global(html:has(.menu[open])) :is(.say, .toggle) { opacity: 0; }
+  .toggle { position: absolute; z-index: 2; right: calc(var(--rail) + 1rem); bottom: 0.5rem; min-height: 2.75rem; background: none; border: 0; color: rgba(255, 255, 255, 0.85); font: 400 var(--t-small) var(--text); cursor: pointer; }
+  .toggle:hover { color: #fff; text-decoration: underline; text-underline-offset: 0.25em; }
+  @media (max-width: 999px) { .hero { height: calc(100svh - var(--foot)); } .say { inset: 0; align-content: center; gap: 1.25rem; } }
 </style>
 <script>
   const v = document.querySelector<HTMLVideoElement>('[data-hero]');

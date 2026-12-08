@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import CallToAction from '../components/CallToAction.astro';
 import PageHead from '../components/PageHead.astro';
 import { pages } from '../lib/site.ts';
 import timings from '../data/timings.json';
@@ -9,33 +8,29 @@ const batches = timings.batches as { batch: string; days: string; time: string; 
 ---
 <Base title={p.seoTitle} description={p.seoDescription}>
   <PageHead heading={p.heading} intro={p.intro} image={p.headImage} />
-  <section class="sec tall">
-    <div>
-      {batches.length === 0 ? <p class="empty" data-empty>Timings will be posted soon.</p> : (
-        <table class="sched">
-          <thead><tr><th scope="col">Batch</th><th scope="col">Days</th><th scope="col">Time</th></tr></thead>
-          <tbody>
-            {batches.map((b) => (
-              <tr data-row>
-                <th scope="row">{b.batch}{b.note && <small>{b.note}</small>}</th>
-                <td data-label="Days">{b.days}</td>
-                <td data-label="Time" class="time">{b.time}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-    </div>
+  <section class="sec">
+    {batches.length === 0 ? <p class="empty" data-empty>Timings will be posted soon.</p> : (
+      <table class="sched">
+        <thead><tr><th scope="col">Batch</th><th scope="col">Days</th><th scope="col">Time</th></tr></thead>
+        <tbody>
+          {batches.map((b) => (
+            <tr data-row>
+              <th scope="row"><span class="t-4">{b.batch}</span>{b.note && <small>{b.note}</small>}</th>
+              <td>{b.days}</td>
+              <td>{b.time}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    )}
   </section>
-  <CallToAction />
 </Base>
 <style>
+  .sec { padding-block: 5rem 7.5rem; }
   .sched { width: 100%; border-collapse: collapse; }
-  thead th { text-align: left; font-weight: 400; color: var(--soft); padding: 0 var(--pad) 1rem; }
-  tbody th { text-align: left; font: 400 var(--h3)/1.1 var(--font-display); letter-spacing: -0.015em; width: 50%; }
-  small { display: block; font: 400 var(--body)/1.4 var(--font-body); letter-spacing: 0; color: var(--soft); margin-top: 0.6rem; }
-  tbody th, td { padding: 2.75rem var(--pad); border-top: 1px solid var(--line); vertical-align: baseline; }
+  th { text-align: left; font-weight: 400; } thead th { color: var(--soft); padding: 0 var(--pad) 1rem; }
+  tbody th { width: 50%; } small { display: block; margin-top: 0.5rem; color: var(--soft); font-size: var(--t-small); }
+  tbody th, td { padding: 1.9rem var(--pad); border-top: 1px solid var(--line); vertical-align: baseline; }
   tbody tr:last-child > * { border-bottom: 1px solid var(--line); }
-  td { font-size: var(--lead); }
-  @media (max-width: 799px) { thead { display: none; } tr { display: grid; padding-block: 2rem; border-top: 1px solid var(--line); } tbody th, td { padding: 0.2rem 0; border: 0 !important; width: auto; } }
+  @media (max-width: 799px) { thead { display: none; } tr { display: grid; padding: 1.5rem var(--pad); border-top: 1px solid var(--line); } tbody th, td { padding: 0.15rem 0; border: 0 !important; width: auto; } }
 </style>

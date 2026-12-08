@@ -1,0 +1,11 @@
+---
+// Large text whose letters light up on scroll. Words wrapped in *stars* take the accent colour.
+interface Props { text: string; as?: 'p' | 'h1' | 'h2'; class?: string }
+const { text, as: Tag = 'p', class: cls } = Astro.props;
+const words = text.split(/(\*[^*]+\*)/).flatMap((part) => {
+  const acc = /^\*[^*]+\*$/.test(part);
+  return part.replace(/\*/g, '').split(/\s+/).filter(Boolean).map((w, i, all) => ({ w, acc, glue: !acc && i === 0 && /^[.,;:!?]/.test(w), last: i === all.length - 1 }));
+});
+---
+<Tag class={cls}><span class="visually-hidden">{text.replace(/\*/g, '')}</span><span aria-hidden="true" data-reveal>{words.map(({ w, acc, glue }, i) => <>{i > 0 && !glue && ' '}<span class:list={['w', { acc }]}>{[...w].map((c) => <span class="c">{c}</span>)}</span></>)}</span></Tag>
+<style>.w { white-space: nowrap; }</style>

@@ -108,7 +108,7 @@ content:
       - { name: guruStory, label: Guru's story (leave a blank line between paragraphs), type: text }
       - { name: guruImage, label: Guru's photo, type: image }
       - { name: philosophyTitle, label: Philosophy heading, type: string }
-      - { name: philosophy, label: Teaching philosophy, type: text }
+      - { name: philosophy, label: Teaching philosophy (put *stars* around words to color them), type: text }
       - { name: achievementsTitle, label: Milestones heading, type: string }
       - { name: achievements, label: Milestones, type: string, list: true }
 
@@ -130,9 +130,7 @@ content:
           - { name: heroPrimary, label: Main button text, type: string }
           - { name: heroSecondary, label: Second button text, type: string }
           - { name: whyTitle, label: "\"Why us\" heading", type: string }
-          - { name: whyIntro, label: "\"Why us\" intro", type: text }
-          - { name: whyImage, label: "\"Why us\" photo", type: image }
-          - { name: whyImageAlt, label: "\"Why us\" photo description (for blind visitors)", type: string }
+          - { name: whyIntro, label: "\"Why us\" intro (put *stars* around words to color them)", type: text }
           - name: whyPoints
             label: "\"Why us\" points"
             type: object
@@ -140,6 +138,17 @@ content:
             fields:
               - { name: title, label: Title, type: string }
               - { name: text, label: Text, type: text }
+              - { name: image, label: Small photo (optional), type: image }
+          - name: stats
+            label: Big numbers
+            type: object
+            list: true
+            fields:
+              - { name: value, label: "Number (e.g. 100+)", type: string }
+              - { name: label, label: What it counts, type: string }
+          - { name: parentsWord, label: Giant word above the parent quotes, type: string }
+          - { name: rhythmImage, label: Photo in the rhythm strip, type: image }
+          - { name: timingsText, label: Timings section text (put *stars* around words to color them), type: text }
           - { name: bandQuote, label: Quote (Hindi), type: string }
           - { name: bandQuoteTranslation, label: Quote translation, type: string }
           - { name: classesTitle, label: Classes section heading, type: string }

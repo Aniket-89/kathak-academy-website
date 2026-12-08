@@ -6,7 +6,7 @@ const read = (p) => readFileSync(u(p), 'utf8');
 
 test('published posts get pages and the list is newest first', () => {
   const list = read('../dist/blog/index.html');
-  const dates = [...list.matchAll(/<time datetime="([^"]+)"/g)].map((m) => Date.parse(m[1]));
+  const dates = [...list.matchAll(/<time [^>]*datetime="([^"]+)"/g)].map((m) => Date.parse(m[1]));
   assert.ok(dates.length >= 3);
   assert.deepEqual([...dates].sort((a, b) => b - a), dates);
   assert.ok(existsSync(u('../dist/blog/first-day-what-to-bring/index.html')));

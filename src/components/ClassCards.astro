@@ -9,51 +9,46 @@ const { items, detailed = false } = Astro.props;
   <ul class="rows">
     {items.map((c) => (
       <li id={c.data.adult ? 'adults' : c.id}>
-        <div class="txt pad">
-          <h3>{c.data.name}</h3>
-          <div>
-            <p class="lead">{c.data.summary}</p>
-            <dl>
-              <div><dt>Age</dt><dd>{c.data.ageGroup}</dd></div>
-              <div><dt>Level</dt><dd>{c.data.level}</dd></div>
-              <div><dt>Class length</dt><dd>{c.data.duration}</dd></div>
-            </dl>
-          </div>
+        <div class="txt">
+          <h3 class="t-2">{c.data.name}</h3>
+          <p class="lead">{c.data.summary}</p>
+          <dl>
+            <div><dt>Age</dt><dd>{c.data.ageGroup}</dd></div>
+            <div><dt>Level</dt><dd>{c.data.level}</dd></div>
+            <div><dt>Class length</dt><dd>{c.data.duration}</dd></div>
+          </dl>
         </div>
-        {c.data.image && <div class="pic"><img src={c.data.image} alt="" loading="lazy" /></div>}
+        {c.data.image && <img src={c.data.image} alt="" loading="lazy" />}
       </li>
     ))}
   </ul>
 ) : (
-  <ul class="trio">
+  <ul class="four swipe" data-in>
     {items.map((c) => (
       <li>
-        <a href={`/classes/#${c.id}`}>
-          {c.data.image && <img src={c.data.image} alt="" loading="lazy" />}
-          <h3>{c.data.name}</h3>
-          <p>{c.data.ageGroup}</p>
+        <a href={`/classes/#${c.data.adult ? 'adults' : c.id}`}>
+          {c.data.image && <span class="pic"><img src={c.data.image} alt="" loading="lazy" /></span>}
+          <h3 class="t-5">{c.data.name}</h3>
+          <p class="small soft">{c.data.ageGroup}</p>
         </a>
       </li>
     ))}
   </ul>
 )}
 <style>
-  ul { list-style: none; margin: 0; padding: 0; }
-  .trio { display: grid; border-top: 1px solid var(--line); }
-  .trio li { border-bottom: 1px solid var(--line); }
-  .trio a { display: block; padding: 1.75rem var(--pad) 3rem; text-decoration: none; }
-  .trio img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 1.75rem; }
-  .trio p { margin: 0.4rem 0 0; color: var(--soft); }
-  @media (min-width: 800px) { .trio { grid-template-columns: repeat(3, 1fr); } .trio li + li { border-left: 1px solid var(--line); } .trio a { padding-inline: 1.75rem; } }
+  a { display: block; text-decoration: none; }
+  .pic { display: block; overflow: hidden; margin-bottom: 1.9rem; }
+  .pic img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 25%; transition: transform 1s var(--ease); }
+  a:hover .pic img { transform: scale(1.04); }
+  h3 + .small { margin-top: 0.6rem; }
 
-  .rows li { display: grid; border-bottom: 1px solid var(--line); scroll-margin-top: var(--bar); }
-  .rows h3 { font-size: var(--h2); line-height: 0.96; letter-spacing: -0.04em; text-transform: uppercase; }
-  .txt { padding-block: clamp(3rem, 5vw, 5rem); display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; }
-  .rows .lead { margin: 0 0 2.5rem; max-width: 30em; }
-  .pic { position: relative; min-height: 26rem; }
-  .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
-  dl { margin: 0; }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows li { display: grid; border-top: 1px solid var(--line); scroll-margin-top: var(--bar); }
+  .txt { padding: 4rem var(--pad); display: flex; flex-direction: column; }
+  .txt .lead { margin: 1.75rem 0 3rem; max-width: 33rem; }
+  .rows img { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 25%; }
+  dl { margin: auto 0 0; }
   dl div { display: grid; grid-template-columns: 9rem 1fr; padding-block: 0.9rem; border-top: 1px solid var(--line); }
   dt { color: var(--soft); } dd { margin: 0; }
-  @media (min-width: 1000px) { .rows li { grid-template-columns: 1fr 1fr; min-height: 90vh; } .rows li:nth-child(even) .pic { order: -1; } }
+  @media (min-width: 1000px) { .rows li { grid-template-columns: 1fr 1fr; } .rows img { height: 42.8rem; } .txt { padding-block: 5.5rem 2rem; } }
 </style>

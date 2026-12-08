@@ -95,3 +95,7 @@ All content is **placeholder** for now (school name, guru, location, photos, tim
 - **Signature:** silent, dimmed hero loop; teental rail; a dancer who spins as you scroll.
 - **Approaches considered:** rebuild the styling inside Astro (chosen); a bought template (generic again); recolouring the old layout (does not fix layout).
 - Content editing, form, pages and URLs are unchanged.
+
+## Revision 2026-12-08b: match the reference's proportions
+
+Measured from milkhoneyla.com at 1440px and 390px. Playfair Display + Inter on one scale (284/112/72/52/32/23/16). Ink `#04080a`, warm paper `#f1efed`, one soft accent (peacock green) on a few words only. Four ruled columns, small photos, centred openings, staggered numbers. Motion: letters light on scroll, giant words rise, numbers roll, grids fade in column by column. Menu: centred dimmed list over the page. Phone: brand left and menu right, chapter numbers in a bottom bar, swipe rows. Chapter numbers are Devanagari.

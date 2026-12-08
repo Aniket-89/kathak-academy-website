@@ -2,12 +2,12 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import BeatRail from '../components/BeatRail.astro';
+import Rail from '../components/Rail.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { settings } from '../lib/site.ts';
 
-interface Props { title: string; description: string; image?: string }
-const { title, description, image = settings.heroImage } = Astro.props;
+interface Props { title: string; description: string; image?: string; chapters?: { id: string; label: string }[] }
+const { title, description, image = settings.heroImage, chapters } = Astro.props;
 const fullTitle = `${title} | ${settings.schoolFullName}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -23,18 +23,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#04080a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..500&family=Hanken+Grotesk:wght@400;500&family=Rozha+One&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@400&family=Rozha+One&display=swap" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <Header />
     <main id="main"><slot /></main>
     <Footer />
-    <BeatRail />
+    <Rail chapters={chapters} />
+    <script>import '../scripts/motion.ts';</script>
     <WhatsAppButton />
   </body>
 </html>

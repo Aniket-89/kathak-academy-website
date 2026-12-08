@@ -8,25 +8,27 @@
     "heroPrimary": "Book a free trial class",
     "heroSecondary": "See classes and timings",
     "whyTitle": "Why parents choose us",
-    "whyIntro": "Kathak gives children far more than dance. The footwork sharpens rhythm and focus, the spins build balance and strength, and the storytelling builds a quiet confidence that shows up everywhere else in their lives.",
-    "whyImage": "/images/stock/tatkar-feet.webp",
-    "whyImageAlt": "Close-up of a Kathak dancer’s feet with rows of ghungroo bells",
+    "whyIntro": "*Kathak* gives children far more than dance. The footwork sharpens rhythm and focus, the spins build balance and strength, and the storytelling builds a *quiet confidence* that shows up everywhere else in their lives.",
     "whyPoints": [
       {
         "title": "A guru who knows children",
-        "text": "Over 20 years of teaching, with a gentle, step-by-step approach. No child is rushed, and no child is left behind."
+        "text": "Over 20 years of teaching, with a gentle, step-by-step approach. No child is rushed, and no child is left behind.",
+        "image": "/images/stock/solo-portrait.webp"
       },
       {
         "title": "Small, safe batches",
-        "text": "At most 12 students per batch, a clean and well-lit studio, and parents are always welcome to watch."
+        "text": "At most 12 students per batch, a clean and well-lit studio, and parents are always welcome to watch.",
+        "image": "/images/stock/solo-red.webp"
       },
       {
         "title": "Progress you can see",
-        "text": "Graded exams every year, an annual day on stage, and a clear path to manch pravesh for those who want it."
+        "text": "Graded exams every year, an annual day on stage, and a clear path to manch pravesh for those who want it.",
+        "image": "/images/stock/khajuraho-temple.webp"
       },
       {
         "title": "The complete art",
-        "text": "Tatkar, chakkars, tihais and abhinaya, along with the music, the bols and the stories behind every piece."
+        "text": "Tatkar, chakkars, tihais and abhinaya, along with the music, the bols and the stories behind every piece.",
+        "image": "/images/stock/tatkar-feet.webp"
       }
     ],
     "bandQuote": "कथा कहे सो कथक कहावे",
@@ -39,7 +41,28 @@
     "testimonialsTitle": "What parents tell us",
     "blogTitle": "From our journal",
     "ctaTitle": "Come and watch a class",
-    "ctaText": "The first class is free. Bring your child, sit in, and see if it feels right. Just send us a message to pick a day."
+    "ctaText": "The first class is free. Bring your child, sit in, and see if it feels right. Just send us a message to pick a day.",
+    "stats": [
+      {
+        "value": "20+",
+        "label": "Years of teaching"
+      },
+      {
+        "value": "100+",
+        "label": "Students trained"
+      },
+      {
+        "value": "25",
+        "label": "Manch pravesh performances"
+      },
+      {
+        "value": "12",
+        "label": "Students per batch, at most"
+      }
+    ],
+    "parentsWord": "Parents",
+    "rhythmImage": "/images/stock/tatkar-feet.webp",
+    "timingsText": "Classes on *weekdays and weekends*, so there is a time that fits around school and work"
   },
   "classes": {
     "seoTitle": "Classes",

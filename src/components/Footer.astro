@@ -1,47 +1,59 @@
 ---
 import { NAV, pages, settings, waLink } from '../lib/site.ts';
 import { telHref } from '../lib/whatsapp.ts';
+import Hook from './Hook.astro';
+import Swirl from './Swirl.astro';
 const tel = telHref(settings.phone);
-const year = new Date().getFullYear();
+const h = pages.home;
 ---
-<footer class="sec sec--dark foot">
-  <div>
-    <div class="grid">
-      <div>
-        <p class="name">{settings.schoolFullName}</p>
-        <p>{settings.tagline}</p>
-      </div>
-      <div>
-        <h2>Visit</h2>
-        <p><a href={settings.mapUrl} target="_blank" rel="noopener">{settings.address}</a></p>
-      </div>
-      <div>
-        <h2>Talk to us</h2>
-        <p>
-          {tel && <><a href={tel}>{settings.phone}</a><br /></>}
-          <a href={waLink()} target="_blank" rel="noopener">WhatsApp</a><br />
-          {settings.email && <a href={`mailto:${settings.email}`}>{settings.email}</a>}
-        </p>
-      </div>
-      <div>
-        <h2>Explore</h2>
-        <ul>{NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
-      </div>
+<footer class="sec sec--dark foot" id="contact">
+  <Swirl />
+  <div class="open">
+    <h2 class="t-2">{h.ctaTitle}</h2>
+    <p>{h.ctaText}</p>
+    <div class="btns">
+      <a class="btn btn--solid" href="/register/">{h.heroPrimary}</a>
+      <a class="btn" href={waLink()} target="_blank" rel="noopener">Message us on WhatsApp</a>
     </div>
-    <p class="small pad">© {year} {settings.schoolFullName} · <a href={settings.instagram} target="_blank" rel="noopener">Instagram</a> · <a href={settings.youtube} target="_blank" rel="noopener">YouTube</a> · <a href="/credits/">Photo and video credits</a></p>
   </div>
-  <p class="giant" lang="hi" aria-hidden="true">{pages.home.heroAccent}</p>
+  <div class="cols">
+    <div class="wide">
+      <p class="soft">Navigation</p>
+      <ul>{NAV.map((n) => <li><a class="go" href={n.href}><Hook />{n.label}</a></li>)}</ul>
+    </div>
+    <div>
+      <p class="soft">Talk to us</p>
+      <ul>
+        {tel && <li><a class="go" href={tel}><Hook />{settings.phone}</a></li>}
+        {settings.email && <li><a class="go mail" href={`mailto:${settings.email}`}><Hook />{settings.email}</a></li>}
+        {settings.instagram && <li><a class="go" href={settings.instagram} target="_blank" rel="noopener"><Hook />Instagram</a></li>}
+        {settings.youtube && <li><a class="go" href={settings.youtube} target="_blank" rel="noopener"><Hook />YouTube</a></li>}
+      </ul>
+    </div>
+    <div>
+      <p class="soft">Visit</p>
+      <p class="addr"><a href={settings.mapUrl} target="_blank" rel="noopener">{settings.address}</a></p>
+    </div>
+  </div>
+  <div class="end soft small">
+    <p>© {new Date().getFullYear()} {settings.schoolFullName}</p>
+    <p class="mark" lang="hi" aria-hidden="true">{h.heroAccent}</p>
+    <p><a href="/credits/">Photo and video credits</a></p>
+  </div>
 </footer>
 <style>
-  .foot { overflow: hidden; }
-  .grid { display: grid; gap: 3rem 0; padding-block: clamp(4rem, 8vw, 8rem); }
-  .grid > div { padding-inline: var(--pad); }
-  .name { font: 400 var(--h3)/1.05 var(--font-display); letter-spacing: -0.02em; margin-bottom: 0.5rem; }
-  h2 { font: 400 var(--body)/1.6 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--soft); margin-bottom: 0.5rem; }
-  ul { list-style: none; padding: 0; margin: 0; columns: 2; }
-  a { text-decoration: none; } a:hover { text-decoration: underline; }
-  @media (min-width: 700px) { .grid { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1000px) { .grid { grid-template-columns: repeat(4, 1fr); } .grid > div + div { border-left: 1px solid var(--line); } }
-  .small { border-top: 1px solid var(--line); padding-block: 1.5rem; margin: 0; font-size: var(--small); color: var(--soft); max-width: none; }
-  .giant { margin: 0 0 -0.3em; max-width: none; text-align: center; white-space: nowrap; font: 400 clamp(8rem, 40vw, 60rem)/1.15 var(--font-hindi); color: #fff; user-select: none; }
+  .foot { overflow: clip; border-top: 1px solid var(--line); }
+  .foot > :not(:first-child) { position: relative; z-index: 1; }
+  .open .btns { margin-top: 1rem; }
+  .cols { display: grid; gap: 2.5rem 0; padding: 3rem var(--pad) 5rem; }
+  ul { list-style: none; margin: 0.35rem 0 0; padding: 0; }
+  .go { min-height: 2.4rem; } .mail { text-transform: none; }
+  .addr { margin-top: 0.7rem; max-width: 17rem; } .addr a { text-decoration: none; } .addr a:hover { text-decoration: underline; }
+  .end { display: grid; gap: 0.75rem; align-items: center; padding: 1.5rem var(--pad) 2rem; border-top: 1px solid var(--line); text-align: center; }
+  .mark { font: 400 2rem/1.4 var(--hindi); color: #fff; }
+  @media (min-width: 1000px) {
+    .cols { grid-template-columns: 2fr 1fr 1fr; padding-inline: 0; } .cols > div { padding-inline: var(--pad); }
+    .end { grid-template-columns: 1fr auto 1fr; padding-right: calc(var(--pad) + 1rem); } .end p:first-child { text-align: left; } .end p:last-child { text-align: right; }
+  }
+  @media (max-width: 999px) { .wide ul { columns: 2; } }
 </style>

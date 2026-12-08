@@ -7,15 +7,15 @@ const { items, lightbox = false } = Astro.props;
 {items.length === 0 ? (
   <p class="empty" data-empty>Photos are on their way. Follow us on Instagram in the meantime.</p>
 ) : (
-  <ul class="gallery" data-lightbox={lightbox ? '' : undefined}>
-    {items.map((g, i) => { const yt = youtubeId(g.data.youtube); return (
-      <li class={`g${i % 6}`}>
+  <ul class="four gallery" data-in data-lightbox={lightbox ? '' : undefined}>
+    {items.map((g) => { const yt = youtubeId(g.data.youtube); return (
+      <li >
         <a href={yt ? `https://www.youtube.com/watch?v=${yt}` : g.data.image}
            data-youtube={yt ?? undefined} data-caption={g.data.caption}
            target={lightbox ? undefined : '_blank'} rel="noopener">
-          <img src={g.data.image} alt="" loading="lazy" />
+          <span class="pic"><img src={g.data.image} alt="" loading="lazy" /></span>
           {yt && <span class="play">Play video</span>}
-          <span class="cap">{g.data.caption}</span>
+          <span class="cap small">{g.data.caption}</span>
         </a>
       </li>
     ); })}
@@ -29,24 +29,21 @@ const { items, lightbox = false } = Astro.props;
   </dialog>
 )}
 <style>
-  .gallery { list-style: none; margin: 0; padding: 0; display: grid; gap: 4rem 0; }
   .gallery a { position: relative; display: block; text-decoration: none; }
-  .gallery img { width: 100%; max-height: 92vh; object-fit: cover; }
-  .cap { display: block; padding-top: 0.9rem; color: var(--soft); }
-  .play { position: absolute; left: 0; top: 0; padding: 0.8rem 1.2rem; background: #fff; color: #000; }
-  /* A hung wall: six placements that repeat, with empty cells left empty. */
-  @media (min-width: 800px) {
-    .gallery { grid-template-columns: repeat(12, 1fr); gap: clamp(5rem, 11vw, 11rem) 0; align-items: end; }
-    .g0 { grid-column: 1 / span 8; } .g1 { grid-column: 10 / span 3; } .g2 { grid-column: 2 / span 4; }
-    .g3 { grid-column: 8 / span 5; } .g4 { grid-column: 3 / span 10; } .g5 { grid-column: 1 / span 6; }
-  }
+  .pic { display: block; overflow: hidden; }
+  .gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; transition: transform 1s var(--ease); }
+  .gallery a:hover img { transform: scale(1.04); }
+  .cap { display: block; padding-top: 1.25rem; min-height: 4.5rem; color: var(--soft); }
+  .play { position: absolute; left: 0; top: 0; padding: 0.7rem 1rem; background: #fff; color: var(--ink); font-size: var(--t-small); }
+  @media (max-width: 999px) { .gallery { grid-template-columns: 1fr 1fr; } .gallery li { padding-block: 0.75rem; } .gallery li:nth-child(2) { border-top: 0 !important; } .cap { padding-top: 0.75rem; } }
   .lb { border: 0; padding: 0; background: transparent; max-width: 94vw; width: 100%; color: #fff; }
-  .lb::backdrop { background: #000; }
-  .lb__media :global(img), .lb__media :global(iframe) { width: 100%; max-height: 84vh; object-fit: contain; border: 0; }
+  .lb::backdrop { background: rgba(4, 8, 10, 0.96); }
+  .lb__media :global(img), .lb__media :global(iframe) { width: 100%; max-height: 82vh; object-fit: contain; border: 0; }
   .lb__media :global(iframe) { aspect-ratio: 16 / 9; }
   .lb__cap { text-align: center; margin: 1rem auto 0; }
-  .lb__close { position: fixed; z-index: 1; top: 0; right: 0; width: 4rem; height: 4rem; border: 0; background: #fff; color: #000; font-size: 1.75rem; cursor: pointer; }
-  .lb__close:hover { background: var(--alta); color: #fff; }
+  .lb__close { position: fixed; z-index: 1; top: 0; right: 0; width: 3.75rem; height: 3.75rem; border: 0; background: #fff; color: var(--ink); font-size: 1.75rem; cursor: pointer; }
+  .lb[open] { animation: lb-in 0.35s var(--ease); }
+  @keyframes lb-in { from { opacity: 0; } }
 </style>
 <script>
   const dlg = document.querySelector<HTMLDialogElement>('.lb');

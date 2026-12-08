@@ -2,7 +2,6 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
-import CallToAction from '../../components/CallToAction.astro';
 import { getPosts, formatDate } from '../../lib/content.ts';
 
 export async function getStaticPaths() {
@@ -13,22 +12,23 @@ const { Content } = await render(post);
 ---
 <Base title={post.data.title} description={post.data.description} image={post.data.cover ?? undefined}>
   <article>
-    <PageHead heading={post.data.title} intro={post.data.description} image={post.data.cover ?? undefined} small />
-    <div class="sec sec--ruled tall">
+    <PageHead heading={post.data.title} intro={post.data.description} image={post.data.cover ?? undefined} />
+    <div class="sec">
       <div class="lay">
-        <p class="meta pad"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time><br /><a href="/blog/">All posts</a></p>
-        <div class="prose pad"><Content /></div>
+        <p class="meta"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time><br /><a href="/blog/">All posts</a></p>
+        <div class="prose"><Content /></div>
       </div>
     </div>
   </article>
-  <CallToAction />
 </Base>
 <style>
-  .lay { display: grid; gap: 3rem 0; }
+  .lay { display: grid; gap: 2rem 0; padding-block: 4rem 7.5rem; }
+  .lay > * { padding-inline: var(--pad); }
   .meta { color: var(--soft); }
-  .prose { font-size: 1.2rem; line-height: 1.7; min-width: 0; }
-  .prose :global(h2) { font-size: var(--h3); line-height: 1.1; letter-spacing: -0.015em; text-transform: none; margin: 2em 0 0.7em; }
-  .prose :global(li) { margin-bottom: 0.6em; max-width: 58ch; }
+  .prose { font-size: 1.125rem; line-height: 1.7; min-width: 0; max-width: 42rem; }
+  .prose :global(p) { margin-bottom: 1.1em; }
+  .prose :global(h2) { font-size: var(--t-4); line-height: 1.17; letter-spacing: -0.03em; margin: 2em 0 0.7em; }
+  .prose :global(li) { margin-bottom: 0.6em; }
   .prose :global(img) { height: auto; }
-  @media (min-width: 1000px) { .lay { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .lay { grid-template-columns: 1fr 1fr; padding-top: 6rem; } }
 </style>

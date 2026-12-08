@@ -1,0 +1,15 @@
+---
+// A faint chakkar: the path a skirt's hem draws through one long spin.
+const pts: string[] = [];
+for (let a = 0; a <= 360 * 4.25; a += 6) { const r = 30 + a * 0.27; const t = (a * Math.PI) / 180; pts.push(`${(500 + r * Math.cos(t)).toFixed(1)} ${(440 + r * 0.82 * Math.sin(t)).toFixed(1)}`); }
+---
+<svg class="swirl" viewBox="0 0 1000 860" fill="none" aria-hidden="true"><path d={`M${pts.join('L')}`} stroke="currentColor" stroke-width="1" pathLength="1" /></svg>
+<style>
+  .swirl { position: absolute; z-index: 0; left: 50%; top: 50%; width: min(70rem, 160vw); max-width: none; transform: translate(-50%, -50%); opacity: 0.1; pointer-events: none; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      path { stroke-dasharray: 1; animation: spin-draw linear both; animation-timeline: view(); animation-range: entry 0% exit 20%; }
+      @keyframes spin-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    }
+  }
+</style>

@@ -1,0 +1,31 @@
+---
+// A wall of photographs sliding in columns behind one word.
+import type { CollectionEntry } from 'astro:content';
+interface Props { title: string; items: CollectionEntry<'gallery'>[]; id?: string }
+const { title, items, id } = Astro.props;
+const n = items.length;
+const cols = n ? Array.from({ length: 5 }, (_, c) => Array.from({ length: 5 }, (_, r) => items[(c * 3 + r * 2 + (r > 2 ? 1 : 0)) % n])) : [];
+---
+<section class="stage" id={id}>
+  <div class="wall" aria-hidden="true">
+    {cols.map((col, c) => <div class="col" style={`--from:${[-4, -26, -10, -30, -14][c]}%;--to:${[-28, -6, -34, -8, -30][c]}%`}>{col.map((g, r) => <img class:list={{ up: (c + r) % 3 === 0 }} src={g.data.image} alt="" loading="lazy" />)}</div>)}
+  </div>
+  <div class="word"><h2 class="t-1">{title}</h2><a class="btn" href="/gallery/">Open the gallery</a></div>
+</section>
+<style>
+  .stage { position: relative; height: 108svh; min-height: 40rem; overflow: clip; background: var(--ink); color: #fff; border-block: 1px solid rgba(255, 255, 255, 0.1); }
+  .wall { position: absolute; inset: 0 -9vw; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 9vw; opacity: 0.8; }
+  .col { display: grid; align-content: start; justify-items: center; gap: 8.5vw; height: max-content; transform: translateY(var(--from)); }
+  img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  img.up { width: 67%; aspect-ratio: 2 / 3; }
+  .word { --line: transparent; --btn: rgba(255, 255, 255, 0.9); position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 2.25rem; text-align: center; padding-inline: var(--rail); }
+  .word::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(45% 32% at 50% 50%, rgba(4, 8, 10, 0.75), transparent); }
+  .wall { z-index: -1; } .stage { isolation: isolate; }
+  h2 { text-shadow: 0 0 2.5rem rgba(4, 8, 10, 0.6); }
+  .btn { color: var(--ink); } .btn:hover { background: #fff; color: var(--ink); }
+  @media (max-width: 999px) { .wall { inset: 0 -22vw; grid-template-columns: repeat(3, 1fr); gap: 0 12vw; } .col { gap: 18vw; } .col:nth-child(n + 4) { display: none; } .stage { height: 92svh; } .btn { width: auto; min-width: 13rem; } }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) { .col { animation: slide linear both; animation-timeline: view(); } }
+  }
+  @keyframes slide { from { transform: translateY(var(--from)); } to { transform: translateY(var(--to)); } }
+</style>

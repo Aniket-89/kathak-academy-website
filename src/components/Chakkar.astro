@@ -16,21 +16,21 @@ const { quote, translation } = Astro.props;
   </div>
 </section>
 <style>
-  .ch { background: #000; color: #fff; }
-  .ch:global(.live) { height: 320vh; }
+  .ch { background: var(--ink); color: #fff; }
+  .ch:global(.live) { height: 260vh; }
   .pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; align-items: end; }
-  .dancer { position: absolute; inset: var(--bar) 0 0; display: grid; }
+  .dancer { mix-blend-mode: screen; position: absolute; inset: var(--bar) 0 0; display: grid; }
   .dancer > *, .dancer::after { grid-area: 1 / 1; width: 100%; height: 100%; min-height: 0; }
   .dancer > * { object-fit: contain; object-position: 50% 0; }
   .dancer canvas { opacity: 0; }
   .ch:global(.ready) canvas { opacity: 1; }
   .ch:global(.ready) img { visibility: hidden; }
   /* Melt the edges of the footage into the black. */
-  .dancer::after { content: ''; background: linear-gradient(0deg, #000 8%, transparent 42%), linear-gradient(90deg, #000 12%, transparent 24%, transparent 76%, #000 88%), linear-gradient(180deg, #000, transparent 8%); }
-  figure { position: relative; margin: 0; padding: 0 var(--rail) clamp(2rem, 5vh, 4rem); text-align: center; }
-  blockquote { margin: 0 0 0.3em; font: 400 clamp(2.3rem, 0.5rem + 6vw, 6.5rem)/1.25 var(--font-hindi); text-shadow: 0 0 30px #000, 0 0 60px #000; }
-  figcaption { font-size: var(--lead); }
-  @media (max-width: 999px) { .dancer { bottom: 22%; } .dancer > * { object-fit: cover; object-position: 48% 0; } .dancer::after { background: linear-gradient(0deg, #000 3%, transparent 30%), linear-gradient(180deg, #000 6%, transparent 16%); } }
+  .dancer::after { content: ''; background: linear-gradient(0deg, var(--ink) 8%, transparent 42%), linear-gradient(90deg, var(--ink) 12%, transparent 24%, transparent 76%, var(--ink) 88%), linear-gradient(180deg, var(--ink), transparent 8%); }
+  figure { position: relative; margin: 0; padding: 0 var(--rail) clamp(2.5rem, 7vh, 5rem); text-align: center; }
+  blockquote { margin: 0 0 0.3em; font: 400 clamp(2rem, 0.6rem + 5vw, 5.5rem)/1.25 var(--hindi); text-shadow: 0 0 30px var(--ink), 0 0 60px var(--ink); }
+  figcaption { font-size: var(--t-lead); }
+  @media (max-width: 999px) { .dancer { bottom: 22%; } .dancer > * { object-fit: cover; object-position: 48% 0; } .dancer::after { background: linear-gradient(0deg, var(--ink) 3%, transparent 30%), linear-gradient(180deg, var(--ink) 6%, transparent 16%); } }
 </style>
 <script>
   const s = document.querySelector<HTMLElement>('[data-chakkar]');

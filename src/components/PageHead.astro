@@ -1,16 +1,23 @@
 ---
-interface Props { heading: string; intro?: string; image?: string; small?: boolean }
-const { heading, intro, image, small = false } = Astro.props;
+import Mega from './Mega.astro';
+interface Props { heading: string; intro?: string; image?: string }
+const { heading, intro, image } = Astro.props;
+const oneWord = heading.length <= 10;
 ---
-<header class="sec sec--dark sec--ruled ph">
-  <h1 class:list={['pad', { small }]}>{heading}</h1>
-  {intro && <div class="cols cols-2"><span></span><p class="lead pad">{intro}</p></div>}
+<header class="sec sec--dark ph">
+  {oneWord ? <Mega text={heading} as="h1" /> : <h1 class="t-1 long">{heading}</h1>}
+  <div class:list={['split', { solo: !image }]}>
+    {intro && <div class="say"><p class="t-4">{intro.replace(/\*/g, '')}</p></div>}
+    {image && <img src={image} alt="" fetchpriority="high" />}
+  </div>
 </header>
-{image && <div class="strip"><img src={image} alt="" fetchpriority="high" /></div>}
 <style>
-  .ph { padding-top: calc(var(--bar) + clamp(5rem, 15vh, 11rem)); padding-bottom: clamp(3rem, 7vw, 6rem); }
-  h1.small { font-size: var(--h2); max-width: 14em; }
-  .lead { margin: clamp(2.5rem, 6vw, 5rem) 0 0; max-width: 32em; }
-  .strip { background: #000; }
-  .strip img { width: 100%; height: clamp(18rem, 78vh, 52rem); object-fit: cover; object-position: 50% 40%; }
+  .ph { padding-top: var(--bar); }
+  .long { max-width: 9em; margin-inline: auto; padding: 8rem var(--pad) 5rem; text-align: center; font-size: clamp(2.9rem, 1rem + 6vw, var(--t-1)); }
+  .split { display: grid; border-top: 1px solid var(--line); }
+  .say { padding: 2.5rem var(--pad) 3.5rem; }
+  .split img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; }
+  .solo { border: 0; text-align: center; }
+  .solo .say { padding-block: 0 7rem; max-width: 46rem; margin-inline: auto; }
+  @media (min-width: 1000px) { .split:not(.solo) { grid-template-columns: 1fr 1fr; } .split img { aspect-ratio: auto; height: 42.8rem; } .say { padding-block: 5rem; } .split:not(.solo) .say { max-width: 40rem; } }
 </style>

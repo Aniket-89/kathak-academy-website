@@ -1,81 +1,162 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import Statement from '../components/Statement.astro';
+import Reveal from '../components/Reveal.astro';
+import Mega from '../components/Mega.astro';
+import Swirl from '../components/Swirl.astro';
 import Chakkar from '../components/Chakkar.astro';
-import Drift from '../components/Drift.astro';
-import SectionHeading from '../components/SectionHeading.astro';
 import ClassCards from '../components/ClassCards.astro';
+import Batches from '../components/Batches.astro';
+import Stage from '../components/Stage.astro';
 import Quotes from '../components/Quotes.astro';
 import PostCards from '../components/PostCards.astro';
-import CallToAction from '../components/CallToAction.astro';
-import { pages } from '../lib/site.ts';
+import Hook from '../components/Hook.astro';
+import { pages, settings } from '../lib/site.ts';
+import about from '../data/about.json';
+import timings from '../data/timings.json';
 import { getClasses, getGallery, getPosts, getTestimonials } from '../lib/content.ts';
 
 const h = pages.home;
-const classes = (await getClasses()).filter((c) => !c.data.adult);
-const gallery = (await getGallery()).slice(0, 6);
+const classes = await getClasses();
+const gallery = await getGallery();
 const quotes = (await getTestimonials()).slice(0, 3);
-const posts = (await getPosts()).slice(0, 3);
+const posts = (await getPosts()).slice(0, 4);
+const [first, ...rest] = settings.schoolFullName.split(' ');
+const bols = 'dha dhin dhin dha dha dhin dhin dha dha tin tin ta ta dhin dhin dha'.split(' ');
+const chapters = [
+  { id: 'top', label: 'Welcome' }, { id: 'why', label: h.whyTitle }, { id: 'classes', label: 'Classes' },
+  { id: 'timings', label: 'Timings' }, { id: 'guru', label: 'How we teach' }, { id: 'stage', label: h.galleryTitle },
+  { id: 'parents', label: 'Parents' }, { id: 'journal', label: 'Journal' }, { id: 'contact', label: 'Contact' },
+];
 ---
-<Base title={h.seoTitle} description={h.seoDescription}>
+<Base title={h.seoTitle} description={h.seoDescription} chapters={chapters}>
   <Hero />
 
-  <section class="sec sec--dark rule statement"><Statement text={h.whyIntro} /></section>
-
-  <Chakkar quote={h.bandQuote} translation={h.bandQuoteTranslation} />
-
-  <section class="sec" id="why">
-    <SectionHeading title={h.whyTitle} />
-    <div class="why rule">
-      {h.whyImage && <img src={h.whyImage} alt={h.whyImageAlt} loading="lazy" />}
-      <ul>{h.whyPoints.map((p) => <li><h3>{p.title}</h3><p>{p.text}</p></li>)}</ul>
+  <section class="sec sec--dark intro">
+    <Swirl />
+    <div class="open">
+      <Reveal as="h2" class="t-2 name" text={`*${first}* ${rest.join(' ')}`} />
+      <p>{h.heroSubtitle}</p>
+      <div class="btns">
+        <a class="btn btn--solid" href="/register/">{h.heroPrimary}</a>
+        <a class="btn" href="/classes/">{h.heroSecondary}</a>
+      </div>
     </div>
   </section>
 
-  <section class="sec rule">
-    <SectionHeading title={h.classesTitle} link={{ href: '/timings/', label: 'See timings' }} />
+  <section class="sec sec--dark" id="why">
+    <div class="open tight"><h2 class="t-3">{h.whyTitle}</h2></div>
+    <ul class="four swipe why" data-in>
+      {h.whyPoints.map((p) => (
+        <li>
+          <div><h3 class="t-5">{p.title}</h3>{p.image && <img src={p.image} alt="" loading="lazy" />}</div>
+          <p class="small soft">{p.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <Chakkar quote={h.bandQuote} translation={h.bandQuoteTranslation} />
+
+  <section class="sec" id="classes">
+    <Mega text={pages.classes.heading} />
+    <div class="half"><Reveal class="t-4" text={h.whyIntro} /></div>
+    <ul class="stats">{h.stats.map((s) => <li><p class="num" data-odo>{s.value}</p><p class="soft">{s.label}</p></li>)}</ul>
+    <div class="open tight"><h2 class="t-4">{h.classesTitle}</h2></div>
     <ClassCards items={classes} />
+    <p class="after"><a class="btn" href="/classes/">See all classes <Hook /></a></p>
+  </section>
+
+  <section class="sec sec--dark lit" id="timings">
+    <img class="veil" src="/images/stock/khajuraho-solo.webp" alt="" loading="lazy" />
+    <div class="open tight"><h2>Timings</h2><Reveal class="t-4 narrow" text={h.timingsText} /></div>
+    <div class="rule"><Batches items={timings.batches} /></div>
+    <p class="after btns"><a class="btn" href="/timings/">See timings <Hook /></a><a class="btn" href="/fees/">See fees <Hook /></a></p>
+  </section>
+
+  <section class="sec" id="guru">
+    <div class="open">
+      <Reveal class="t-4 narrow" text={about.philosophy} />
+      <a class="btn" href="/about/">About {settings.guruName} <Hook /></a>
+    </div>
+    <div class="rhythm">
+      <p class="beats t-2" aria-hidden="true">{[0, 1].map(() => <span>{bols.map((b) => <i>{b}</i>)}</span>)}</p>
+      {h.rhythmImage && <img src={h.rhythmImage} alt="" loading="lazy" />}
+    </div>
   </section>
 
   <section class="sec sec--dark adults">
-    <div class="pad txt">
-      <h2>{h.adultsTitle}</h2>
-      <div><p class="lead">{h.adultsText}</p><a class="more" href="/classes/#adults">About the adult batch</a></div>
+    <div class="txt">
+      <h2 class="t-2">{h.adultsTitle}</h2>
+      <p class="lead">{h.adultsText}</p>
+      <a class="go" href="/classes/#adults">About the adult batch <Hook /></a>
     </div>
     {h.adultsImage && <img src={h.adultsImage} alt="" loading="lazy" />}
   </section>
 
-  <Drift title={h.galleryTitle} items={gallery} />
+  <Stage id="stage" title={h.galleryTitle} items={gallery} />
 
-  <section class="sec">
-    <SectionHeading title={h.testimonialsTitle} link={{ href: '/testimonials/', label: 'Read more from parents' }} />
+  <section class="sec" id="parents">
+    <Mega text={h.parentsWord} />
+    <h2 class="visually-hidden">{h.testimonialsTitle}</h2>
     <Quotes items={quotes} />
+    <p class="after"><a class="btn" href="/testimonials/">Read more from parents <Hook /></a></p>
   </section>
 
-  <section class="sec posts">
-    <SectionHeading title={h.blogTitle} link={{ href: '/blog/', label: 'All posts' }} />
+  <section class="sec rule" id="journal">
+    <div class="open"><h2 class="t-1 jr">{h.blogTitle}</h2></div>
     <PostCards items={posts} />
+    <div class="arrows" data-arrows><button type="button" data-dir="-1" aria-label="Previous posts">←</button><button type="button" data-dir="1" aria-label="Next posts">→</button></div>
+    <p class="after"><a class="btn" href="/blog/">All posts <Hook /></a></p>
   </section>
-
-  <CallToAction />
 </Base>
 
 <style>
-  .statement { padding-block: clamp(9rem, 32vh, 20rem); }
-  .posts { padding-bottom: var(--space); }
-  .why { display: grid; }
-  .why > img { width: 100%; height: 60vh; object-fit: cover; object-position: 75% 50%; }
-  ul { list-style: none; margin: 0; padding: 0; }
-  .why li { padding: 3rem var(--pad); border-bottom: 1px solid var(--line); }
-  .why li:last-child { border: 0; }
-  .why li p { margin: 1rem 0 0; color: var(--soft); max-width: 34em; }
-  @media (min-width: 1000px) { .why { grid-template-columns: 1fr 1fr; align-items: start; } .why > img { position: sticky; top: var(--bar); height: calc(100vh - var(--bar)); } .why li { padding-block: 5.5rem; } }
+  .intro { overflow: clip; } .intro .open { position: relative; z-index: 1; padding-block: 7.5rem; }
+  .intro .btns { margin-top: 1rem; }
+  .intro :global(.name) { max-width: 8em; }
+  .open.tight { padding-block: 4.5rem 3.25rem; }
+  .open h2:not([class]) { font: 400 1rem/1.2 var(--text); text-transform: none; }
+  .open :global(.narrow) { max-width: 28em; }
+  .after { display: flex; justify-content: center; padding: 3.75rem 0 5rem; }
+  .half { padding-inline: var(--pad); }
+  @media (min-width: 1000px) { .half { width: 50%; } }
 
-  .adults { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .txt { padding-block: var(--space) clamp(3rem, 6vw, 6rem); display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; }
-  .adults .lead { max-width: 24em; }
-  .adults img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-  @media (min-width: 1000px) { .adults { padding-right: 0; grid-template-columns: 1fr 1fr; } .adults img { height: 110vh; } }
-  @media (max-width: 999px) { .adults img { margin-left: calc(-1 * var(--rail)); width: calc(100% + 2 * var(--rail)); max-width: none; } }
+  .why li { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
+  .why li > div { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; min-height: 16rem; }
+  .why img { width: 10.9rem; height: 9.1rem; object-fit: cover; object-position: 50% 25%; }
+
+  /* Numbers step across the four columns, leaving cells empty. */
+  .stats { list-style: none; margin: 0; padding: 3.5rem 0 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2.25rem 0; }
+  .stats li { padding-inline: var(--pad); }
+  .num { font-size: var(--t-num); line-height: 1; letter-spacing: -0.06em; margin-bottom: 0.4rem; }
+  @media (min-width: 1000px) {
+    .stats { grid-template-columns: repeat(4, 1fr); gap: 2.5rem 0; }
+    .stats li:nth-child(4n + 1) { grid-column: 2; } .stats li:nth-child(4n + 2) { grid-column: 4; }
+    .stats li:nth-child(4n + 3) { grid-column: 1; } .stats li:nth-child(4n) { grid-column: 3; }
+  }
+  .num :global(.odo) { display: inline-flex; }
+  .num :global(.odo__win) { display: inline-block; height: 1em; overflow: hidden; }
+  .num :global(.odo__col) { display: block; transition: transform 2s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: calc(var(--i) * 120ms); }
+  .num :global(.odo__col > span) { display: block; height: 1em; }
+  .num:global(.in) :global(.odo__col) { transform: translateY(calc(var(--d) * -1em)); }
+
+  .lit { isolation: isolate; overflow: clip; }
+  .veil { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; opacity: 0.22; }
+
+  .rhythm { position: relative; overflow: clip; margin-inline: calc(-1 * var(--rail)); padding-bottom: 7.5rem; display: grid; justify-items: center; }
+  .rhythm img { position: relative; width: 16.25rem; aspect-ratio: 4 / 5; object-fit: cover; object-position: 72% 50%; }
+  .beats { position: absolute; top: calc((16.25rem * 1.25 - 1em) / 2); left: 0; display: flex; white-space: nowrap; opacity: 0.16; }
+  .beats i { font-style: normal; padding-inline: 1.4rem; }
+  @media (prefers-reduced-motion: no-preference) { .beats { animation: beat 60s linear infinite; } @keyframes beat { to { transform: translateX(-50%); } } }
+
+  .adults { display: grid; }
+  .adults .txt { padding: 5rem var(--pad) 3rem; display: flex; flex-direction: column; align-items: start; }
+  .adults .lead { margin: 1.75rem 0 2.5rem; max-width: 36rem; }
+  .adults img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 45%; margin-bottom: var(--rail); }
+  @media (min-width: 1000px) { .adults { grid-template-columns: 1fr 1fr; } .adults .txt { padding-block: 6rem; } .adults img { aspect-ratio: auto; height: 42.8rem; margin: 0; } }
+
+  .jr { font-size: clamp(2.9rem, 1rem + 6vw, var(--t-1)); }
+  .arrows { display: none; }
+  @media (max-width: 999px) { .arrows { display: flex; justify-content: center; gap: 0.75rem; padding-top: 1.75rem; } .arrows button { width: 2.9rem; height: 2.9rem; border: 0; background: #fff; color: var(--ink); font-size: 1rem; } #journal .after { padding-top: 1.75rem; } }
 </style>

@@ -1,32 +1,30 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { formatDate } from '../lib/content.ts';
-interface Props { items: CollectionEntry<'blog'>[] }
-const { items } = Astro.props;
+import Hook from './Hook.astro';
+interface Props { items: CollectionEntry<'blog'>[]; stack?: boolean }
+const { items, stack = false } = Astro.props;
 ---
 {items.length === 0 ? (
   <p class="empty" data-empty>No journal posts yet. Check back soon.</p>
 ) : (
-  <ul class="posts">
+  <ul class:list={['four', stack ? 'stack' : 'swipe']} data-in>
     {items.map((p) => (
       <li>
-        <a class="pad" href={`/blog/${p.id}/`}>
-          <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
-          <div><h3>{p.data.title}</h3><p>{p.data.description}</p></div>
-          {p.data.cover && <img src={p.data.cover} alt="" loading="lazy" />}
+        <a href={`/blog/${p.id}/`}>
+          <time class="small" datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
+          <div class="low">
+            <h3 class="t-5">{p.data.title}</h3>
+            <span class="go">Read more <Hook /></span>
+          </div>
         </a>
       </li>
     ))}
   </ul>
 )}
 <style>
-  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  li { border-bottom: 1px solid var(--line); }
-  a { display: grid; gap: 1rem; padding-block: 2.5rem; text-decoration: none; }
-  a:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
-  time, p { color: var(--soft); }
-  p { margin: 1rem 0 0; max-width: 34em; }
-  h3 { max-width: 16em; }
-  img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-  @media (min-width: 1000px) { a { grid-template-columns: 1fr 2fr 1fr; gap: 0; min-height: 17rem; } a > div { padding-right: 4rem; } img { align-self: start; } }
+  a { display: flex; flex-direction: column; justify-content: space-between; min-height: 24rem; text-decoration: none; }
+  .low { min-height: 11.5rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
+  h3 { text-wrap: pretty; }
+  @media (max-width: 999px) { .stack li { padding-block: 1.75rem; } .stack a { min-height: 0; gap: 1.5rem; } .stack .low { min-height: 0; } }
 </style>

@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import CallToAction from '../components/CallToAction.astro';
 import PageHead from '../components/PageHead.astro';
 import ClassCards from '../components/ClassCards.astro';
 import { pages, waLink } from '../lib/site.ts';
@@ -10,8 +9,7 @@ const classes = await getClasses();
 ---
 <Base title={p.seoTitle} description={p.seoDescription}>
   <PageHead heading={p.heading} intro={p.intro} image={p.headImage} />
-  <section class="sec sec--ruled"><ClassCards items={classes} detailed /></section>
-  <section class="sec tall"><p class="lead next">See the <a href="/timings/">weekly timings</a> and <a href="/fees/">fees</a>, or <a href={waLink()} target="_blank" rel="noopener">ask us on WhatsApp</a> which batch suits your child.</p></section>
-  <CallToAction />
+  <section class="sec"><ClassCards items={classes} detailed /></section>
+  <section class="sec rule"><p class="lead next">See the <a href="/timings/">weekly timings</a> and <a href="/fees/">fees</a>, or <a href={waLink()} target="_blank" rel="noopener">ask us on WhatsApp</a> which batch suits your child.</p></section>
 </Base>
-<style>.next { margin: 0 auto; text-align: center; max-width: 28em; }</style>
+<style>.next { margin: 0 auto; padding-block: 6rem; text-align: center; max-width: 28em; }</style>

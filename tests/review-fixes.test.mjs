@@ -16,7 +16,7 @@ test('youtubeId accepts a bare ID or any common YouTube link', () => {
 test('adult batch is found by its flag, not its file name', () => {
   const classes = read('../dist/classes/index.html');
   assert.match(classes, /id="adults"/);
-  assert.ok(!/<h3[^>]*>Adults<\/h3>/.test(read('../dist/index.html')), 'adult batch should not be on the kids list');
+  assert.match(read('../dist/index.html'), /href="\/classes\/#adults"/);
 });
 test('telHref survives an empty or missing phone number', () => {
   assert.equal(telHref('+91 98765-43210'), 'tel:+919876543210');
