@@ -8,7 +8,7 @@ const path = Astro.url.pathname;
     <nav aria-label="Main">
       <ul>
         {[...NAV, ...MORE].map((n, i) => <li style={`--i:${i}`}><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
-        <li style={`--i:${NAV.length + MORE.length}`}><a href="/register/" aria-current={path.startsWith('/register/') ? 'page' : undefined}>Book a trial</a></li>
+        <li class="trial" style={`--i:${NAV.length + MORE.length}`}><a href="/register/" aria-current={path.startsWith('/register/') ? 'page' : undefined}>Book a trial</a></li>
       </ul>
       <p><a href={waLink()} target="_blank" rel="noopener">Message us on WhatsApp</a></p>
     </nav>
@@ -51,11 +51,16 @@ const path = Astro.url.pathname;
 
   @media (max-width: 999px) {
     .bar { grid-template-columns: 1fr auto auto; }
-    .brand { order: 1; justify-self: start; justify-items: start; padding-left: 1.25rem; }
-    .book { order: 2; width: auto; padding-inline: 1rem; font-size: var(--t-small); }
-    .menu { order: 3; } summary { margin: 0; }
-    nav { padding-bottom: calc(var(--foot) + 1.5rem); }
-    li a { font-size: min(2rem, 6vh); padding-block: 0.55rem; }
+    .bar { border-color: transparent; transition: background-color 0.3s, border-color 0.3s; } .bar:global(.solid) { border-color: rgba(255, 255, 255, 0.12); }
+    .brand { order: 1; justify-self: start; justify-items: start; padding-left: calc(var(--rail) + var(--pad)); }
+    .book { display: none; }   /* it is the white button in the menu instead */
+    .menu { order: 3; } summary { margin: 0 var(--rail) 0 0; }
+    nav { padding: var(--bar) var(--rail) calc(var(--foot) + 0.5rem); justify-content: safe center; gap: 1rem; }
+    li a { font-size: min(2rem, 4.6svh); padding-block: 0.32rem; color: rgba(255, 255, 255, 0.4); }
+    ul:not(:has([aria-current])) li:first-child a { color: #fff; }
+    .trial { margin-top: 1.5rem; }
+    .trial a, .trial a[aria-current] { display: grid; place-items: center; min-height: 3.8rem; background: rgba(255, 255, 255, 0.9); color: var(--ink) !important; font: 400 1rem/1.2 var(--text); letter-spacing: -0.01em; text-transform: none; }
+    .trial a::before { display: none; }
   }
 </style>
 <script>

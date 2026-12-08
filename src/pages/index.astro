@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Reveal from '../components/Reveal.astro';
+import Arrows from '../components/Arrows.astro';
 import Mega from '../components/Mega.astro';
 import Mandala from '../components/Mandala.astro';
 import Chakkar from '../components/Chakkar.astro';
@@ -62,6 +63,7 @@ const chapters = [
         </li>
       ))}
     </ul>
+    <Arrows of="reasons" />
   </section>
 
   <Chakkar quote={h.bandQuote} translation={h.bandQuoteTranslation} />
@@ -72,6 +74,7 @@ const chapters = [
     <ul class="stats">{h.stats.map((s) => <li><p class="num" data-odo>{s.value}</p><p class="soft">{s.label}</p></li>)}</ul>
     <div class="open tight"><h2 class="t-4">{h.classesTitle}</h2></div>
     <ClassCards items={classes} />
+    <Arrows of="classes" />
     <p class="after"><a class="btn" href="/classes/">See all classes <Hook /></a></p>
   </section>
 
@@ -125,7 +128,7 @@ const chapters = [
   <section class="sec rule" id="journal">
     <div class="open"><h2 class="t-1 jr">{h.blogTitle}</h2></div>
     <PostCards items={posts} />
-    <div class="arrows" data-arrows><button type="button" data-dir="-1" aria-label="Previous posts">←</button><button type="button" data-dir="1" aria-label="Next posts">→</button></div>
+    <Arrows of="posts" />
     <p class="after"><a class="btn" href="/blog/">All posts <Hook /></a></p>
   </section>
 </Base>
@@ -148,6 +151,7 @@ const chapters = [
   /* Numbers step across the four columns, leaving cells empty. */
   .stats { list-style: none; margin: 0; padding: 3.5rem 0 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2.25rem 0; }
   .stats li { padding-inline: var(--pad); }
+  @media (max-width: 999px) { .stats li:nth-child(4n + 3) { grid-column: 1; } .stats li:nth-child(4n) { grid-column: 2; grid-row: 3; } }
   .num { font-size: var(--t-num); line-height: 1; letter-spacing: -0.06em; margin-bottom: 0.4rem; }
   @media (min-width: 1000px) {
     .stats { grid-template-columns: repeat(4, 1fr); gap: 2.5rem 0; }
@@ -178,6 +182,5 @@ const chapters = [
   @media (min-width: 1000px) { .flip img { order: -1; } }
   .jr { font-size: var(--t-2); }
   @media (min-width: 1000px) { .jr { font-size: var(--t-1); } }
-  .arrows { display: none; }
-  @media (max-width: 999px) { .arrows { display: flex; justify-content: center; gap: 0.75rem; padding-top: 1.75rem; } .arrows button { width: 2.9rem; height: 2.9rem; border: 0; background: #fff; color: var(--ink); font-size: 1rem; } #journal .after { padding-top: 1.75rem; } }
+  @media (max-width: 999px) { :global(.arrows) + .after { padding-top: 1.75rem; } .why + :global(.arrows) { padding-bottom: 4rem; } }
 </style>

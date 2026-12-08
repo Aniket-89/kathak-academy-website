@@ -28,7 +28,7 @@ const { heroImage, heroVideo, heroVideoSmall } = settings;
   /* Same shape as the reference: a full-width 16:9 frame, headline a fixed distance above its bottom edge. */
   @media (min-width: 1000px) { .hero { height: 55.556vw; min-height: 0; } .say { bottom: 7.4rem; } }
   @media (max-width: 999px) { .hero { height: calc(100svh - var(--foot)); } .say { inset: 0; align-content: center; gap: 1.25rem; } }
-  @media (max-width: 999px) { .hero::after { background: linear-gradient(rgba(4, 8, 10, 0.35), transparent 14%, rgba(4, 8, 10, 0.6) 32%, rgba(4, 8, 10, 0.6) 52%, rgba(4, 8, 10, 0.15) 72%); } }
+  @media (max-width: 999px) { .hero::after { background: linear-gradient(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12)) var(--rail) 0 / 1px 100% no-repeat, linear-gradient(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12)) calc(100% - var(--rail)) 0 / 1px 100% no-repeat, linear-gradient(rgba(4, 8, 10, 0.35), transparent 14%, rgba(4, 8, 10, 0.6) 32%, rgba(4, 8, 10, 0.6) 52%, rgba(4, 8, 10, 0.15) 72%); } }
   @media (max-width: 479px) { .hero { height: 216vw; } .say { inset: 57.5vw 0 auto; } }
 </style>
 <script>

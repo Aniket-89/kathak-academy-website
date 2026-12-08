@@ -8,13 +8,13 @@
   --hindi: 'Rozha One', 'Nirmala UI', serif;
 
   /* One scale. Sizes in rem; the root holds at 16px from 1440 to 1920 wide, as on the reference. */
-  --t-mega: 17.75rem; --t-1: min(4.5rem, 17vw); --t-2: 3.25rem; --t-3: 2.875rem; --t-4: 1.4375rem; --t-5: 1.4375rem; --t-6: 1.125rem;
+  --t-mega: 17.75rem; --t-1: min(4.5rem, 18.2vw); --t-2: 3.25rem; --t-3: 2.875rem; --t-4: 1.4375rem; --t-5: 1.4375rem; --t-6: 1.125rem;
   --t-lead: 1.125rem; --t-small: 0.875rem; --t-num: 2.875rem;
 
   --bar: 3.75rem;
-  --rail: 0.75rem;
+  --rail: 0.5rem;
   --foot: 3.75rem;        /* phone chapter bar */
-  --pad: 0.75rem;
+  --pad: 1.05rem;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 @media (min-width: 1000px) {
@@ -54,6 +54,8 @@ a { color: inherit; text-underline-offset: 0.25em; text-decoration-thickness: 1p
   background-image: linear-gradient(var(--line), var(--line)), linear-gradient(var(--line), var(--line)), linear-gradient(var(--line), var(--line));
   background-size: 1px 100%; background-repeat: no-repeat; background-position: var(--rail) 0, 50% 0, calc(100% - var(--rail)) 0;
 }
+/* Phones: edge lines only, no line down the middle. */
+@media (max-width: 999px) { .sec { background-size: 1px 100%, 0 0, 1px 100%; } }
 .sec--dark { --line: rgba(255, 255, 255, 0.1); --soft: rgba(255, 255, 255, 0.62); --accent: #d9b36c; --btn: transparent; background-color: var(--ink); color: var(--white); }
 .soft { color: var(--soft); }
 .acc { color: var(--accent); }
@@ -75,7 +77,7 @@ a { color: inherit; text-underline-offset: 0.25em; text-decoration-thickness: 1p
   .four > li:nth-child(n + 5) { border-top: 1px solid var(--line); }
 }
 @media (max-width: 999px) {
-  .swipe { grid-auto-flow: column; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-right: calc(-1 * var(--rail)); }
+  .swipe { grid-auto-flow: column; grid-auto-columns: 93%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-right: calc(-1 * var(--rail)); }
   .swipe::-webkit-scrollbar { display: none; }
   .swipe > li { scroll-snap-align: start; padding-block: 1.75rem; }
   .swipe > li + li { border-left: 1px solid var(--line); }
@@ -91,7 +93,7 @@ a { color: inherit; text-underline-offset: 0.25em; text-decoration-thickness: 1p
 .sec:not(.sec--dark) .btn--solid:hover { background: #1c2427; }
 .btns { display: flex; flex-wrap: wrap; justify-content: center; }
 .btns .btn + .btn { margin-left: -1px; }
-@media (max-width: 999px) { .btn { width: 100%; } .btns { width: 100%; flex-direction: column; } .btns .btn + .btn { margin: -1px 0 0; } }
+@media (max-width: 999px) { .btn { width: 100%; } .btns { width: 100%; flex-direction: column; } .btns .btn + .btn { margin: -1px 0 0; } .open .btns { width: auto; justify-self: stretch; margin-inline: calc(-1 * var(--pad)); } }
 .go { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; font-size: var(--t-small); letter-spacing: -0.01em; text-transform: uppercase; text-decoration: none; color: var(--soft); transition: color 0.2s; }
 .go:hover, a:hover > .go { color: inherit; }
 .hook { flex: none; width: 1.1em; height: 1.1em; transition: transform 0.35s var(--ease); }

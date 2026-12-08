@@ -1,0 +1,15 @@
+---
+// Phone-only arrows for the swipe row just before them.
+interface Props { of: string }
+const { of } = Astro.props;
+---
+<div class="arrows" data-arrows><button type="button" data-dir="-1" aria-label={`Previous ${of}`}>←</button><button type="button" data-dir="1" aria-label={`Next ${of}`}>→</button></div>
+<style>
+  .arrows { display: none; }
+  @media (max-width: 999px) {
+    .arrows { display: flex; justify-content: center; gap: 0.75rem; padding-top: 2.25rem; }
+    button { width: 2.75rem; height: 2.75rem; border: 0; border-radius: 4px; background: #fff; color: var(--ink); font: 400 1rem var(--text); transition: background-color 0.3s, color 0.3s; }
+    :global(.sec--dark) button { background: rgba(255, 255, 255, 0.12); color: #fff; }
+    .arrows button:disabled { background: none; opacity: 0.4; }
+  }
+</style>

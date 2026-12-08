@@ -2,15 +2,26 @@
 // One word as wide as the page, rising from behind its baseline.
 interface Props { text: string; as?: 'h1' | 'h2' }
 const { text, as: Tag = 'h2' } = Astro.props;
+// On phones a long section word keeps its full size and slides past, instead of shrinking to fit.
+const slide = Tag === 'h2' && text.length > 5;
 ---
-<div class="mega" data-rise style={`--n:${Math.max(5, text.length)}`}><Tag><span>{text}</span></Tag></div>
+<div class:list={['mega', { slide }]} data-rise style={`--n:${Math.max(5, text.length)}`}><Tag><span>{text}</span>{slide && [1, 2, 3].map(() => <span class="copy" aria-hidden="true">{text}</span>)}</Tag></div>
 <style>
   .mega { padding: 7.5rem 0 4.5rem; text-align: center; margin-inline: calc(-1 * var(--rail)); }
   .mega :is(h1, h2) { overflow: clip; overflow-clip-margin: 0.02em; font-size: min(var(--t-mega), calc((100vw - 1.5rem) * 1.42 / var(--n))); line-height: 0.94; padding-bottom: 0.16em; margin-bottom: -0.16em; letter-spacing: -0.03em; white-space: nowrap; }
-  .mega span { display: inline-block; }
-  @media (max-width: 999px) { .mega { padding-block: 5rem 2.5rem; } }
+  .mega span { display: inline-block; } .copy { display: none !important; }
+  @media (max-width: 999px) {
+    .mega { padding-block: 5rem 2.5rem; margin-inline: 0; overflow: clip; }
+    .mega :is(h1, h2) { font-size: min(7rem, calc((100vw - 2rem) * 1.5 / var(--n))); }
+  }
   @media (prefers-reduced-motion: no-preference) {
     :global(.js) .mega span { transform: translateY(125%); transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1); }
     :global(.js) .mega:global(.in) span { transform: none; }
+    @media (max-width: 999px) {
+      .slide .copy { display: inline-block !important; }
+      .slide h2 span { padding-right: 0.35em; }
+      .mega.slide h2 { font-size: 7rem; width: max-content; animation: pass 48s linear infinite; }
+      @keyframes pass { to { translate: -50% 0; } }
+    }
   }
 </style>

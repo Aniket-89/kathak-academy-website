@@ -33,7 +33,7 @@ const { quote, translation } = Astro.props;
   blockquote { margin: 0 0 0.3em; font: 400 clamp(2rem, 5vw, 4.5rem)/1.25 var(--hindi); text-shadow: 0 0 30px var(--ink), 0 0 60px var(--ink); }
   figcaption { font-size: var(--t-lead); }
   @media (min-width: 1000px) { .dancer > * { width: auto; max-width: 100%; aspect-ratio: 1200 / 864; justify-self: center; mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); } }
-  @media (max-width: 999px) { .pin::before { background: radial-gradient(ellipse 85% 42% at 50% 40%, rgba(222, 170, 78, 0.22), rgba(206, 146, 58, 0.09) 50%, transparent); } .dancer { bottom: 22%; } .dancer > * { object-fit: cover; object-position: 48% 0; } .dancer::after { background: linear-gradient(0deg, var(--ink) 3%, transparent 30%), linear-gradient(180deg, var(--ink) 6%, transparent 16%); } }
+  @media (max-width: 999px) { figure { padding-bottom: calc(var(--foot) + 1.5rem); } figcaption { text-wrap: balance; } .pin::before { background: radial-gradient(ellipse 85% 42% at 50% 40%, rgba(222, 170, 78, 0.22), rgba(206, 146, 58, 0.09) 50%, transparent); } .dancer { bottom: 22%; } .dancer > * { object-fit: cover; object-position: 48% 0; } .dancer::after { background: linear-gradient(0deg, var(--ink) 3%, transparent 30%), linear-gradient(180deg, var(--ink), transparent 5%); } }
 </style>
 <script>
   const s = document.querySelector<HTMLElement>('[data-chakkar]');

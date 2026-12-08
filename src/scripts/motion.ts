@@ -72,5 +72,8 @@ document.fonts?.ready.then(ask);
 // 5. Arrow buttons for swipe rows.
 $$('[data-arrows]').forEach((box) => {
   const row = box.previousElementSibling as HTMLElement;
-  box.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => row.scrollBy({ left: Number(b.dataset.dir) * row.clientWidth * 0.82, behavior: calm ? 'auto' : 'smooth' })));
+  const [back, next] = box.querySelectorAll('button');
+  const ends = () => { back.disabled = row.scrollLeft < 8; next.disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 8; };
+  row.addEventListener('scroll', ends, { passive: true }); addEventListener('resize', ends); ends();
+  [back, next].forEach((b) => b.addEventListener('click', () => row.scrollBy({ left: Number(b.dataset.dir) * row.clientWidth * 0.82, behavior: calm ? 'auto' : 'smooth' })));
 });
