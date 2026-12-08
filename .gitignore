@@ -3,5 +3,4 @@ dist/
 .astro/
 .superpowers/
 .env
-public/video/sample/
 .wrangler/

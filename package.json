@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node -e \"fs.rmSync('dist/video/sample',{recursive:true,force:true})\" && node scripts/shrink-images.mjs",
+    "build": "astro build && node scripts/shrink-images.mjs",
     "preview": "astro preview",
     "test": "npm run build && node --test \"tests/*.test.mjs\""
   },

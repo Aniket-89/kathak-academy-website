@@ -4,8 +4,9 @@ import { existsSync } from 'node:fs';
 import { pages, settings } from '../lib/site.ts';
 const h = pages.home;
 let { heroImage, heroVideo, heroVideoSmall } = settings;
-// A private sample trailer, shown only on this computer's preview. Its files stay out of git, so it can't go live.
-const sample = import.meta.env.DEV && existsSync('public/video/sample/wide.mp4');
+// Sample trailer made of borrowed clips, for the locked client preview only.
+// BEFORE LAUNCH: delete public/video/sample and the normal hero video comes back.
+const sample = existsSync('public/video/sample/wide.mp4');
 if (sample) { heroImage = ''; heroVideo = '/video/sample/wide.mp4'; heroVideoSmall = '/video/sample/tall.mp4'; }
 ---
 <section class:list={['hero', { sample }]} id="top" aria-label="Welcome">

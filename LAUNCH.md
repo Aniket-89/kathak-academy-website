@@ -7,4 +7,6 @@
 5. **Editing:** the owner logs in at app.pagescms.org with GitHub and opens this repository.
 6. **Check:** send one test from each form, tap WhatsApp on a phone, then submit `/sitemap.xml` in Google Search Console.
 
+**Delete `public/video/sample` before unlocking the site.** That trailer uses other dancers' clips.
+
 Replace every placeholder first: names, phone, address, fees, timings, numbers, reviews and photos.
