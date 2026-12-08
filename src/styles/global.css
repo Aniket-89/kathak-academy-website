@@ -45,16 +45,16 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; text-tran
 p { margin: 0; text-wrap: pretty; }
 a { color: inherit; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-::selection { background: var(--accent, #62c9ad); color: var(--ink); }
+::selection { background: var(--accent, #d9b36c); color: var(--ink); }
 
 /* ---- Ruled sections ---- */
 .sec {
-  --line: rgba(4, 8, 10, 0.08); --soft: rgba(4, 8, 10, 0.62); --accent: #14785f; --btn: #fff; --dim: 0.16;
+  --line: rgba(4, 8, 10, 0.08); --soft: rgba(4, 8, 10, 0.62); --accent: #85601c; --btn: #fff; --dim: 0.16;
   position: relative; padding-inline: var(--rail); background-color: var(--paper); color: var(--ink);
   background-image: linear-gradient(var(--line), var(--line)), linear-gradient(var(--line), var(--line)), linear-gradient(var(--line), var(--line));
   background-size: 1px 100%; background-repeat: no-repeat; background-position: var(--rail) 0, 50% 0, calc(100% - var(--rail)) 0;
 }
-.sec--dark { --line: rgba(255, 255, 255, 0.1); --soft: rgba(255, 255, 255, 0.62); --accent: #62c9ad; --btn: transparent; background-color: var(--ink); color: var(--white); }
+.sec--dark { --line: rgba(255, 255, 255, 0.1); --soft: rgba(255, 255, 255, 0.62); --accent: #d9b36c; --btn: transparent; background-color: var(--ink); color: var(--white); }
 .soft { color: var(--soft); }
 .acc { color: var(--accent); }
 .center { text-align: center; }

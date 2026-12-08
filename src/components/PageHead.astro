@@ -12,7 +12,8 @@ const oneWord = heading.length <= 10 || !heading.includes(' ');
   </div>
 </header>
 <style>
-  .ph { padding-top: var(--bar); }
+  .ph { padding-top: var(--bar); isolation: isolate; }
+  .ph::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse min(60rem, 95vw) 22rem at 50% 15rem, rgba(222, 170, 78, 0.12), rgba(206, 146, 58, 0.05) 50%, transparent); }
   .long { max-width: 9em; margin-inline: auto; padding: 8rem var(--pad) 5rem; text-align: center; font-size: var(--t-2); }
   .split { display: grid; border-top: 1px solid var(--line); }
   .say { padding: 2.5rem var(--pad) 3.5rem; }
