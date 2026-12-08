@@ -25,7 +25,10 @@ const { heroImage, heroVideo, heroVideoSmall } = settings;
   :global(html:has(.menu[open])) :is(.say, .toggle) { opacity: 0; }
   .toggle { position: absolute; z-index: 2; right: calc(var(--rail) + 1rem); bottom: 0.5rem; min-height: 2.75rem; background: none; border: 0; color: rgba(255, 255, 255, 0.85); font: 400 var(--t-small) var(--text); cursor: pointer; }
   .toggle:hover { color: #fff; text-decoration: underline; text-underline-offset: 0.25em; }
+  /* Same shape as the reference: a full-width 16:9 frame, headline a fixed distance above its bottom edge. */
+  @media (min-width: 1000px) { .hero { height: 55.556vw; min-height: 0; } .say { bottom: 7.4rem; } }
   @media (max-width: 999px) { .hero { height: calc(100svh - var(--foot)); } .say { inset: 0; align-content: center; gap: 1.25rem; } }
+  @media (max-width: 479px) { .hero { height: 216vw; } .say { inset: 57.5vw 0 auto; } }
 </style>
 <script>
   const v = document.querySelector<HTMLVideoElement>('[data-hero]');
