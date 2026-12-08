@@ -28,7 +28,7 @@ const { quote, translation } = Astro.props;
   .ch:global(.ready) canvas { opacity: 1; }
   .ch:global(.ready) img { visibility: hidden; }
   /* Melt the edges of the footage into the black. */
-  .dancer::after { content: ''; background: linear-gradient(0deg, var(--ink) 8%, transparent 42%), linear-gradient(90deg, var(--ink) 12%, transparent 24%, transparent 76%, var(--ink) 88%), linear-gradient(180deg, var(--ink), transparent 8%); }
+  .dancer::after { content: ''; position: relative; z-index: 1; background: linear-gradient(0deg, var(--ink) 8%, transparent 42%), linear-gradient(90deg, var(--ink) 12%, transparent 24%, transparent 76%, var(--ink) 88%), linear-gradient(180deg, var(--ink), transparent 8%); }
   figure { position: relative; margin: 0; padding: 0 var(--rail) clamp(2.5rem, 7vh, 5rem); text-align: center; }
   blockquote { margin: 0 0 0.3em; font: 400 clamp(2rem, 5vw, 4.5rem)/1.25 var(--hindi); text-shadow: 0 0 30px var(--ink), 0 0 60px var(--ink); }
   figcaption { font-size: var(--t-lead); }
