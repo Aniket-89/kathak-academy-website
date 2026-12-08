@@ -7,9 +7,9 @@
   --text: 'Inter', system-ui, sans-serif;
   --hindi: 'Rozha One', 'Nirmala UI', serif;
 
-  /* One scale. Sizes in rem; the root grows with wide screens so proportions hold. */
-  --t-mega: 17.75rem; --t-1: min(4.6rem, 18vw); --t-2: 3.3rem; --t-3: 2.9rem; --t-4: 1.5rem; --t-5: 1.4rem; --t-6: 1.15rem;
-  --t-lead: 1.15rem; --t-small: 0.875rem; --t-num: 3rem;
+  /* One scale. Sizes in rem; the root holds at 16px from 1440 to 1920 wide, as on the reference. */
+  --t-mega: 17.75rem; --t-1: min(4.5rem, 17vw); --t-2: 3.25rem; --t-3: 2.875rem; --t-4: 1.4375rem; --t-5: 1.4375rem; --t-6: 1.125rem;
+  --t-lead: 1.125rem; --t-small: 0.875rem; --t-num: 2.875rem;
 
   --bar: 3.75rem;
   --rail: 0.75rem;
@@ -22,7 +22,7 @@
     --t-1: 7rem; --t-2: 4.5rem; --t-3: 3.25rem; --t-4: 2rem; --t-lead: 1.25rem; --t-num: 4.5rem;
     --rail: 3.75rem; --foot: 0px; --pad: 1.75rem;
   }
-  html { font-size: clamp(14px, 1.111vw, 22px); }
+  html { font-size: max(14px, min(1.1111vw, 16px), 0.8333vw); }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -33,13 +33,14 @@ img, svg, video { max-width: 100%; display: block; }
 h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; text-transform: uppercase; text-wrap: balance; font-variant-numeric: lining-nums; }
 .t-1 { font: 400 var(--t-1)/0.88 var(--display); letter-spacing: -0.06em; }
 .t-2 { font: 400 var(--t-2)/0.97 var(--display); letter-spacing: -0.03em; }
-.t-3 { font: 400 var(--t-3)/1.1 var(--display); letter-spacing: -0.03em; }
+.t-3 { font: 400 var(--t-3)/1.17 var(--display); letter-spacing: -0.03em; }
 .t-4 { font: 400 var(--t-4)/1.17 var(--display); letter-spacing: -0.03em; }
-.t-5 { font: 400 var(--t-5)/1.17 var(--display); letter-spacing: 0.05em; }
-.t-6 { font: 400 var(--t-6)/1.17 var(--display); letter-spacing: 0.05em; }
+.t-5 { font: 400 var(--t-5)/1.17 var(--display); letter-spacing: 0.06em; }
+.t-6 { font: 400 var(--t-6)/1.17 var(--display); letter-spacing: 0.06em; }
 .t-1, .t-2, .t-3, .t-4, .t-5, .t-6 { text-transform: uppercase; font-variant-numeric: lining-nums; }
-@media (max-width: 999px) { .t-1 { letter-spacing: -0.03em; line-height: 1; } }
-.lead { font-size: var(--t-lead); line-height: 1.5; letter-spacing: -0.015em; }
+@media (max-width: 479px) { html { font-size: min(4.2667vw, 17px); } }
+@media (max-width: 999px) { .sec--dark .t-4.narrow { font-size: 2rem; } .t-2 { line-height: 1; } .t-1 { letter-spacing: -0.03em; line-height: 1; } }
+.lead { font-size: var(--t-lead); line-height: 1.5; letter-spacing: -0.02em; }
 .small { font-size: var(--t-small); }
 p { margin: 0; text-wrap: pretty; }
 a { color: inherit; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }

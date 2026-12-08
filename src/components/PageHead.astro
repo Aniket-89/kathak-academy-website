@@ -13,11 +13,11 @@ const oneWord = heading.length <= 10;
 </header>
 <style>
   .ph { padding-top: var(--bar); }
-  .long { max-width: 9em; margin-inline: auto; padding: 8rem var(--pad) 5rem; text-align: center; font-size: clamp(2.9rem, 1rem + 6vw, var(--t-1)); }
+  .long { max-width: 9em; margin-inline: auto; padding: 8rem var(--pad) 5rem; text-align: center; font-size: var(--t-2); }
   .split { display: grid; border-top: 1px solid var(--line); }
   .say { padding: 2.5rem var(--pad) 3.5rem; }
   .split img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; }
   .solo { border: 0; text-align: center; }
   .solo .say { padding-block: 0 7rem; max-width: 46rem; margin-inline: auto; }
-  @media (min-width: 1000px) { .split:not(.solo) { grid-template-columns: 1fr 1fr; } .split img { aspect-ratio: auto; height: 42.8rem; } .say { padding-block: 5rem; } .split:not(.solo) .say { max-width: 40rem; } }
+  @media (min-width: 1000px) { .long { font-size: var(--t-1); } .split:not(.solo) { grid-template-columns: 1fr 1fr; } .split img { aspect-ratio: auto; height: 42.8rem; } .say { padding-block: 5rem; } .split:not(.solo) .say { max-width: 40rem; } }
 </style>

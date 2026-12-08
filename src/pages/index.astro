@@ -156,7 +156,8 @@ const chapters = [
   .adults img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 45%; margin-bottom: var(--rail); }
   @media (min-width: 1000px) { .adults { grid-template-columns: 1fr 1fr; } .adults .txt { padding-block: 6rem; } .adults img { aspect-ratio: auto; height: 42.8rem; margin: 0; } }
 
-  .jr { font-size: clamp(2.9rem, 1rem + 6vw, var(--t-1)); }
+  .jr { font-size: var(--t-2); }
+  @media (min-width: 1000px) { .jr { font-size: var(--t-1); } }
   .arrows { display: none; }
   @media (max-width: 999px) { .arrows { display: flex; justify-content: center; gap: 0.75rem; padding-top: 1.75rem; } .arrows button { width: 2.9rem; height: 2.9rem; border: 0; background: #fff; color: var(--ink); font-size: 1rem; } #journal .after { padding-top: 1.75rem; } }
 </style>

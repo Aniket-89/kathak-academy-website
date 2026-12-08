@@ -29,8 +29,8 @@ const path = Astro.url.pathname;
 
   .brand { z-index: 2; align-self: center; display: grid; place-items: center; text-decoration: none; }
   .brand span { grid-area: 1 / 1; transition: opacity 0.4s, transform 0.5s var(--ease); }
-  .full { font: 400 1.35rem/1 var(--display); letter-spacing: -0.02em; }
-  .mark { font: 400 1.5rem/1.4 var(--hindi); opacity: 0; transform: translateY(0.5rem); }
+  .full { font: 400 1.125rem/1 var(--display); letter-spacing: -0.02em; }
+  .mark { font: 400 1.25rem/1.4 var(--hindi); opacity: 0; transform: translateY(0.5rem); }
   .bar:global(.solid) .full { opacity: 0; transform: translateY(-0.5rem); }
   .bar:global(.solid) .mark { opacity: 1; transform: none; }
 
@@ -55,7 +55,7 @@ const path = Astro.url.pathname;
     .book { order: 2; width: auto; padding-inline: 1rem; font-size: var(--t-small); }
     .menu { order: 3; } summary { margin: 0; }
     nav { padding-bottom: calc(var(--foot) + 1.5rem); }
-    li a { font-size: min(2.1rem, 6vh); padding-block: 0.55rem; }
+    li a { font-size: min(2rem, 6vh); padding-block: 0.55rem; }
   }
 </style>
 <script>
