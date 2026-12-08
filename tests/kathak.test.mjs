@@ -27,8 +27,11 @@ test('the site talks about Kathak, not Bharatanatyam', () => {
   for (const f of htmlFiles('../dist/')) assert.ok(!/Bharatanatyam/i.test(read(f)), f);
   assert.match(read('../dist/index.html'), /Kathak/);
 });
-test('homepage hero is a full-bleed photo with the quote band', () => {
+test('hero is a muted looping video with a poster, and the quote is on the page', () => {
   const html = read('../dist/index.html');
-  assert.match(html, /class="hero__media"[\s\S]*?<img src="\/images\/stock\/chakkar-varanasi\.webp"/);
+  const tag = html.match(/<video[^>]*>/)[0];
+  for (const a of ['muted', 'loop', 'playsinline', 'poster="/images/stock/rounds-poster.webp"']) assert.ok(tag.includes(a), a);
+  assert.ok(existsSync(u('../dist/video/hero.mp4')) && existsSync(u('../dist/video/hero-small.mp4')));
+  assert.match(html, /data-video-toggle/);
   assert.ok(html.includes('कथा कहे सो कथक कहावे'));
 });

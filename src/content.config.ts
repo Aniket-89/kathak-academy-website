@@ -17,7 +17,7 @@ const classes = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/classes' }),
   schema: z.object({
     name: z.string(),
-    ageGroup: z.string(),
+    ageGroup: z.string(), image: z.string().nullish(),
     level: z.string(),
     duration: z.string(),
     order: z.number().default(0),

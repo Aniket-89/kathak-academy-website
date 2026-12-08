@@ -1,18 +1,16 @@
 ---
-import Ornament from './Ornament.astro';
-interface Props { heading: string; intro?: string; image?: string }
-const { heading, intro, image } = Astro.props;
+interface Props { heading: string; intro?: string; image?: string; small?: boolean }
+const { heading, intro, image, small = false } = Astro.props;
 ---
-<header class:list={['page-head', { 'page-head--photo': image }]}>
-  {image ? <img class="page-head__img" src={image} alt="" width="2000" height="850" fetchpriority="high" /> : <Ornament />}
-  <div class="container">
-    <h1>{heading}</h1>
-    {intro && <p>{intro}</p>}
-  </div>
+<header class="sec sec--dark sec--ruled ph">
+  <h1 class:list={['pad', { small }]}>{heading}</h1>
+  {intro && <div class="cols cols-2"><span></span><p class="lead pad">{intro}</p></div>}
 </header>
+{image && <div class="strip"><img src={image} alt="" fetchpriority="high" /></div>}
 <style>
-  .page-head--photo { isolation: isolate; padding-block: clamp(7rem, 16vw, 12rem) clamp(2.5rem, 5vw, 4rem); }
-  .page-head__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; animation: push 14s ease-out both; }
-  .page-head--photo::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(6, 31, 39, 0.95) 0%, rgba(6, 31, 39, 0.55) 55%, rgba(6, 31, 39, 0.35) 100%); }
-  @keyframes push { from { transform: scale(1.08); } }
+  .ph { padding-top: calc(var(--bar) + clamp(5rem, 15vh, 11rem)); padding-bottom: clamp(3rem, 7vw, 6rem); }
+  h1.small { font-size: var(--h2); max-width: 14em; }
+  .lead { margin: clamp(2.5rem, 6vw, 5rem) 0 0; max-width: 32em; }
+  .strip { background: #000; }
+  .strip img { width: 100%; height: clamp(18rem, 78vh, 52rem); object-fit: cover; object-position: 50% 40%; filter: grayscale(1) contrast(1.1); }
 </style>

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import CallToAction from '../components/CallToAction.astro';
 import PageHead from '../components/PageHead.astro';
 import { pages } from '../lib/site.ts';
 import fees from '../data/fees.json';
@@ -9,8 +10,8 @@ const plans = fees.plans as { batch: string; monthly: number; note?: string }[];
 ---
 <Base title={p.seoTitle} description={p.seoDescription}>
   <PageHead heading={p.heading} intro={p.intro} image={p.headImage} />
-  <section class="section">
-    <div class="container">
+  <section class="sec tall">
+    <div>
       {plans.length === 0 ? <p class="empty" data-empty>Please message us for current fees.</p> : (
         <ul class="plans">
           {plans.map((f) => (
@@ -22,20 +23,23 @@ const plans = fees.plans as { batch: string; monthly: number; note?: string }[];
           ))}
         </ul>
       )}
-      <div class="admission">
+      <div class="adm cols cols-2 lead">
         <p><strong>Admission fee: {inr(fees.admissionFee)}</strong>. {fees.admissionNote}</p>
         <p>{fees.footnote}</p>
       </div>
     </div>
   </section>
+  <CallToAction />
 </Base>
 <style>
-  .plans { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); }
-  .plans li { padding: 2rem 1.5rem; border-radius: 0.75rem; background: var(--sand); border-top: 3px solid var(--gold); }
-  .plans h2 { font-size: var(--step-1); margin-bottom: 0.75rem; }
-  .amount { font: 400 var(--step-3)/1 var(--font-display); color: var(--teal); margin: 0; }
-  .amount span { font: 400 var(--step--1) var(--font-body); color: var(--ink-soft); }
-  .note { margin: 0.6rem 0 0; color: var(--ink-soft); font-size: var(--step--1); }
-  .admission { margin-top: 2.5rem; padding: 1.5rem; border: 1px dashed var(--gold); border-radius: 0.75rem; }
-  .admission p:last-child { margin: 0; color: var(--ink-soft); }
+  .plans { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+  li { display: grid; gap: 0.5rem 2rem; padding: 2.5rem var(--pad); border-top: 1px solid var(--line); align-items: baseline; }
+  h2 { font-size: var(--h3); letter-spacing: -0.015em; text-transform: none; line-height: 1.1; }
+  .amount { margin: 0; font: 400 var(--h2)/1 var(--font-display); letter-spacing: -0.04em; max-width: none; font-variant-numeric: lining-nums; }
+  .amount span { font: 400 var(--body) var(--font-body); letter-spacing: 0; color: var(--soft); }
+  .note { margin: 0; color: var(--soft); }
+  @media (min-width: 1000px) { li { grid-template: 'n x a' / 2fr 1fr 2fr; gap: 0; } h2 { grid-area: n; } .note { grid-area: x; } .amount { grid-area: a; text-align: right; } }
+  .adm { margin-top: clamp(4rem, 8vw, 8rem); gap: 2rem 0; }
+  .adm p { padding-inline: var(--pad); max-width: 32em; }
+  strong { font-weight: 500; }
 </style>

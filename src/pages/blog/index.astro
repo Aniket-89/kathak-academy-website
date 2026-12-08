@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import CallToAction from '../../components/CallToAction.astro';
 import PageHead from '../../components/PageHead.astro';
 import PostCards from '../../components/PostCards.astro';
 import { pages } from '../../lib/site.ts';
@@ -9,5 +10,6 @@ const posts = await getPosts();
 ---
 <Base title={p.seoTitle} description={p.seoDescription}>
   <PageHead heading={p.heading} intro={p.intro} image={p.headImage} />
-  <section class="section"><div class="container"><PostCards items={posts} /></div></section>
+  <section class="sec tall"><PostCards items={posts} /></section>
+  <CallToAction />
 </Base>

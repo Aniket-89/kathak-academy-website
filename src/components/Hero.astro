@@ -1,103 +1,53 @@
 ---
 import { pages, settings } from '../lib/site.ts';
-import Ornament from './Ornament.astro';
 const h = pages.home;
-const img = settings.heroImage;
-// Mughal multifoil (cusped) arch, used as a thin gold frame over the photo.
-const arch = 'M20 600 V250 C20 200 40 170 70 150 C64 120 84 96 112 94 C114 66 138 46 166 50 C180 24 210 14 240 22 C270 14 300 24 314 50 C342 46 366 66 368 94 C396 96 416 120 410 150 C440 170 460 200 460 250 V600';
+const { heroImage, heroVideo, heroVideoSmall } = settings;
 ---
 <section class="hero" aria-label="Welcome">
-  <div class="hero__media" aria-hidden="true">
-    {img ? <img src={img} alt="" fetchpriority="high" decoding="async" width="2400" height="1600" /> : <Ornament class="hero__fallback" />}
+  <div class="stage">
+    {heroVideo
+      ? <video muted loop playsinline preload="none" poster={heroImage} data-hero data-src={heroVideo} data-small={heroVideoSmall || heroVideo} aria-hidden="true"></video>
+      : <img src={heroImage} alt="" fetchpriority="high" />}
+    <h1>{h.heroTitle}</h1>
   </div>
-  <div class="hero__shade" aria-hidden="true"></div>
-
-  <svg class="hero__arch draw in-view" viewBox="0 0 480 610" fill="none" stroke="currentColor" aria-hidden="true">
-    <path d={arch} pathLength="1" stroke-width="1.5" style="--i:6" />
-    <path d={arch} transform="translate(240 600) scale(0.94) translate(-240 -600)" pathLength="1" stroke-width="0.75" style="--i:10" />
-    <path d="M240 22 V2" pathLength="1" stroke-width="1.5" style="--i:14" />
-  </svg>
-
-  <div class="hero__inner">
-    <div class="hero__text">
-      <p class="hero__accent accent" lang="hi">{h.heroAccent}</p>
-      <h1>{h.heroTitle}</h1>
-      <p class="hero__sub">{h.heroSubtitle}</p>
-      <div class="hero__actions">
-        <a class="btn btn--gold" href="/register/">{h.heroPrimary}</a>
-        <a class="btn btn--ghost" href="/classes/">{h.heroSecondary}</a>
-      </div>
-      <p class="hero__guru">Taught by {settings.guruName}</p>
+  {heroVideo && <button class="toggle" type="button" data-video-toggle hidden>Pause video</button>}
+</section>
+<section class="sec sec--dark sec--ruled under" aria-label="Start here">
+  <div class="cols cols-2">
+    <p class="lead pad">{h.heroSubtitle}</p>
+    <div class="acts">
+      <a class="btn btn--light" href="/register/">{h.heroPrimary}</a>
+      <a class="btn btn--line" href="/classes/">{h.heroSecondary}</a>
     </div>
   </div>
-
-  <a class="hero__cue" href="#why" aria-label="Scroll to learn more"><span></span></a>
 </section>
-
 <style>
-  .hero {
-    position: relative; isolation: isolate; overflow: hidden;
-    min-height: calc(100svh - 4.25rem); display: grid; align-items: end;
-    background: #061f27; color: var(--ivory);
-  }
-  .hero__media { position: absolute; inset: 0; z-index: -2; }
-  .hero__media img {
-    width: 100%; height: 100%; object-fit: cover; object-position: 72% 40%;
-    animation: reveal 2.2s var(--ease) both, push 18s ease-out both;
-  }
-  .hero :global(.hero__fallback) { position: absolute; width: 90vmin; right: -10vmin; top: 50%; translate: 0 -50%; color: var(--gold-soft); opacity: 0.35; }
-  /* Cinematic grade: deep teal from the left for legibility, a soft vignette, and a dark floor. */
-  .hero__shade {
-    position: absolute; inset: 0; z-index: -1;
-    background:
-      linear-gradient(90deg, rgba(6, 31, 39, 0.92) 0%, rgba(6, 31, 39, 0.72) 32%, rgba(6, 31, 39, 0.15) 62%, rgba(6, 31, 39, 0.05) 100%),
-      linear-gradient(0deg, rgba(6, 31, 39, 0.85) 0%, rgba(6, 31, 39, 0) 38%),
-      radial-gradient(120% 100% at 70% 40%, transparent 55%, rgba(0, 0, 0, 0.45) 100%);
-  }
-  @media (max-width: 760px) {
-    .hero__media img { object-position: 78% 30%; }
-    .hero__shade { background: linear-gradient(0deg, rgba(6, 31, 39, 0.96) 0%, rgba(6, 31, 39, 0.8) 45%, rgba(6, 31, 39, 0.2) 100%); }
-  }
-
-  .hero__arch {
-    position: absolute; right: clamp(-6rem, 6vw, 8rem); bottom: 0; height: 88%; width: auto;
-    color: var(--gold-soft); opacity: 0.55; pointer-events: none;
-  }
-  .hero__arch path { animation-duration: 3.2s; }
-  @media (max-width: 760px) { .hero__arch { display: none; } }
-
-  .hero__inner { width: min(100% - 2 * var(--gutter), var(--wide)); margin-inline: auto; padding-block: 6rem clamp(4.5rem, 9vh, 7rem); }
-  .hero__text { max-width: 44rem; }
-
-  /* Hierarchy, largest to smallest: headline → ornament word → subtitle → guru credit. */
-  .hero__accent {
-    display: flex; align-items: center; gap: 1rem;
-    font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.4rem); line-height: 1; margin-bottom: 1.25rem; color: var(--gold-soft);
-  }
-  .hero__accent::after { content: ''; width: 3.5rem; height: 1px; background: currentColor; opacity: 0.6; }
-  .hero h1 {
-    font-size: clamp(3rem, 1.4rem + 6vw, 6.5rem); line-height: 1; letter-spacing: -0.015em;
-    max-width: 11ch; margin-bottom: 0.4em; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
-  }
-  .hero__sub { font-size: clamp(1.05rem, 0.95rem + 0.45vw, 1.3rem); line-height: 1.65; color: rgba(251, 246, 236, 0.8); max-width: 40ch; }
-  .hero__actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-block: 2.25rem 2rem; }
-  .hero__actions .btn--ghost { color: var(--ivory); border-color: rgba(251, 246, 236, 0.55); backdrop-filter: blur(6px); }
-  .hero__guru { display: flex; align-items: center; gap: 0.75rem; font-size: var(--step--1); letter-spacing: 0.02em; color: rgba(217, 184, 106, 0.9); margin: 0; }
-  .hero__guru::before { content: ''; width: 1.5rem; height: 1px; background: currentColor; }
-
-  .hero__cue { position: absolute; left: 50%; bottom: 1.5rem; translate: -50% 0; width: 1.6rem; height: 2.6rem; border: 1.5px solid rgba(251, 246, 236, 0.6); border-radius: 1rem; }
-  .hero__cue span { position: absolute; left: 50%; top: 0.5rem; width: 3px; height: 0.5rem; margin-left: -1.5px; border-radius: 2px; background: var(--gold-soft); animation: cue 2s var(--ease) 3s 3; }
-  @media (max-width: 760px) { .hero__cue { display: none; } }
-
-  /* One orchestrated opening: the frame fades up from black and slowly pushes in, then the words rise. */
-  .hero__text > * { animation: rise 1.1s var(--ease) both; }
-  .hero__text > :nth-child(1) { animation-delay: 0.6s; }
-  .hero__text > :nth-child(2) { animation-delay: 0.8s; }
-  .hero__text > :nth-child(3) { animation-delay: 1s; }
-  .hero__text > :nth-child(4) { animation-delay: 1.2s; }
-  .hero__text > :nth-child(5) { animation-delay: 1.4s; }
-  @keyframes rise { from { opacity: 0; transform: translateY(22px); } }
-  @keyframes reveal { from { opacity: 0; filter: brightness(0.3); } }
-  @keyframes push { from { transform: scale(1.12); } to { transform: scale(1); } }
-  @keyframes cue { 50% { transform: translateY(0.7rem); opacity: 0; } }
+  .hero { position: relative; height: calc(100svh - 4.5rem); min-height: 30rem; background: #000; color: #fff; overflow: hidden; }
+  .stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #000, transparent 30%); }
+  .stage { position: absolute; inset: 0; isolation: isolate; display: grid; place-items: center; animation: up 1.8s var(--ease) both; }
+  @keyframes up { from { opacity: 0; } }
+  video, img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  video, img { filter: brightness(0.6); }
+  h1 { position: relative; z-index: 1; text-align: center; max-width: 9.5em; padding-inline: 1rem; font-size: clamp(3.6rem, min(12vw, 21vh), 14rem); line-height: 0.88; }
+  .toggle { position: absolute; right: var(--rail); bottom: 0.75rem; padding: 0.6rem 0; background: none; border: 0; color: #fff; font: 400 var(--small) var(--font-body); cursor: pointer; }
+  .toggle:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+  .under { border-top: 1px solid var(--line); }
+  .under p { margin: 0; max-width: 34em; padding-block: clamp(2rem, 4vw, 3.5rem); }
+  .acts { display: grid; }
+  .acts .btn { min-height: 5rem; min-width: 0; }
+  .acts .btn--line { border-width: 0; }
+  @media (min-width: 1000px) { .acts { grid-template-columns: 1fr 1fr; } .acts .btn { min-height: 100%; } }
+  @media (max-width: 999px) { .acts { margin-inline: calc(-1 * var(--rail)); } }
 </style>
+<script>
+  const v = document.querySelector<HTMLVideoElement>('[data-hero]');
+  const b = document.querySelector<HTMLButtonElement>('[data-video-toggle]');
+  if (v && b) {
+    const start = () => { if (!v.src) v.src = matchMedia('(max-aspect-ratio: 1/1)').matches ? v.dataset.small! : v.dataset.src!; v.muted = true; return v.play(); };
+    const label = () => { b.textContent = v.paused ? 'Play video' : 'Pause video'; };
+    v.addEventListener('play', label); v.addEventListener('pause', label);
+    b.hidden = false; label();
+    b.addEventListener('click', () => { if (v.paused) start().catch(label); else v.pause(); });
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) start().catch(label);
+  }
+</script>

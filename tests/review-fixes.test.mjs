@@ -5,8 +5,8 @@ import { youtubeId } from '../src/lib/youtube.ts';
 import { telHref } from '../src/lib/whatsapp.ts';
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
 
-test('desktop nav is in the HTML open, so it shows without JS', () => {
-  assert.match(read('../dist/index.html'), /<details class="menu"[^>]* open/);
+test('menu is a native <details>, so it opens without JS', () => {
+  assert.match(read('../dist/index.html'), /<details class="menu"[^>]*>\s*<summary[\s\S]*?<nav/);
 });
 test('youtubeId accepts a bare ID or any common YouTube link', () => {
   for (const s of ['abcDEF12345', 'https://www.youtube.com/watch?v=abcDEF12345&t=3', 'https://youtu.be/abcDEF12345?si=x', 'https://youtube.com/shorts/abcDEF12345', ' https://www.youtube.com/embed/abcDEF12345 '])

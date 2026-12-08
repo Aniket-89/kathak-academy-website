@@ -7,10 +7,10 @@ const p = pages.register;
 ---
 <Base title={p.seoTitle} description={p.seoDescription}>
   <PageHead heading={p.heading} intro={p.intro} image={p.headImage} />
-  <section class="section">
-    <div class="container layout">
-      <RegisterForm />
-      <aside>
+  <section class="sec tall">
+    <div class="cols cols-2 layout">
+      <div class="pad"><RegisterForm /></div>
+      <aside class="pad">
         <h2>What happens next</h2>
         <ol>
           <li>We call or WhatsApp you within a day.</li>
@@ -24,11 +24,11 @@ const p = pages.register;
   </section>
 </Base>
 <style>
-  .layout { display: grid; gap: 3rem 5rem; }
-  @media (min-width: 960px) { .layout { grid-template-columns: 1.4fr 1fr; } }
-  aside { background: var(--sand); padding: 2rem; border-radius: 1rem; align-self: start; }
-  aside h2 { font-size: var(--step-2); }
-  ol { padding-left: 1.25rem; margin: 0 0 1.5rem; }
-  li { margin-bottom: 0.6rem; }
-  li::marker { color: var(--gold); font-weight: 700; }
+  .layout { gap: 5rem 0; }
+  .layout > div { min-width: 0; }
+  @media (min-width: 1000px) { .layout > div { padding-right: 5rem; } aside { position: sticky; top: calc(var(--bar) + 3rem); align-self: start; } }
+  aside h2 { font-size: var(--h3); letter-spacing: -0.015em; text-transform: none; margin-bottom: 1.5rem; }
+  ol { padding: 0; margin: 0 0 3rem; list-style-position: inside; }
+  li { padding-block: 1rem; border-top: 1px solid var(--line); }
+  strong { font-weight: 500; }
 </style>

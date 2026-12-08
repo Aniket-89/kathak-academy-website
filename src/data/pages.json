@@ -29,14 +29,13 @@
         "text": "Tatkar, chakkars, tihais and abhinaya, along with the music, the bols and the stories behind every piece."
       }
     ],
-    "bandImage": "/images/stock/khajuraho-ensemble.webp",
     "bandQuote": "कथा कहे सो कथक कहावे",
     "bandQuoteTranslation": "The one who tells a story is called a Kathak.",
     "classesTitle": "A class for every age",
     "adultsTitle": "It’s never too late",
     "adultsText": "Our weekend adult batch is for complete beginners and returning dancers alike. Come for fitness, for culture, or simply for the joy of the spin.",
-    "adultsImage": "/images/stock/heritage-pose.webp",
-    "galleryTitle": "Kathak in performance",
+    "adultsImage": "/images/stock/solo-portrait.webp",
+    "galleryTitle": "On stage",
     "testimonialsTitle": "What parents tell us",
     "blogTitle": "From our journal",
     "ctaTitle": "Come and watch a class",
@@ -65,9 +64,9 @@
   },
   "gallery": {
     "seoTitle": "Gallery",
-    "seoDescription": "Photos and videos from classes, exams and annual day performances.",
+    "seoDescription": "Photographs of Kathak in performance.",
     "heading": "Gallery",
-    "intro": "Kathak on stage, on the ghats and in the studio.",
+    "intro": "Kathak on stage and on the ghats.",
     "headImage": "/images/stock/khajuraho-temple.webp"
   },
   "about": {
@@ -75,7 +74,7 @@
     "seoDescription": "Meet our guru and learn about the school's lineage and teaching philosophy.",
     "heading": "About us",
     "intro": "A small school with a long tradition behind it.",
-    "headImage": "/images/stock/heritage-pose.webp"
+    "headImage": "/images/stock/khajuraho-ensemble.webp"
   },
   "testimonials": {
     "seoTitle": "What parents say",

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import CallToAction from '../components/CallToAction.astro';
 import PageHead from '../components/PageHead.astro';
 import Quotes from '../components/Quotes.astro';
 import { pages } from '../lib/site.ts';
@@ -9,8 +10,6 @@ const items = await getTestimonials();
 ---
 <Base title={p.seoTitle} description={p.seoDescription}>
   <PageHead heading={p.heading} intro={p.intro} image={p.headImage} />
-  <section class="section"><div class="container"><Quotes items={items} /></div></section>
-  <section class="section section--sand" style="text-align:center">
-    <div class="container"><h2>Join our dance family</h2><a class="btn btn--teal" href="/register/">Book a free trial class</a></div>
-  </section>
+  <section class="sec"><Quotes items={items} /></section>
+  <CallToAction />
 </Base>

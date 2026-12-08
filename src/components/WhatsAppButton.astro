@@ -6,15 +6,7 @@ import { waLink } from '../lib/site.ts';
   <span class="wa__label">WhatsApp us</span>
 </a>
 <style>
-  .wa {
-    position: fixed; right: clamp(1rem, 3vw, 1.75rem); bottom: clamp(1rem, 3vw, 1.75rem); z-index: 50;
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    padding: 0.8rem; border-radius: 999px;
-    background: #1f8f5f; color: #fff; text-decoration: none; font-weight: 500;
-    box-shadow: 0 10px 28px -8px rgba(10, 52, 64, 0.55);
-    transition: transform 0.25s var(--ease), padding 0.25s var(--ease);
-  }
-  .wa:hover { color: #fff; transform: translateY(-2px); }
-  .wa__label { display: none; }
-  @media (min-width: 720px) { .wa { padding: 0.75rem 1.25rem 0.75rem 0.9rem; } .wa__label { display: inline; } }
+  .wa { position: fixed; right: 0; bottom: 0; z-index: 30; display: flex; align-items: center; gap: 0.6rem; min-height: 4rem; padding: 0 1.2rem; background: #fff; color: #000; text-decoration: none; font-weight: 500; transition: background-color 0.3s, color 0.3s; }
+  .wa:hover { background: #128c4b; color: #fff; }
+  @media (max-width: 720px) { .wa__label { display: none; } }
 </style>

@@ -1,133 +1,81 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
+import Statement from '../components/Statement.astro';
+import Chakkar from '../components/Chakkar.astro';
+import Drift from '../components/Drift.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import ClassCards from '../components/ClassCards.astro';
 import Quotes from '../components/Quotes.astro';
 import PostCards from '../components/PostCards.astro';
-import GalleryGrid from '../components/GalleryGrid.astro';
-import Ornament from '../components/Ornament.astro';
-import QuoteBand from '../components/QuoteBand.astro';
-import { pages, waLink } from '../lib/site.ts';
+import CallToAction from '../components/CallToAction.astro';
+import { pages } from '../lib/site.ts';
 import { getClasses, getGallery, getPosts, getTestimonials } from '../lib/content.ts';
 
 const h = pages.home;
 const classes = (await getClasses()).filter((c) => !c.data.adult);
-const gallery = (await getGallery()).slice(0, 7);
+const gallery = (await getGallery()).slice(0, 6);
 const quotes = (await getTestimonials()).slice(0, 3);
 const posts = (await getPosts()).slice(0, 3);
 ---
-<Base title={h.seoTitle} description={h.seoDescription} image={h.bandImage}>
+<Base title={h.seoTitle} description={h.seoDescription}>
   <Hero />
 
-  <section class="section why" id="why">
-    <div class="container why__grid">
-      <div class="why__head">
-        <h2>{h.whyTitle}</h2>
-        <p class="lede">{h.whyIntro}</p>
-        {h.whyImage && (
-          <figure class="why__photo">
-            <img src={h.whyImage} alt={h.whyImageAlt} loading="lazy" width="1800" height="1011" />
-          </figure>
-        )}
-      </div>
-      <ul class="why__list">
-        {h.whyPoints.map((p) => (
-          <li>
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">
-              <circle cx="12" cy="12" r="3" /><path d="M12 2q4 10 0 20q-4-10 0-20zM2 12q10-4 20 0q-10 4-20 0z" />
-            </svg>
-            <div><h3>{p.title}</h3><p>{p.text}</p></div>
-          </li>
-        ))}
-      </ul>
+  <section class="sec sec--dark rule statement"><Statement text={h.whyIntro} /></section>
+
+  <Chakkar quote={h.bandQuote} translation={h.bandQuoteTranslation} />
+
+  <section class="sec" id="why">
+    <SectionHeading title={h.whyTitle} />
+    <div class="why rule">
+      {h.whyImage && <img class="mono" src={h.whyImage} alt={h.whyImageAlt} loading="lazy" />}
+      <ul>{h.whyPoints.map((p) => <li><h3>{p.title}</h3><p>{p.text}</p></li>)}</ul>
     </div>
   </section>
 
-  <QuoteBand image={h.bandImage} quote={h.bandQuote} translation={h.bandQuoteTranslation} />
-
-  <section class="section section--sand">
-    <div class="container">
-      <SectionHeading title={h.classesTitle} link={{ href: '/classes/', label: 'All classes and timings' }} />
-      <ClassCards items={classes} />
-    </div>
+  <section class="sec rule">
+    <SectionHeading title={h.classesTitle} link={{ href: '/timings/', label: 'See timings' }} />
+    <ClassCards items={classes} />
   </section>
 
-  <section class="adults">
-    {h.adultsImage && <img class="adults__img" src={h.adultsImage} alt="" loading="lazy" width="1600" height="1168" />}
-    <div class="container adults__inner">
-      <div class="adults__text">
-        <h2>{h.adultsTitle}</h2>
-        <p class="lede">{h.adultsText}</p>
-        <a class="btn btn--gold" href="/classes/#adults">About the adult batch</a>
-      </div>
+  <section class="sec sec--dark adults">
+    <div class="pad txt">
+      <h2>{h.adultsTitle}</h2>
+      <div><p class="lead">{h.adultsText}</p><a class="more" href="/classes/#adults">About the adult batch</a></div>
     </div>
+    {h.adultsImage && <img src={h.adultsImage} alt="" loading="lazy" />}
   </section>
 
-  <section class="section">
-    <div class="container">
-      <SectionHeading title={h.galleryTitle} link={{ href: '/gallery/', label: 'Open the gallery' }} />
-      <GalleryGrid items={gallery} />
-    </div>
+  <Drift title={h.galleryTitle} items={gallery} />
+
+  <section class="sec">
+    <SectionHeading title={h.testimonialsTitle} link={{ href: '/testimonials/', label: 'Read more from parents' }} />
+    <Quotes items={quotes} />
   </section>
 
-  <section class="section section--sand">
-    <div class="container">
-      <SectionHeading title={h.testimonialsTitle} link={{ href: '/testimonials/', label: 'Read more from parents' }} />
-      <Quotes items={quotes} />
-    </div>
+  <section class="sec posts">
+    <SectionHeading title={h.blogTitle} link={{ href: '/blog/', label: 'All posts' }} />
+    <PostCards items={posts} />
   </section>
 
-  <section class="section">
-    <div class="container">
-      <SectionHeading title={h.blogTitle} link={{ href: '/blog/', label: 'Read the journal' }} />
-      <PostCards items={posts} />
-    </div>
-  </section>
-
-  <section class="section cta">
-    <div class="container cta__inner">
-      <Ornament variant="ghungroo" />
-      <h2>{h.ctaTitle}</h2>
-      <p class="lede">{h.ctaText}</p>
-      <div class="cta__actions">
-        <a class="btn btn--teal" href="/register/">{h.heroPrimary}</a>
-        <a class="btn btn--ghost" href={waLink()} target="_blank" rel="noopener">Message us on WhatsApp</a>
-      </div>
-    </div>
-  </section>
+  <CallToAction />
 </Base>
 
 <style>
-  .why__grid { display: grid; gap: 3rem 6rem; }
-  @media (min-width: 960px) {
-    .why__grid { grid-template-columns: 1fr 1fr; }
-    .why__head { position: sticky; top: 6rem; align-self: start; }
-  }
-  .why__photo { margin: 2rem 0 0; border-radius: 1rem; overflow: hidden; box-shadow: var(--shadow); }
-  .why__photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
-  .why__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; align-content: start; }
-  .why__list li { display: grid; grid-template-columns: auto 1fr; gap: 1.1rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(184, 145, 58, 0.3); }
-  .why__list li:last-child { border-bottom: 0; padding-bottom: 0; }
-  .why__list svg { color: var(--gold); margin-top: 0.35rem; }
-  .why__list h3 { font-size: var(--step-1); margin-bottom: 0.3em; }
-  .why__list p { margin: 0; color: var(--ink-soft); }
+  .statement { padding-block: clamp(9rem, 32vh, 20rem); }
+  .posts { padding-bottom: var(--space); }
+  .why { display: grid; }
+  .why > img { width: 100%; height: 60vh; object-fit: cover; object-position: 75% 50%; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .why li { padding: 3rem var(--pad); border-bottom: 1px solid var(--line); }
+  .why li:last-child { border: 0; }
+  .why li p { margin: 1rem 0 0; color: var(--soft); max-width: 34em; }
+  @media (min-width: 1000px) { .why { grid-template-columns: 1fr 1fr; align-items: start; } .why > img { position: sticky; top: var(--bar); height: calc(100vh - var(--bar)); } .why li { padding-block: 5.5rem; } }
 
-  .adults { position: relative; isolation: isolate; overflow: hidden; background: var(--teal-deep); color: var(--ivory); }
-  .adults__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 75% 30%; }
-  .adults::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(6, 31, 39, 0.95) 0%, rgba(6, 31, 39, 0.82) 38%, rgba(6, 31, 39, 0.1) 70%); }
-  .adults__inner { display: grid; justify-items: start; padding-block: clamp(6rem, 14vw, 11rem); }
-  .adults__text { max-width: 32rem; }
-  .adults .lede { color: rgba(251, 246, 236, 0.85); }
-  @media (max-width: 760px) {
-    .adults::before { background: linear-gradient(0deg, rgba(6, 31, 39, 0.95) 30%, rgba(6, 31, 39, 0.35) 100%); }
-    .adults__inner { padding-top: 16rem; }
-  }
-
-  .cta { background: linear-gradient(var(--ivory), var(--lotus-soft)); text-align: center; }
-  .cta__inner { display: flex; flex-direction: column; align-items: center; }
-  .cta h2 { margin-top: 1.5rem; }
-  .cta .lede { margin-inline: auto; }
-  .cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; margin-top: 1rem; }
-  .cta .btn--ghost { color: var(--teal); }
+  .adults { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .txt { padding-block: var(--space) clamp(3rem, 6vw, 6rem); display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; }
+  .adults .lead { max-width: 24em; }
+  .adults img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.08); }
+  @media (min-width: 1000px) { .adults { padding-right: 0; grid-template-columns: 1fr 1fr; } .adults img { height: 110vh; } }
+  @media (max-width: 999px) { .adults img { margin-left: calc(-1 * var(--rail)); width: calc(100% + 2 * var(--rail)); max-width: none; } }
 </style>

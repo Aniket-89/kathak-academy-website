@@ -59,6 +59,7 @@ content:
       - { name: level, label: Level, type: string, required: true }
       - { name: duration, label: Class length, type: string, required: true }
       - { name: summary, label: Description, type: text, required: true }
+      - { name: image, label: Photo (optional), type: image }
       - { name: adult, label: This is the adult batch (shown in the homepage adults section, not the kids list), type: boolean, default: false }
       - { name: order, label: Position (1 shows first), type: number, default: 10 }
 
@@ -123,7 +124,7 @@ content:
         fields:
           - { name: seoTitle, label: Google title, type: string }
           - { name: seoDescription, label: Google description, type: text }
-          - { name: heroAccent, label: Decorative word (Devanagari/Tamil), type: string }
+          - { name: heroAccent, label: Large Hindi word in the footer, type: string }
           - { name: heroTitle, label: Main headline, type: string }
           - { name: heroSubtitle, label: Text under the headline, type: text }
           - { name: heroPrimary, label: Main button text, type: string }
@@ -139,7 +140,6 @@ content:
             fields:
               - { name: title, label: Title, type: string }
               - { name: text, label: Text, type: text }
-          - { name: bandImage, label: Quote band photo, type: image }
           - { name: bandQuote, label: Quote (Hindi), type: string }
           - { name: bandQuoteTranslation, label: Quote translation, type: string }
           - { name: classesTitle, label: Classes section heading, type: string }
@@ -236,7 +236,9 @@ content:
       - { name: schoolFullName, label: Full school name, type: string, required: true }
       - { name: tagline, label: Tagline, type: string }
       - { name: guruName, label: Guru's name, type: string }
-      - { name: heroImage, label: Homepage photo (shown inside the arch; leave empty for the gold pattern), type: image }
+      - { name: heroImage, label: Homepage photo (shown while the video loads), type: image }
+      - { name: heroVideo, label: Homepage video (mp4 path; leave empty to show only the photo), type: string }
+      - { name: heroVideoSmall, label: Homepage video for phones (smaller mp4 path), type: string }
       - { name: phone, label: Phone, type: string }
       - { name: whatsapp, label: WhatsApp number (with country code), type: string, required: true }
       - { name: whatsappMessage, label: Pre-filled WhatsApp message, type: string }

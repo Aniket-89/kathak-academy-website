@@ -85,3 +85,13 @@ All content is **placeholder** for now (school name, guru, location, photos, tim
 - **Cinematic:** full-screen photo hero with a slow push-in, full-bleed quote band ("कथा कहे सो कथक कहावे") with letterbox lines and scroll parallax, photo-backed adults section and inner-page headers.
 - **Wider:** content width 1440px.
 - **Stock photos** from Wikimedia Commons (CC0 and CC BY-SA 4.0), credited on `/credits/`. They show dancers at public performances and are never captioned as the school's students or guru. A test fails if any stock photo is used without a credit.
+
+## Revision 2026-12-08: monochrome overhaul (supersedes Visual direction and the 2026-11-05 look)
+
+- **Why:** the previous look felt bland and generic. Grandeur must come from spacing and layout, not colour. Reference: milkhoneyla.com.
+- **Palette:** black, white, neutral greys; alta red `#c8102e` used sparingly. No cream, teal, gold, arches, ornaments or rounded cards.
+- **Type:** Bodoni Moda display, Hanken Grotesk text, Rozha One for Devanagari.
+- **Layout:** ruled grid and a left rail; slim bar with full-screen menu; black and pale-grey sections alternate; photos are black and white and turn to colour on hover.
+- **Signature:** silent, dimmed hero loop; teental rail; a dancer who spins as you scroll.
+- **Approaches considered:** rebuild the styling inside Astro (chosen); a bought template (generic again); recolouring the old layout (does not fix layout).
+- Content editing, form, pages and URLs are unchanged.

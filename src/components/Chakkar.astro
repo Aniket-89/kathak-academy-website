@@ -1,0 +1,57 @@
+---
+// A dancer who turns as you scroll: frames from the hero footage drawn to a canvas.
+interface Props { quote: string; translation: string }
+const { quote, translation } = Astro.props;
+---
+<section class="ch" data-chakkar data-frames="52">
+  <div class="pin">
+    <div class="dancer">
+      <img src="/images/spin/08.webp" alt="" loading="lazy" width="1200" height="864" />
+      <canvas width="1200" height="864" aria-hidden="true"></canvas>
+    </div>
+    <figure>
+      <blockquote lang="hi">{quote}</blockquote>
+      <figcaption>{translation}</figcaption>
+    </figure>
+  </div>
+</section>
+<style>
+  .ch { background: #000; color: #fff; }
+  .ch:global(.live) { height: 320vh; }
+  .pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; align-items: end; }
+  .dancer { position: absolute; inset: var(--bar) 0 0; display: grid; }
+  .dancer > *, .dancer::after { grid-area: 1 / 1; width: 100%; height: 100%; min-height: 0; }
+  .dancer > * { object-fit: contain; object-position: 50% 0; }
+  .dancer canvas { opacity: 0; }
+  .ch:global(.ready) canvas { opacity: 1; }
+  .ch:global(.ready) img { visibility: hidden; }
+  /* Melt the edges of the footage into the black. */
+  .dancer::after { content: ''; background: linear-gradient(0deg, #000 8%, transparent 42%), linear-gradient(90deg, #000 12%, transparent 24%, transparent 76%, #000 88%), linear-gradient(180deg, #000, transparent 8%); }
+  figure { position: relative; margin: 0; padding: 0 var(--rail) clamp(2rem, 5vh, 4rem); text-align: center; }
+  blockquote { margin: 0 0 0.3em; font: 400 clamp(2.3rem, 0.5rem + 6vw, 6.5rem)/1.25 var(--font-hindi); text-shadow: 0 0 30px #000, 0 0 60px #000; }
+  figcaption { font-size: var(--lead); }
+  @media (max-width: 999px) { .dancer { bottom: 22%; } .dancer > * { object-fit: cover; object-position: 48% 0; } .dancer::after { background: linear-gradient(0deg, #000 3%, transparent 30%), linear-gradient(180deg, #000 6%, transparent 16%); } }
+</style>
+<script>
+  const s = document.querySelector<HTMLElement>('[data-chakkar]');
+  if (s && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const n = Number(s.dataset.frames), cv = s.querySelector('canvas')!, cx = cv.getContext('2d')!;
+    const imgs: HTMLImageElement[] = [];
+    let last = -1;
+    s.classList.add('live');
+    const draw = () => {
+      const r = s.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, (innerHeight * 0.6 - r.top) / (r.height - innerHeight * 0.4)));
+      let i = Math.round(p * (n - 1));
+      while (i > 0 && !imgs[i]?.naturalWidth) i--;   // nearest earlier frame that has loaded
+      if (i === last || !imgs[i]?.naturalWidth) return;
+      cx.drawImage(imgs[i], 0, 0, cv.width, cv.height); last = i; s.classList.add('ready');
+    };
+    new IntersectionObserver((e, io) => {
+      if (!e.some((x) => x.isIntersecting)) return;
+      io.disconnect();
+      for (let i = 0; i < n; i++) { const m = new Image(); m.onload = draw; m.src = `/images/spin/${String(i).padStart(2, '0')}.webp`; imgs.push(m); }
+      addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true });
+    }, { rootMargin: '150% 0px' }).observe(s);
+  }
+</script>

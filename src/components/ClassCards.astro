@@ -5,28 +5,55 @@ const { items, detailed = false } = Astro.props;
 ---
 {items.length === 0 ? (
   <p class="empty" data-empty>Class details are coming soon. Message us to ask about batches.</p>
-) : (
-  <ul class="cards">
+) : detailed ? (
+  <ul class="rows">
     {items.map((c) => (
-      <li class="card" id={c.data.adult ? "adults" : c.id}>
-        <p class="card__age">{c.data.ageGroup}</p>
-        <h3>{c.data.name}</h3>
-        <p>{c.data.summary}</p>
-        {detailed && <dl><div><dt>Level</dt><dd>{c.data.level}</dd></div><div><dt>Class length</dt><dd>{c.data.duration}</dd></div></dl>}
+      <li id={c.data.adult ? 'adults' : c.id}>
+        <div class="txt pad">
+          <h3>{c.data.name}</h3>
+          <div>
+            <p class="lead">{c.data.summary}</p>
+            <dl>
+              <div><dt>Age</dt><dd>{c.data.ageGroup}</dd></div>
+              <div><dt>Level</dt><dd>{c.data.level}</dd></div>
+              <div><dt>Class length</dt><dd>{c.data.duration}</dd></div>
+            </dl>
+          </div>
+        </div>
+        {c.data.image && <div class="pic"><img class="mono" src={c.data.image} alt="" loading="lazy" /></div>}
+      </li>
+    ))}
+  </ul>
+) : (
+  <ul class="trio">
+    {items.map((c) => (
+      <li>
+        <a href={`/classes/#${c.id}`}>
+          {c.data.image && <img class="mono" src={c.data.image} alt="" loading="lazy" />}
+          <h3>{c.data.name}</h3>
+          <p>{c.data.ageGroup}</p>
+        </a>
       </li>
     ))}
   </ul>
 )}
 <style>
-  .cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); }
-  .card {
-    background: var(--ivory); border: 1px solid rgba(184, 145, 58, 0.35);
-    border-radius: 10rem 10rem 0.75rem 0.75rem; padding: 3.25rem 1.5rem 1.75rem; text-align: center;
-    box-shadow: var(--shadow);
-  }
-  .card__age { display: inline-block; margin: 0 0 0.9rem; padding: 0.2rem 0.85rem; border-radius: 999px; background: var(--lotus-soft); color: #8c3f3a; font-size: var(--step--1); font-weight: 500; }
-  .card h3 { font-size: var(--step-2); margin-bottom: 0.4em; }
-  .card p { margin-inline: auto; color: var(--ink-soft); }
-  dl { display: flex; justify-content: center; gap: 1.5rem; margin: 1rem 0 0; padding-top: 1rem; border-top: 1px solid rgba(184, 145, 58, 0.3); font-size: var(--step--1); }
-  dt { color: var(--ink-soft); } dd { margin: 0; font-weight: 700; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .trio { display: grid; border-top: 1px solid var(--line); }
+  .trio li { border-bottom: 1px solid var(--line); }
+  .trio a { display: block; padding: 1.75rem var(--pad) 3rem; text-decoration: none; }
+  .trio img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 1.75rem; }
+  .trio p { margin: 0.4rem 0 0; color: var(--soft); }
+  @media (min-width: 800px) { .trio { grid-template-columns: repeat(3, 1fr); } .trio li + li { border-left: 1px solid var(--line); } .trio a { padding-inline: 1.75rem; } }
+
+  .rows li { display: grid; border-bottom: 1px solid var(--line); scroll-margin-top: var(--bar); }
+  .rows h3 { font-size: var(--h2); line-height: 0.96; letter-spacing: -0.04em; text-transform: uppercase; }
+  .txt { padding-block: clamp(3rem, 5vw, 5rem); display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; }
+  .rows .lead { margin: 0 0 2.5rem; max-width: 30em; }
+  .pic { position: relative; min-height: 26rem; }
+  .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+  dl { margin: 0; }
+  dl div { display: grid; grid-template-columns: 9rem 1fr; padding-block: 0.9rem; border-top: 1px solid var(--line); }
+  dt { color: var(--soft); } dd { margin: 0; }
+  @media (min-width: 1000px) { .rows li { grid-template-columns: 1fr 1fr; min-height: 90vh; } .rows li:nth-child(even) .pic { order: -1; } }
 </style>

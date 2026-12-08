@@ -1,10 +1,74 @@
 [
-{"image":"/images/stock/chakkar-varanasi.webp","title":"Kathak Dancer at Varanasi Ghat","author":"Rhythm India","license":"CC0","licenseUrl":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","source":"https://commons.wikimedia.org/wiki/File:Kathak_Dancer_at_Varanasi_Ghat.jpg"},
-{"image":"/images/stock/heritage-pose.webp","title":"KATHAK DANCE","author":"RahulRajak027","license":"CC0","licenseUrl":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","source":"https://commons.wikimedia.org/wiki/File:KATHAK_DANCE.jpg"},
-{"image":"/images/stock/solo-red.webp","title":"Kathak dancer (5)","author":"Suyash Dwivedi","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","source":"https://commons.wikimedia.org/wiki/File:Kathak_dancer_(5).jpg"},
-{"image":"/images/stock/solo-portrait.webp","title":"Kathak Solo Performance (15)","author":"Suyash Dwivedi","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","source":"https://commons.wikimedia.org/wiki/File:Kathak_Solo_Performance_(15).jpg"},
-{"image":"/images/stock/tatkar-feet.webp","title":"Kathak Tatkar","author":"RaniJhansi0310","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","source":"https://commons.wikimedia.org/wiki/File:Kathak_Tatkar.jpg"},
-{"image":"/images/stock/khajuraho-ensemble.webp","title":"Kathak dance performance at the Khajuraho Dance Festival 2026 165","author":"WarmaFiesta","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","source":"https://commons.wikimedia.org/wiki/File:Kathak_dance_performance_at_the_Khajuraho_Dance_Festival_2026_165.jpg"},
-{"image":"/images/stock/khajuraho-spin.webp","title":"Kathak dance performance at the Khajuraho Dance Festival 2026 196","author":"WarmaFiesta","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","source":"https://commons.wikimedia.org/wiki/File:Kathak_dance_performance_at_the_Khajuraho_Dance_Festival_2026_196.jpg"},
-{"image":"/images/stock/khajuraho-blue.webp","title":"Kathak dance performance at the Khajuraho Dance Festival 2026 233","author":"WarmaFiesta","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","source":"https://commons.wikimedia.org/wiki/File:Kathak_dance_performance_at_the_Khajuraho_Dance_Festival_2026_233.jpg"},
-{"image":"/images/stock/khajuraho-temple.webp","title":"Kathak dance performance at the Khajuraho Dance Festival 2026 058","author":"WarmaFiesta","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","source":"https://commons.wikimedia.org/wiki/File:Kathak_dance_performance_at_the_Khajuraho_Dance_Festival_2026_058.jpg"}]
+  {
+    "image": "/images/stock/rounds-poster.webp",
+    "title": "Rounds in Kathak (video)",
+    "author": "Suyash Dwivedi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rounds_in_Kathak.webm"
+  },
+  {
+    "image": "/images/stock/chakkar-varanasi.webp",
+    "title": "Kathak Dancer at Varanasi Ghat",
+    "author": "Rhythm India",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Kathak_Dancer_at_Varanasi_Ghat.jpg"
+  },
+  {
+    "image": "/images/stock/solo-red.webp",
+    "title": "Kathak dancer (5)",
+    "author": "Suyash Dwivedi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kathak_dancer_(5).jpg"
+  },
+  {
+    "image": "/images/stock/solo-portrait.webp",
+    "title": "Kathak Solo Performance (15)",
+    "author": "Suyash Dwivedi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kathak_Solo_Performance_(15).jpg"
+  },
+  {
+    "image": "/images/stock/tatkar-feet.webp",
+    "title": "Kathak Tatkar",
+    "author": "RaniJhansi0310",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kathak_Tatkar.jpg"
+  },
+  {
+    "image": "/images/stock/khajuraho-ensemble.webp",
+    "title": "Kathak dance performance at the Khajuraho Dance Festival 2026 165",
+    "author": "WarmaFiesta",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kathak_dance_performance_at_the_Khajuraho_Dance_Festival_2026_165.jpg"
+  },
+  {
+    "image": "/images/stock/khajuraho-spin.webp",
+    "title": "Kathak dance performance at the Khajuraho Dance Festival 2026 196",
+    "author": "WarmaFiesta",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kathak_dance_performance_at_the_Khajuraho_Dance_Festival_2026_196.jpg"
+  },
+  {
+    "image": "/images/stock/khajuraho-blue.webp",
+    "title": "Kathak dance performance at the Khajuraho Dance Festival 2026 233",
+    "author": "WarmaFiesta",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kathak_dance_performance_at_the_Khajuraho_Dance_Festival_2026_233.jpg"
+  },
+  {
+    "image": "/images/stock/khajuraho-temple.webp",
+    "title": "Kathak dance performance at the Khajuraho Dance Festival 2026 058",
+    "author": "WarmaFiesta",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kathak_dance_performance_at_the_Khajuraho_Dance_Festival_2026_058.jpg"
+  }
+]

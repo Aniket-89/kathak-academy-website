@@ -25,7 +25,7 @@ Open **Timings**, **Fees** or **Classes**, edit, and **Save**.
 ## Change any other text
 
 - **Page text and Google titles:** every heading and paragraph on every page, plus how each page appears on Google.
-- **School details and contact:** name, phone, WhatsApp number, address and social links. You can also add a homepage photo here; it appears inside the gold arch.
+- **School details and contact:** name, phone, WhatsApp number, address and social links. The homepage video and the photo shown while it loads are set here too. Leave the video empty to show only the photo.
 - **About page:** your story, photo and milestones.
 
 ## Tips

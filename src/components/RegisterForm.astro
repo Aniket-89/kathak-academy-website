@@ -32,39 +32,35 @@ const r = pages.register;
   </fieldset>
   <label>Anything we should know? <span class="opt">(optional)</span><textarea name="message" rows="4"></textarea></label>
 
-  <button class="btn btn--teal" type="submit">Request a trial class</button>
+  <button class="btn" type="submit">Request a trial class</button>
   <p class="status" role="status" aria-live="polite"></p>
   <p class="alt">Prefer to chat? <a href={waLink()} target="_blank" rel="noopener">Message us on WhatsApp</a> instead.</p>
 </form>
 
 <div class="done" hidden data-done>
   <h2>{r.successTitle}</h2>
-  <p class="lede">{r.successText}</p>
-  <a class="btn btn--ghost" href="/">Back to home</a>
+  <p class="lead">{r.successText}</p>
+  <a class="btn" href="/">Back to home</a>
 </div>
 
 <style>
-  .reg { display: grid; gap: 1.25rem; max-width: 40rem; }
-  .row { display: grid; gap: 1.25rem; }
-  @media (min-width: 640px) { .row { grid-template-columns: 1fr 1fr; } }
-  label { display: grid; gap: 0.4rem; font-weight: 500; }
-  input:not([type='radio']):not([type='checkbox']), select, textarea {
-    font: inherit; font-weight: 400; color: var(--ink); width: 100%;
-    padding: 0.75rem 0.9rem; border: 1.5px solid rgba(43, 35, 32, 0.25); border-radius: 0.6rem; background: #fff;
-  }
-  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.15); }
-  input:user-invalid { border-color: #b3261e; }
-  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
-  legend { font-weight: 500; margin-bottom: 0.4rem; }
-  .inline { display: flex; align-items: center; gap: 0.6rem; font-weight: 400; }
-  .inline input { accent-color: var(--teal); width: 1.1rem; height: 1.1rem; }
-  .opt { font-weight: 400; color: var(--ink-soft); }
+  .reg { display: grid; gap: 2.5rem; }
+  .reg[hidden] { display: none; }
+  .row { display: grid; gap: 2.5rem; }
+  @media (min-width: 640px) { .row { grid-template-columns: 1fr 1fr; align-items: end; } }
+  label { display: grid; gap: 0.25rem; color: var(--grey); }
+  input:not([type='radio']):not([type='checkbox']), select, textarea { font: 400 1.35rem/1.4 var(--font-body); color: #000; width: 100%; padding: 0.6rem 0; border: 0; border-bottom: 1px solid #767676; border-radius: 0; background: transparent; }
+  input:not([type='radio']):focus, select:focus, textarea:focus { outline: 0; border-bottom-color: #000; box-shadow: 0 2px 0 #000; }
+  input:user-invalid { border-color: var(--alta) !important; }
+  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+  legend { color: var(--grey); margin-bottom: 0.6rem; padding: 0; }
+  .inline { display: flex; align-items: center; gap: 0.75rem; color: #000; }
+  .inline input { accent-color: #000; width: 1.15rem; height: 1.15rem; }
   button { justify-self: start; }
   button[disabled] { opacity: 0.6; cursor: progress; }
-  .status { margin: 0; min-height: 1.5em; color: #b3261e; }
-  .alt { color: var(--ink-soft); margin: 0; }
-  .done { max-width: 40rem; padding: 2.5rem; border-radius: 1rem; background: var(--sand); animation: rise 0.6s var(--ease); }
-  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+  .status { margin: 0; color: var(--alta); } .status:empty { display: none; }
+  .alt { margin: 0; color: var(--grey); }
+  .done h2 { margin-bottom: 2rem; font-size: clamp(2.5rem, 5vw, 5rem); }
 </style>
 
 <script>

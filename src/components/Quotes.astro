@@ -11,18 +11,19 @@ const { items } = Astro.props;
       <li>
         <figure>
           <blockquote><p>{t.data.quote}</p></blockquote>
-          <figcaption><strong>{t.data.name}</strong><span>{t.data.relation}</span></figcaption>
+          <figcaption>{t.data.name}<span>{t.data.relation}</span></figcaption>
         </figure>
       </li>
     ))}
   </ul>
 )}
 <style>
-  .quotes { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.5rem 3rem; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); }
-  figure { margin: 0; position: relative; padding-top: 2.25rem; }
-  figure::before { content: '“'; position: absolute; top: -1rem; left: -0.25rem; font: 5rem/1 var(--font-display); color: var(--gold); opacity: 0.6; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
+  li { border-bottom: 1px solid var(--line); padding: clamp(3rem, 6vw, 6rem) var(--pad); }
+  figure { margin: 0; height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; }
   blockquote { margin: 0; }
-  blockquote p { font: 400 var(--step-1)/1.5 var(--font-display); }
-  figcaption { display: flex; flex-direction: column; font-size: var(--step--1); }
-  figcaption span { opacity: 0.75; }
+  blockquote p { margin: 0; max-width: 24em; font: 400 var(--h3)/1.18 var(--font-display); letter-spacing: -0.015em; }
+  li:first-child blockquote p { font-size: clamp(2rem, 0.6rem + 4.2vw, 5rem); line-height: 1.06; letter-spacing: -0.03em; max-width: 21em; }
+  figcaption span { display: block; color: var(--soft); }
+  @media (min-width: 1000px) { ul { grid-template-columns: 1fr 1fr; } li:first-child { grid-column: 1 / -1; padding-block: clamp(5rem, 9vw, 9rem); } li:nth-child(even):last-child { grid-column: 1 / -1; } }
 </style>

@@ -1,0 +1,24 @@
+---
+import { pages, waLink } from '../lib/site.ts';
+const h = pages.home;
+---
+<section class="cta">
+  <h2>{h.ctaTitle}</h2>
+  <div class="low">
+    <p class="lead">{h.ctaText}</p>
+    <div class="acts">
+      <a class="btn" href="/register/">{h.heroPrimary}</a>
+      <a class="btn btn--line" href={waLink()} target="_blank" rel="noopener">Message us on WhatsApp</a>
+    </div>
+  </div>
+</section>
+<style>
+  /* The one large use of alta red on any page. */
+  .cta { background: var(--alta); color: #fff; padding: var(--space) calc(var(--rail) + var(--pad)) clamp(5rem, 7vw, 7rem); }
+  h2 { font-size: var(--h1); line-height: 0.9; letter-spacing: -0.045em; max-width: 8em; }
+  .low { display: grid; gap: 2.5rem; margin-top: clamp(4rem, 10vw, 10rem); align-items: end; }
+  .low p { margin: 0; max-width: 28em; }
+  .acts { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .acts .btn:hover { background: #fff; color: #000; }
+  @media (min-width: 1000px) { .low { grid-template-columns: 1fr auto; } }
+</style>
