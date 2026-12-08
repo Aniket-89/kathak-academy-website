@@ -15,7 +15,7 @@ const paras = about.guruStory.split(/\n\s*\n/);
   <section class="sec tall">
     <h2 class="pad">{about.guruTitle}</h2>
     <div class="cols cols-2 guru">
-      <div class="pad">{photo && <img class="mono" src={photo} alt={about.guruTitle} />}</div>
+      <div class="pad">{photo && <img src={photo} alt={about.guruTitle} />}</div>
       <div class="pad lead">{paras.map((t) => <p>{t}</p>)}</div>
     </div>
   </section>

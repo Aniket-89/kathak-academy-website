@@ -13,7 +13,7 @@ const { items } = Astro.props;
         <a class="pad" href={`/blog/${p.id}/`}>
           <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
           <div><h3>{p.data.title}</h3><p>{p.data.description}</p></div>
-          {p.data.cover && <img class="mono" src={p.data.cover} alt="" loading="lazy" />}
+          {p.data.cover && <img src={p.data.cover} alt="" loading="lazy" />}
         </a>
       </li>
     ))}

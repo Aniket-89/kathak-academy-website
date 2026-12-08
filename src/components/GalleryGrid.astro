@@ -13,7 +13,7 @@ const { items, lightbox = false } = Astro.props;
         <a href={yt ? `https://www.youtube.com/watch?v=${yt}` : g.data.image}
            data-youtube={yt ?? undefined} data-caption={g.data.caption}
            target={lightbox ? undefined : '_blank'} rel="noopener">
-          <img class="mono" src={g.data.image} alt="" loading="lazy" />
+          <img src={g.data.image} alt="" loading="lazy" />
           {yt && <span class="play">Play video</span>}
           <span class="cap">{g.data.caption}</span>
         </a>

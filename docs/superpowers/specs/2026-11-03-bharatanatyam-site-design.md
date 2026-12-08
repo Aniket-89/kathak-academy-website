@@ -91,7 +91,7 @@ All content is **placeholder** for now (school name, guru, location, photos, tim
 - **Why:** the previous look felt bland and generic. Grandeur must come from spacing and layout, not colour. Reference: milkhoneyla.com.
 - **Palette:** black, white, neutral greys; alta red `#c8102e` used sparingly. No cream, teal, gold, arches, ornaments or rounded cards.
 - **Type:** Bodoni Moda display, Hanken Grotesk text, Rozha One for Devanagari.
-- **Layout:** ruled grid and a left rail; slim bar with full-screen menu; black and pale-grey sections alternate; photos are black and white and turn to colour on hover.
+- **Layout:** ruled grid and a left rail; slim bar with full-screen menu; black and pale-grey sections alternate; photos and video stay in full colour; only the interface is monochrome.
 - **Signature:** silent, dimmed hero loop; teental rail; a dancer who spins as you scroll.
 - **Approaches considered:** rebuild the styling inside Astro (chosen); a bought template (generic again); recolouring the old layout (does not fix layout).
 - Content editing, form, pages and URLs are unchanged.

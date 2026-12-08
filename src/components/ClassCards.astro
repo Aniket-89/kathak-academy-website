@@ -20,7 +20,7 @@ const { items, detailed = false } = Astro.props;
             </dl>
           </div>
         </div>
-        {c.data.image && <div class="pic"><img class="mono" src={c.data.image} alt="" loading="lazy" /></div>}
+        {c.data.image && <div class="pic"><img src={c.data.image} alt="" loading="lazy" /></div>}
       </li>
     ))}
   </ul>
@@ -29,7 +29,7 @@ const { items, detailed = false } = Astro.props;
     {items.map((c) => (
       <li>
         <a href={`/classes/#${c.id}`}>
-          {c.data.image && <img class="mono" src={c.data.image} alt="" loading="lazy" />}
+          {c.data.image && <img src={c.data.image} alt="" loading="lazy" />}
           <h3>{c.data.name}</h3>
           <p>{c.data.ageGroup}</p>
         </a>

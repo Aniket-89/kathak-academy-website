@@ -56,9 +56,6 @@ a { color: inherit; text-underline-offset: 0.25em; text-decoration-thickness: 1p
 .cols { display: grid; }
 @media (min-width: 1000px) { .cols-2 { grid-template-columns: 1fr 1fr; } }
 
-/* Black and white until you reach for it. */
-.mono { filter: grayscale(1) contrast(1.08); transition: filter 0.7s var(--ease); }
-img.mono:hover, a:hover .mono, a:focus-visible .mono { filter: none; }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; min-height: 4rem; min-width: 16rem; padding: 0.75rem 2rem;

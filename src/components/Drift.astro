@@ -10,17 +10,19 @@ const spots = [[2, 3, 10], [8, 4, -18], [5, 2, 24], [10, 2, 6], [1, 4, -14], [7,
   <div class="word"><h2>{title}</h2></div>
   <ul>
     {items.map((g, i) => { const [c, w, d] = spots[i % spots.length]; return (
-      <li style={`--c:${c};--w:${w};--d:${d}vh`}><a href="/gallery/" aria-label={g.data.caption}><img class="mono" src={g.data.image} alt="" loading="lazy" /></a></li>
+      <li style={`--c:${c};--w:${w};--d:${d}vh`}><a href="/gallery/" aria-label={g.data.caption}><img src={g.data.image} alt="" loading="lazy" /></a></li>
     ); })}
   </ul>
   <p class="go"><a class="btn btn--light" href="/gallery/">Open the gallery</a></p>
 </section>
 <style>
   .drift { isolation: isolate; }
-  .word { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; text-align: center; z-index: 2; pointer-events: none; mix-blend-mode: difference; }
+  .word { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; text-align: center; z-index: 2; pointer-events: none; }
   h2 { font-size: clamp(4rem, 17vw, 19rem); line-height: 0.85; }
   ul { list-style: none; margin: -20svh 0 0; padding: 0; display: grid; grid-template-columns: repeat(12, 1fr); row-gap: 9vh; }
   li { grid-column: var(--c) / span var(--w); }
+  li img { filter: brightness(0.72); transition: filter 0.5s var(--ease); }
+  a:hover img, a:focus-visible img { filter: none; }
   li img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
   li:nth-child(even) img { aspect-ratio: 4 / 3; }
   @media (max-width: 999px) { li { grid-column: 1 / span 8; } li:nth-child(even) { grid-column: 4 / span 9; } }
