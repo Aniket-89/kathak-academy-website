@@ -18,8 +18,8 @@ test('every stock photo used on the site has a licence credit', () => {
 test('credits name author, licence and source for each photo', () => {
   for (const c of credits) {
     assert.ok(existsSync(u(`../public${c.image}`)), c.image);
-    assert.ok(c.license && c.source.startsWith('https://commons.wikimedia.org/'), c.title);
-    if (c.license !== 'CC0') assert.ok(c.author, `${c.title} needs an author`);
+    assert.ok(c.license && /^https:\/\/(commons\.wikimedia\.org|www\.pexels\.com)\//.test(c.source), c.title);
+    if (!['CC0', 'Pexels License'].includes(c.license)) assert.ok(c.author, `${c.title} needs an author`);
   }
   assert.match(read('../dist/index.html'), /href="\/credits\/"/);
 });

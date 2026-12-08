@@ -13,7 +13,7 @@ import credits from '../data/credits.json';
             <img src={c.image} alt="" loading="lazy" width="160" height="107" />
             <p>
               <a href={c.source} target="_blank" rel="noopener">{c.title}</a><br />
-              by {c.author || 'unknown'}, <a href={c.licenseUrl} target="_blank" rel="noopener license">{c.license}</a>, via Wikimedia Commons. Cropped and resized; the video is also color-graded and slowed.
+              {c.author && `by ${c.author}, `}<a href={c.licenseUrl} target="_blank" rel="noopener license">{c.license}</a>, via {c.source.includes('pexels.com') ? 'Pexels' : 'Wikimedia Commons'}. Cropped and resized; the video is also color-graded and slowed.
             </p>
           </li>
         ))}
