@@ -28,7 +28,7 @@
       {
         "title": "The complete art",
         "text": "Tatkar, chakkars, tihais and abhinaya, along with the music, the bols and the stories behind every piece.",
-        "image": "/images/stock/tatkar-feet.webp"
+        "image": "/images/stock/ghungroo-tying.webp"
       }
     ],
     "bandQuote": "कथा कहे सो कथक कहावे",
@@ -36,7 +36,7 @@
     "classesTitle": "A class for every age",
     "adultsTitle": "It’s never too late",
     "adultsText": "Our weekend adult batch is for complete beginners and returning dancers alike. Come for fitness, for culture, or simply for the joy of the spin.",
-    "adultsImage": "/images/stock/solo-portrait.webp",
+    "adultsImage": "/images/stock/red-studio.webp",
     "galleryTitle": "On stage",
     "testimonialsTitle": "What parents tell us",
     "blogTitle": "From our journal",
@@ -61,7 +61,7 @@
       }
     ],
     "parentsWord": "Parents",
-    "rhythmImage": "/images/stock/tatkar-feet.webp",
+    "rhythmImage": "/images/stock/ghungroo-tying.webp",
     "timingsText": "Classes on *weekdays and weekends*, so there is a time that fits around school and work"
   },
   "classes": {
@@ -120,6 +120,6 @@
     "intro": "Fill in a few details and we will call or message you within a day to pick a class time.",
     "successTitle": "Thank you, we've got your details",
     "successText": "We'll call or WhatsApp you within a day to fix your trial class.",
-    "headImage": "/images/stock/chakkar-varanasi.webp"
+    "headImage": "/images/stock/silhouette-spin.webp"
   }
 }
