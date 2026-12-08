@@ -4,3 +4,4 @@ dist/
 .superpowers/
 .env
 public/video/sample/
+.wrangler/

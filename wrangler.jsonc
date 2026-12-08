@@ -1,0 +1,7 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // A plain static site: upload the finished pages, nothing runs on the server.
+  "name": "kathak-academy-website",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "html_handling": "force-trailing-slash", "not_found_handling": "404-page" }
+}

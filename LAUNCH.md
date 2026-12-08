@@ -1,8 +1,8 @@
 # Going live
 
 1. **GitHub:** create a private repository and push `main` to it.
-2. **Cloudflare Pages:** connect the repository. Framework preset *Astro*, build command `npm run build`, output folder `dist`.
-3. **Web address:** in Cloudflare, add the environment variable `SITE_URL` (production only) with the real address, e.g. `https://yourschool.com`. Without it, every page asks Google not to list it.
+2. **Cloudflare:** Workers & Pages, connect the repository. Build command `npm run build`, deploy command `npx wrangler deploy`. The rest is in `wrangler.jsonc`.
+3. **Web address:** in Cloudflare, add `SITE_URL` under Settings > Build > Build variables with the real address, e.g. `https://yourschool.com`. Without it, every page asks Google not to list it.
 4. **Forms:** get a free access key at web3forms.com with the owner's email. Add it in `src/data/settings.json` (or later in Pages CMS, under "School details and contact").
 5. **Editing:** the owner logs in at app.pagescms.org with GitHub and opens this repository.
 6. **Check:** send one test from each form, tap WhatsApp on a phone, then submit `/sitemap.xml` in Google Search Console.
