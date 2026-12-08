@@ -29,12 +29,18 @@ test('homepage business details are valid data', () => {
   const ld = JSON.parse(read('../dist/index.html').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(ld.name, JSON.parse(read('../src/data/settings.json')).schoolFullName);
 });
-test('large uploads are shrunk, turned upright and stripped of hidden data; bad files are left alone', async () => {
+test('large uploads are shrunk, turned upright and stripped of hidden data; anything we cannot clean is left off the site', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'img-'));
   await sharp({ create: { width: 4000, height: 3000, channels: 3, background: '#a43', noise: { type: 'gaussian', mean: 120, sigma: 40 } } }).jpeg({ quality: 95 }).withExif({ IFD0: { Copyright: 'x' } }).withMetadata({ orientation: 6 }).toFile(join(dir, 'Big.JPG'));
   writeFileSync(join(dir, 'broken.png'), 'not a picture');
-  assert.equal(await shrink(dir), 1);
+  writeFileSync(join(dir, 'phone.HEIC'), 'x');
+  writeFileSync(join(dir, 'art.svg'), '<svg/>');
+  await sharp({ create: { width: 50, height: 50, channels: 3, background: '#a43' } }).jpeg().withXmp('<x:xmpmeta xmlns:x="adobe:ns:meta/"/>').toFile(join(dir, 'small.jpg'));
+  assert.ok((await sharp(readFileSync(join(dir, 'small.jpg'))).metadata()).xmp);
+  assert.equal(await shrink(dir), 2);
+  assert.equal((await sharp(readFileSync(join(dir, 'small.jpg'))).metadata()).xmp, undefined);
   const m = await sharp(readFileSync(join(dir, 'Big.JPG'))).metadata();
   assert.equal(m.height, 1920); assert.equal(m.width, 1440); assert.equal(m.exif, undefined);
-  assert.equal(readFileSync(join(dir, 'broken.png'), 'utf8'), 'not a picture');
+  for (const f of ['broken.png', 'phone.HEIC']) assert.ok(!existsSync(join(dir, f)), f);
+  assert.ok(existsSync(join(dir, 'art.svg')));
 });

@@ -1,6 +1,7 @@
 // After a build, shrink oversized photos in dist/images. Originals in the repo are untouched.
 // Re-saving also removes hidden photo data, such as where a picture of a child was taken.
-import { readdir, readFile, writeFile, stat } from 'node:fs/promises';
+// A photo we can't clean is left off the site rather than published with that data.
+import { readdir, readFile, writeFile, stat, rm } from 'node:fs/promises';
 import { join, extname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
@@ -12,18 +13,19 @@ export async function shrink(dir) {
   let count = 0;
   for (const name of await readdir(dir, { recursive: true })) {
     const file = join(dir, name), ext = extname(name).toLowerCase();
-    if (['.heic', '.heif'].includes(ext)) console.warn(`[images] ${name}: browsers can't show HEIC photos. Please upload it as a JPG.`);
-    if (!encode[ext] || !(await stat(file)).isFile()) continue;
+    if (!(await stat(file)).isFile() || ext === '.svg') continue;
+    if (!encode[ext]) { await rm(file); console.warn(`[images] ${name}: left off the site. Please upload it as a JPG.`); continue; }
     try {
       const input = await readFile(file);
       const m = await sharp(input).metadata();
+      const hidden = m.exif || m.xmp || m.iptc;
       const big = Math.max(m.width, m.height) > MAX_SIDE;
-      if (!big && input.length <= MAX_BYTES && !m.exif) continue;
+      if (!big && input.length <= MAX_BYTES && !hidden) continue;
       const out = await encode[ext](sharp(input).rotate().resize({ width: MAX_SIDE, height: MAX_SIDE, fit: 'inside', withoutEnlargement: true })).toBuffer();
-      if (!big && !m.exif && out.length >= input.length) continue;
+      if (!big && !hidden && out.length >= input.length) continue;
       await writeFile(file, out);
       count++;
-    } catch (e) { console.warn(`[images] ${name}: left as it is (${e.message})`); }
+    } catch (e) { await rm(file); console.warn(`[images] ${name}: left off the site, it could not be read (${e.message})`); }
   }
   return count;
 }
